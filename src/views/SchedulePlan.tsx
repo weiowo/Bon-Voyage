@@ -29,6 +29,8 @@ import PlaceContainer, {
 } from '../components/Schedule/PlaceContainer';
 import DayContainer, { DayContainerTitle, DayContainerBoxes, DragIcon } from '../components/Schedule/DayContainer';
 import DurationDistanceArea, { CarClockIcon, CarClockIconArea } from '../components/Schedule/DurationDistance';
+import AiRecommend from '../components/Schedule/AiRecommend';
+import { useAiAccess } from '../lib/ai-client';
 import PLACE_PHOTO from '../constants/place.photo';
 import ICONS from '../constants/schedule.page.icon';
 import type {
@@ -197,6 +199,7 @@ function SchedulePlan() {
   const { search } = useLocation();
   const existScheduleId = new URLSearchParams(search).get('id');
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const aiAllowed = useAiAccess();
 
   useEffect(() => {
     if (!existScheduleId) return;
@@ -240,6 +243,13 @@ function SchedulePlan() {
   function addPlaceInDay(dayIndex: number) {
     updateSchedule((draft) => {
       draft.trip_days[dayIndex]?.places.push(newPlace);
+    });
+    setIsEditing(true);
+  }
+
+  function addRecommendedPlace(place: SchedulePlace) {
+    updateSchedule((draft) => {
+      draft.trip_days[choosedDayIndex]?.places.push(place);
     });
     setIsEditing(true);
   }
@@ -637,6 +647,14 @@ function SchedulePlan() {
             ))
             : ''}
           <DayContainerBoxes />
+          {aiAllowed && scheduleData && (
+            <AiRecommend
+              map={() => mapRef.current}
+              scheduleData={scheduleData}
+              dayIndex={choosedDayIndex}
+              onAdd={(place) => addRecommendedPlace(place)}
+            />
+          )}
           <AddNewScheduleButton type="button" onClick={() => { setActive(true); setScheduleDisplay(false); addPlaceInDay(choosedDayIndex); setClickedDayIndex(choosedDayIndex); }}>
             新增景點
             <AddNewScheduleIcon alt="add-new-schedule" src={ICONS?.PLUS_ICON} />

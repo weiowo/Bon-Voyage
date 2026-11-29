@@ -88,6 +88,14 @@
         },
         {
             "files": [
+                "src/app/**/route.ts"
+            ],
+            "rules": {
+                "import/prefer-default-export": "off"
+            }
+        },
+        {
+            "files": [
                 "*Home.tsx"
             ],
             "rules": {
