@@ -25,12 +25,13 @@ import ResultsArea, {
 } from '../components/Schedule/SearchBox';
 import PlaceContainer, {
   PlaceContainerInputArea, InputBox, DeleteIcon, StyledInput,
-  AddNewScheduleButton, AddNewScheduleIcon,
+  AddNewScheduleButton, AddNewScheduleIcon, PlaceActions, MapLink,
 } from '../components/Schedule/PlaceContainer';
 import DayContainer, { DayContainerTitle, DayContainerBoxes, DragIcon } from '../components/Schedule/DayContainer';
 import DurationDistanceArea, { CarClockIcon, CarClockIconArea } from '../components/Schedule/DurationDistance';
 import AiRecommend from '../components/Schedule/AiRecommend';
 import { useAiAccess } from '../lib/ai-client';
+import googleMapsUrl from '../lib/google-maps-url';
 import PLACE_PHOTO from '../constants/place.photo';
 import ICONS from '../constants/schedule.page.icon';
 import type {
@@ -638,10 +639,26 @@ function SchedulePlan() {
                       />
                     </InputBox>
                   </PlaceContainerInputArea>
-                  <DeleteIcon
-                    src={ICONS?.BLUE_BIN_ICON}
-                    onClick={() => deleteCertainPlace(choosedDayIndex, placeIndex)}
-                  />
+                  <PlaceActions>
+                    {googleMapsUrl(placeItem) && (
+                      <MapLink
+                        href={googleMapsUrl(placeItem)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        draggable={false}
+                        title="在 Google Maps 開啟"
+                        aria-label={`在 Google Maps 開啟 ${placeItem.place_title}`}
+                      >
+                        <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
+                          <path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z" />
+                        </svg>
+                      </MapLink>
+                    )}
+                    <DeleteIcon
+                      src={ICONS?.BLUE_BIN_ICON}
+                      onClick={() => deleteCertainPlace(choosedDayIndex, placeIndex)}
+                    />
+                  </PlaceActions>
                 </PlaceContainer>
               </Fragment>
             ))

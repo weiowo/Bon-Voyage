@@ -26,6 +26,14 @@ export const DeleteIcon = tw.img`
   w-[24px] h-[24px] cursor-pointer
 `;
 
+export const PlaceActions = tw.div`
+  flex flex-col items-center gap-[18px]
+`;
+
+export const MapLink = tw.a`
+  flex items-center justify-center w-[26px] h-[26px] text-[#226788] hover:text-[#63B5DC]
+`;
+
 export const StyledInput = tw.input`
   text-[15px] h-[20px] w-[350px] [border-top:none] [border-right:none] [border-left:none]
   [outline:none] bg-transparent text-left [border-bottom:1px_solid_grey] max-tablet:w-full
