@@ -145,6 +145,14 @@ const placeInitialDnDState: PlaceDnDState = {
   placeUpdatedOrder: [],
 };
 
+/** Gives each day a local React key; keys are not meaningful in Firestore. */
+function withDayKeys(schedule: Schedule): Schedule {
+  return {
+    ...schedule,
+    trip_days: schedule.trip_days.map((day, index) => ({ ...day, key: index })),
+  };
+}
+
 function SchedulePlan() {
   const { isLoaded } = useLoadScript({
     googleMapsApiKey: process.env.NEXT_PUBLIC_GOOGLE_API_KEY,
@@ -197,13 +205,7 @@ function SchedulePlan() {
       const docRef = doc(db, 'schedules', scheduleId);
       const docSnap = await getDoc(docRef);
       const snapData = docSnap.data() as Schedule | undefined;
-      if (docSnap.exists() && snapData) {
-        const data: Schedule = {
-          ...snapData,
-          trip_days: snapData.trip_days.map((day, index) => ({ ...day, key: index })),
-        };
-        updateScheduleData(data);
-      }
+      if (docSnap.exists() && snapData) updateScheduleData(withDayKeys(snapData));
     }
     async function getChatRoom() {
       const chatRoomMessageIdRef = query(collection(db, 'chat_rooms'), where('schedule_id', '==', scheduleId));
@@ -216,13 +218,10 @@ function SchedulePlan() {
     getChatRoom();
   }, [updateScheduleData, existScheduleId, updateChatBox]);
 
-  const newDay: TripDay = {
-    places: [],
-  };
-
   function addDayInSchedule() {
     updateSchedule((draft) => {
-      draft.trip_days.push(newDay);
+      const nextKey = Math.max(-1, ...draft.trip_days.map((day) => day.key ?? -1)) + 1;
+      draft.trip_days.push({ places: [], key: nextKey });
       const originalEndDateToMilliSecond = Date.parse(draft.end_date);
       const MilliSecondsToDate = new Date(originalEndDateToMilliSecond + 86400000)
         .toISOString();
@@ -315,7 +314,8 @@ function SchedulePlan() {
     if (existScheduleId) {
       const theScheduleBeingEdited = doc(db, 'schedules', existScheduleId);
       return onSnapshot(theScheduleBeingEdited, (querySnapshot) => {
-        updateScheduleData(querySnapshot.data() as Schedule | undefined);
+        const snapData = querySnapshot.data() as Schedule | undefined;
+        updateScheduleData(snapData && withDayKeys(snapData));
       });
     }
     return undefined;
