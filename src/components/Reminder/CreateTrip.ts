@@ -7,11 +7,11 @@ const RemindWrapper = tw.div`
 `;
 
 export const StyledBlackLink = tw(Link)`
-  cursor-pointer [text-decoration:none] text-black [border:none]
+  cursor-pointer [text-decoration:none] text-foreground [border:none]
 `;
 
 export const ClickAndAdd = tw.div`
-  w-[80px] h-auto text-[15px] bg-white absolute bottom-[35px] font-semibold left-[10px]
+  w-[80px] h-auto text-[15px] bg-card absolute bottom-[35px] font-semibold left-[10px]
   [border:1.5px_solid_black] rounded-[5px] cursor-pointer max-mobile-xs:text-[13px]
   max-mobile-xs:left-[5px]
 `;

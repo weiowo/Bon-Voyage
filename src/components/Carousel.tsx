@@ -1,15 +1,14 @@
 import React, {
   useState, useContext, useEffect, useRef, useCallback,
 } from 'react';
-import { useNavigate } from '@/lib/router';
 import { GoogleMap, useLoadScript, type LoadScriptProps } from '@react-google-maps/api';
 import {
   doc, getDoc, updateDoc, arrayRemove, arrayUnion, setDoc,
 } from 'firebase/firestore';
 import { useImmer } from 'use-immer';
 import produce from 'immer';
-import Swal from 'sweetalert2';
 import tw from '@/lib/tw';
+import { useSignIn } from '@/components/Auth/SignInProvider';
 import db from '../utils/firebase-init';
 import SchedulesWrapper, {
   ConfirmDayButton, CurrentSchedulesTitle, ScheduleBoxWrapper, ScheduleBox, ScheduleTitle,
@@ -43,17 +42,17 @@ const NearByPlaceLeftArea = tw.div`
 `;
 
 const NearbyPlaceTitle = tw.div`
-  text-[25px] text-[#1F456E] font-semibold mb-[15px] max-tablet-lg:text-[24px]
+  text-[25px] text-brand font-semibold mb-[15px] max-tablet-lg:text-[24px]
   max-tablet-lg:mb-[15px]
 `;
 
 const NearByPlaceDescription = tw.div`
-  text-[12px] [color:grey] font-semibold mb-[15px] max-tablet-lg:text-[16px]
+  text-[12px] text-muted-foreground font-semibold mb-[15px] max-tablet-lg:text-[16px]
   max-tablet-lg:mb-[25px]
 `;
 
 const NearByViewMoreButton = tw.button`
-  hidden w-[130px] h-[40px] [border:none] bg-[#0492c2] rounded-[5px] text-white
+  hidden w-[130px] h-[40px] [border:none] bg-primary rounded-[5px] text-white
   font-semibold tracking-[3px] max-tablet-lg:hidden
 `;
 
@@ -106,6 +105,7 @@ interface CarouselProps {
 
 function Carousel({ currentNearbyAttraction = [] }: CarouselProps) {
   const user = useContext(UserContext);
+  const { openSignIn } = useSignIn();
   const [cityPageScheduleData, setCityPageScheduleData] = useImmer<Schedule[]>([]);
   const [clickedScheduleIndex, setClickedScheduleIndex] = useState<number>();
   const [clickedScheduleId, setClickedScheduleId] = useState<string>();
@@ -128,8 +128,6 @@ function Carousel({ currentNearbyAttraction = [] }: CarouselProps) {
   const onMapLoad = useCallback((map: google.maps.Map) => {
     mapRef.current = map;
   }, []);
-
-  const navigate = useNavigate();
   const [currentIndex, setCurrnetIndex] = useState(5);
 
   function nextPhotos() {
@@ -178,12 +176,7 @@ function Carousel({ currentNearbyAttraction = [] }: CarouselProps) {
   async function handleFavorite(placeId?: string) {
     if (!placeId) return;
     if (!user.uid) {
-      Swal.fire({
-        title: '請先登入唷！',
-        text: '您即將被導引至登入頁面~',
-        icon: 'warning',
-      });
-      navigate({ pathname: '/profile' });
+      openSignIn();
     } else {
       const userArticlesArray = doc(db, 'users', user.uid);
       if (liked) {
@@ -256,12 +249,7 @@ function Carousel({ currentNearbyAttraction = [] }: CarouselProps) {
 
   function handleUserOrNot() {
     if (!user.uid) {
-      Swal.fire({
-        title: '請先登入唷！',
-        text: '您即將被導引至登入頁面~',
-        icon: 'warning',
-      });
-      navigate({ pathname: '/profile' });
+      openSignIn();
     } else {
       setModalIsActive(false); setChooseScheduleModalIsActive(true);
     }

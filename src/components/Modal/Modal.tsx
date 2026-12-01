@@ -8,7 +8,7 @@ const ModalBackground = tw.div<{ active?: boolean }>`
 `;
 
 const ModalBox = tw.div<{ flexDirection?: React.CSSProperties['flexDirection'] }>`
-  flex w-[50vw] h-[30vw] bg-white rounded-[20px] z-[200] relative items-center
+  flex w-[50vw] h-[30vw] bg-card rounded-[20px] z-[200] relative items-center
   max-desktop:w-[600px] max-desktop:h-[370px] max-mobile-lg:w-[80vw] max-mobile-lg:h-[90vw]
   max-mobile-lg:flex-col max-mobile-lg:w-[80vw] max-mobile-lg:h-[110vw] max-mobile-sm:h-[120vw]
   ${(p) => (p.flexDirection === 'column' ? 'flex-col' : 'flex-row')}

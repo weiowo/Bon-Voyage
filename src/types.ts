@@ -7,6 +7,8 @@ export interface SchedulePlace {
   place_address: string;
   stay_time: number | string;
   place_id?: string;
+  /** Local-only key for drag and drop; stripped before saving. */
+  localKey?: string;
 }
 
 export interface TripDay<P = SchedulePlace> {
@@ -25,6 +27,8 @@ export interface Schedule {
   trip_days: TripDay[];
   members: string[];
   deleted: boolean;
+  /** ISO alpha-2 codes of countries the trip visits; filled in once by the passport page. */
+  country_codes?: string[];
 }
 
 export interface ArticlePlace {
@@ -59,6 +63,15 @@ export interface UserProfile {
   owned_article_ids: string[];
   loved_attraction_ids: string[];
   loved_article_ids: string[];
+  /** Countries the user added to their passport by hand. */
+  passport_stamps?: PassportStamp[];
+}
+
+export interface PassportStamp {
+  /** ISO 3166-1 alpha-2 country code. */
+  code: string;
+  /** yyyy-MM-dd */
+  date: string;
 }
 
 export interface ChatMessage {

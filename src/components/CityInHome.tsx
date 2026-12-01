@@ -7,9 +7,9 @@ const CityAtHomeWrapper = tw.div`
   max-mobile-lg:h-[740px]
 `;
 
-const CityAtHomeWrapperTitle = tw.div`
-  w-full h-[30px] flex justify-center items-center text-[24px] font-semibold
-  text-[#1F456E] mb-[60px] max-tablet:text-[25px] max-tablet:mb-[30px]
+const CityAtHomeWrapperTitle = tw.h2`
+  w-fit mx-auto font-display text-[30px] font-bold text-holo tracking-[-0.01em]
+  mb-[60px] max-tablet:mb-[30px] max-tablet:text-[24px]
 `;
 
 const CityAtHomeBelowPart = tw.div`
@@ -28,11 +28,11 @@ const FirstVerticalBlock = tw.div`
 `;
 
 const TainanWrapper = tw.div`
-  relative w-[33.5vw] h-[290px] overflow-hidden rounded-[10px] max-tablet:w-[60vw]
+  relative w-[33.5vw] h-[290px] overflow-hidden rounded-[18px] max-tablet:w-[60vw]
 `;
 
 const Tainan = tw.div`
-  absolute bg-center rounded-[10px] w-full h-full bg-[url(/images/tainan.webp)] bg-cover
+  absolute bg-center rounded-[18px] w-full h-full bg-[url(/images/tainan.webp)] bg-cover
   bg-no-repeat bg-[rgb(0,0,0,0.25)] [background-blend-mode:multiply] [transition:0.8s]
   hover:[transform:scale(1.2)]
 `;
@@ -46,11 +46,11 @@ const FirstVerticalBlockBelowPart = tw.div`
 `;
 
 const BarcelonaWrapper = tw.div`
-  relative w-[13vw] h-[140px] overflow-hidden rounded-[10px] max-tablet:w-[20vw]
+  relative w-[13vw] h-[140px] overflow-hidden rounded-[18px] max-tablet:w-[20vw]
 `;
 
 const Barcelona = tw.div`
-  relative rounded-[10px] bg-center w-full h-full bg-[url(/images/barcelona.webp)] bg-cover
+  relative rounded-[18px] bg-center w-full h-full bg-[url(/images/barcelona.webp)] bg-cover
   bg-no-repeat bg-[rgb(0,0,0,0.2)] [background-blend-mode:multiply] [transition:0.8s]
   hover:[transform:scale(1.2)] max-tablet:w-[20vw]
 `;
@@ -60,11 +60,11 @@ const BarcelonaTitle = tw.div`
 `;
 
 const ProvenceWrapper = tw.div`
-  relative w-[20vw] h-[140px] overflow-hidden rounded-[10px] max-tablet:w-[40vw]
+  relative w-[20vw] h-[140px] overflow-hidden rounded-[18px] max-tablet:w-[40vw]
 `;
 
 const Provence = tw.div`
-  relative rounded-[10px] bg-center w-[20vw] h-[140px] bg-[url(/images/provence.png)]
+  relative rounded-[18px] bg-center w-[20vw] h-[140px] bg-[url(/images/provence.png)]
   bg-cover bg-no-repeat bg-[rgb(0,0,0,0.1)] [background-blend-mode:multiply]
   [transition:0.8s] hover:[transform:scale(1.2)] max-tablet:w-[40vw]
 `;
@@ -74,12 +74,12 @@ const ProvenceTitle = tw.div`
 `;
 
 const SecondVerticalBlcokWrapper = tw.div`
-  relative w-[14.5vw] h-[430px] overflow-hidden rounded-[10px] max-tablet:w-[40vw]
+  relative w-[14.5vw] h-[430px] overflow-hidden rounded-[18px] max-tablet:w-[40vw]
   max-tablet:h-[380px] max-mobile-lg:h-[330px]
 `;
 
 const SecondVerticalBlcok = tw.div`
-  absolute rounded-[10px] bg-center w-full h-full bg-[url(/images/kyoto.webp)] bg-cover
+  absolute rounded-[18px] bg-center w-full h-full bg-[url(/images/kyoto.webp)] bg-cover
   bg-no-repeat bg-[rgb(0,0,0,0.1)] [background-blend-mode:multiply] [transition:0.8s]
   hover:[transform:scale(1.2)]
 `;
@@ -98,11 +98,11 @@ const ThridVerticalBlockUpperPart = tw.div`
 `;
 
 const NewYorkWrapper = tw.div`
-  relative w-[7.7vw] h-[172px] overflow-hidden rounded-[10px] max-tablet:w-[21vw]
+  relative w-[7.7vw] h-[172px] overflow-hidden rounded-[18px] max-tablet:w-[21vw]
 `;
 
 const NewYork = tw.div`
-  absolute rounded-[10px] bg-center w-full h-full bg-[url(/images/newyork.webp)] bg-cover
+  absolute rounded-[18px] bg-center w-full h-full bg-[url(/images/newyork.webp)] bg-cover
   bg-no-repeat bg-[rgb(0,0,0,0.2)] [background-blend-mode:multiply] [transition:0.8s]
   hover:[transform:scale(1.2)]
 `;
@@ -112,12 +112,12 @@ const NewYorkTitle = tw.div`
 `;
 
 const CamBridgeWrapper = tw.div`
-  relative w-[11.3vw] h-[172px] overflow-hidden rounded-[10px] max-tablet:w-[25vw]
+  relative w-[11.3vw] h-[172px] overflow-hidden rounded-[18px] max-tablet:w-[25vw]
   max-mobile-lg:w-[31vw]
 `;
 
 const CamBridge = tw.div`
-  absolute rounded-[10px] bg-center w-full h-full bg-[url(/images/cambridge.webp)] bg-cover
+  absolute rounded-[18px] bg-center w-full h-full bg-[url(/images/cambridge.webp)] bg-cover
   bg-no-repeat bg-[rgb(0,0,0,0)] [background-blend-mode:multiply] [transition:0.8s]
   hover:[transform:scale(1.2)]
 `;
@@ -127,12 +127,12 @@ const CamBridgeTitle = tw.div`
 `;
 
 const AmsterdamWrapper = tw.div`
-  relative w-[19vw] h-[258px] overflow-hidden rounded-[10px] max-tablet:w-[40vw]
+  relative w-[19vw] h-[258px] overflow-hidden rounded-[18px] max-tablet:w-[40vw]
   max-mobile-lg:w-[52vw]
 `;
 
 const Amsterdam = tw.div`
-  absolute rounded-[10px] bg-center w-full h-full bg-[url(/images/amsterdam.webp)] bg-cover
+  absolute rounded-[18px] bg-center w-full h-full bg-[url(/images/amsterdam.webp)] bg-cover
   bg-no-repeat bg-[rgb(0,0,0,0.25)] [background-blend-mode:multiply] [transition:0.8s]
   hover:[transform:scale(1.2)]
 `;
@@ -142,12 +142,12 @@ const AmsterdamTitle = tw.div`
 `;
 
 const FourthVerticalBlockWrapper = tw.div`
-  relative w-[18vw] h-[430px] overflow-hidden rounded-[10px] max-tablet:w-[25vw]
+  relative w-[18vw] h-[430px] overflow-hidden rounded-[18px] max-tablet:w-[25vw]
   max-tablet:h-[380px]
 `;
 
 const FourthVerticalBlock = tw.div`
-  absolute rounded-[10px] w-full h-full bg-center bg-[url(/images/paris_2.webp)] bg-cover
+  absolute rounded-[18px] w-full h-full bg-center bg-[url(/images/paris_2.webp)] bg-cover
   bg-no-repeat bg-[rgb(0,0,0,0.1)] [background-blend-mode:multiply] [transition:0.8s]
   hover:[transform:scale(1.1)] max-mobile-lg:hidden
 `;
@@ -163,12 +163,12 @@ const FifthVerticalBlock = tw.div`
 `;
 
 const MexicoWrapper = tw.div`
-  relative w-[15vw] h-[245px] overflow-hidden rounded-[10px] max-tablet:w-[35vw]
+  relative w-[15vw] h-[245px] overflow-hidden rounded-[18px] max-tablet:w-[35vw]
   max-mobile-lg:w-[45vw]
 `;
 
 const Mexico = tw.div`
-  absolute rounded-[10px] w-full h-full bg-center bg-[url(/images/mexico.webp)] bg-cover
+  absolute rounded-[18px] w-full h-full bg-center bg-[url(/images/mexico.webp)] bg-cover
   bg-no-repeat bg-[rgb(0,0,0,0.2)] [background-blend-mode:multiply] [transition:0.8s]
   hover:[transform:scale(1.1)]
 `;
@@ -178,12 +178,12 @@ const MexicoTitle = tw.div`
 `;
 
 const EgyptWrapper = tw.div`
-  relative w-[15vw] h-[185px] overflow-hidden rounded-[10px] max-tablet:w-[35vw]
+  relative w-[15vw] h-[185px] overflow-hidden rounded-[18px] max-tablet:w-[35vw]
   max-mobile-lg:w-[45vw] max-mobile-lg:h-[185px]
 `;
 
 const Egypt = tw.div`
-  absolute rounded-[10px] w-full h-full bg-center bg-[url(/images/egypt.webp)] bg-cover
+  absolute rounded-[18px] w-full h-full bg-center bg-[url(/images/egypt.webp)] bg-cover
   bg-no-repeat bg-[rgb(0,0,0,0.15)] [background-blend-mode:multiply] [transition:0.8s]
   hover:[transform:scale(1.2)]
 `;

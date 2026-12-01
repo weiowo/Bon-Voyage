@@ -2,37 +2,32 @@ import {
   GoogleMap, useLoadScript,
 } from '@react-google-maps/api';
 import React, {
-  useEffect, useState, useContext, useRef, useCallback, Fragment,
+  useEffect, useState, useRef, useCallback,
 } from 'react';
+import { ArrowLeft, Check, Plus } from 'lucide-react';
+import { toast } from '@/components/ui/sonner';
 import {
-  collection, doc, getDoc, getDocs, query, where, arrayUnion, updateDoc, onSnapshot,
+  doc, getDoc, updateDoc, onSnapshot,
 } from 'firebase/firestore';
 import { useImmer } from 'use-immer';
 import type { Draft } from 'immer';
 import { useLocation, Link } from '@/lib/router';
 import tw from '@/lib/tw';
-import UserContext from '../components/UserContextComponent';
 import db from '../utils/firebase-init';
 import Map from './Map';
 import GreyHeaderComponent from '../components/Headers/GreyHeader';
-import ChatRoom, {
-  ChatIcon, CloseIcon, ChatRoomTitle, MessagesDisplayArea, MessageBox, NameMessage,
-  Name, Message, UserPhoto, EnterArea, MessageInput, EnterMessageButton, UnreadMessage,
-} from '../components/ChatRoom/Chatroom';
+import TripChat from '../components/ChatRoom/TripChat';
 import ResultsArea, {
   SearchedPlace, RecommendPlaces, RecommendPlace, RecommendPlaceLeftArea,
   RecommendPlaceTitle, SearchedPlaceTitle, RecommendPlcePhoto,
 } from '../components/Schedule/SearchBox';
-import PlaceContainer, {
-  PlaceContainerInputArea, InputBox, DeleteIcon, StyledInput,
-  AddNewScheduleButton, AddNewScheduleIcon,
-} from '../components/Schedule/PlaceContainer';
-import DayContainer, { DayContainerTitle, DayContainerBoxes, DragIcon } from '../components/Schedule/DayContainer';
-import DurationDistanceArea, { CarClockIcon, CarClockIconArea } from '../components/Schedule/DurationDistance';
+import ItineraryEditor from '../components/Schedule/ItineraryEditor';
+import AiRecommend from '../components/Schedule/AiRecommend';
+import { useAiAccess } from '../lib/ai-client';
+import { useI18n } from '../lib/i18n';
 import PLACE_PHOTO from '../constants/place.photo';
-import ICONS from '../constants/schedule.page.icon';
 import type {
-  ChatRoom as ChatRoomData, RouteInfo, Schedule, SchedulePlace, TripDay,
+  RouteInfo, Schedule, SchedulePlace, TripDay,
 } from '../types';
 
 const ScheduleWrapper = tw.div`
@@ -40,8 +35,8 @@ const ScheduleWrapper = tw.div`
 `;
 
 const LeftContainer = tw.div<{ active?: boolean; show?: boolean }>`
-  flex-col items-center w-[45vw] overflow-scroll h-[calc(100vh_-_60px)]
-  [box-shadow:0_4px_8px_0_rgba(0,0,0,0.2),0_6px_20px_0_rgba(0,0,0,0.19)] z-[10]
+  flex-col items-center w-[45vw] overflow-y-auto h-[calc(100vh_-_60px)] bg-background
+  border-r border-solid border-border border-y-0 border-l-0 z-[10]
   [&::-webkit-scrollbar-track]:[-webkit-box-shadow:transparent]
   [&::-webkit-scrollbar-track]:rounded-[10px] [&::-webkit-scrollbar]:w-[3px]
   [&::-webkit-scrollbar]:hidden [&::-webkit-scrollbar-thumb]:rounded-[10px]
@@ -55,95 +50,63 @@ const RightContainer = tw.div`
   w-[55vw] max-tablet:block max-tablet:w-[0vw] max-tablet:h-[0vh]
 `;
 
-const AddDayButton = tw.button`
-  w-[26px] h-[26px] bg-[#C1C1C1] rounded-[50%] mb-[0px] [border:none] text-white
-  font-extrabold text-[16px] flex justify-center items-center cursor-pointer
-`;
-
-const ScheduleTitleAndCompleteButtonArea = tw.div`
-  w-[40vw] justify-between h-auto flex items-center mt-[20px] gap-[20px] max-tablet:w-full
-  max-tablet:pr-[20px] max-tablet:pl-[20px]
-`;
-
-const ScheduleTitle = tw.div`
-  text-[#226788] font-extrabold text-[17px]
-`;
-
-const DateContainer = tw.div`
-  flex justify-center items-center w-[40vw] gap-[15px] font-semibold max-tablet:w-full
-`;
-
-const CompleteButton = tw.button<{ isEditing?: boolean }>`
-  w-[50px] h-[30px] rounded-[10px] [border:solid_#226788_2px] font-semibold cursor-pointer
-  [justify-self:right]
-  ${(p) => (p.isEditing ? 'bg-[#226788]' : 'bg-white')}
-  ${(p) => (p.isEditing ? 'text-white' : 'text-[#226788]')}
-  ${(p) => (p.isEditing ? '[animation:hithere_1.1s_ease_3]' : '[animation:none]')}
-`;
-
 const AddAndSearchBox = tw.div<{ active?: boolean }>`
   w-[45vw] h-[calc(100vh_-_60px)] relative
-  [box-shadow:0_4px_8px_0_rgba(0,0,0,0.2),0_6px_20px_0_rgba(0,0,0,0.19)] z-[10]
+  shadow-card outline outline-border z-[10]
   max-tablet:w-full
   ${(p) => (p.active ? 'block' : 'hidden')}
 `;
 
 const AddToPlaceButton = tw.button`
-  h-[30px] w-[100px] bg-[#63B5DC] rounded-[8px] [border:none] font-semibold text-white
-  cursor-pointer
-`;
-
-const GoBackIcon = tw.img`
-  w-[32px] h-[32px]
+  h-[32px] px-[16px] bg-holo rounded-full [border:none] font-semibold text-white
+  cursor-pointer shrink-0 transition-all hover:shadow-glow
 `;
 
 const ChooseShowMapOrSchedule = tw.div`
   hidden max-tablet:flex max-tablet:items-center max-tablet:justify-center
   max-tablet:gap-[10px] max-tablet:text-[15px] max-tablet:font-semibold
   max-tablet:text-white max-tablet:w-full max-tablet:h-[50px] max-tablet:[border:none]
-  max-tablet:bg-[#226788] max-tablet:pb-[10px] max-tablet:pt-[10px]
+  max-tablet:bg-primary max-tablet:pb-[10px] max-tablet:pt-[10px]
   max-tablet:cursor-pointer max-tablet:fixed max-tablet:bottom-[0] max-tablet:z-[50]
 `;
 
 const SeperateLine = tw.div`
-  h-[90%] w-[1.2px] bg-white
+  h-[90%] w-[1.2px] bg-card
 `;
 
 const SchdeuleMapButton = tw.button`
   bg-transparent font-semibold w-full text-white [border:none] cursor-pointer
 `;
 
-interface DayDnDState {
-  draggedFrom: number | null;
-  draggedTo: number | null;
-  isDragging: boolean;
-  originalOrder: TripDay[];
-  updatedOrder: TripDay[];
-}
-
-interface PlaceDnDState {
-  placeDraggedFrom: number | null;
-  placeDraggedTo: number | null;
-  placeIsDragging: boolean;
-  placeOriginalOrder: SchedulePlace[];
-  placeUpdatedOrder: SchedulePlace[];
-}
-
-const initialDnDState: DayDnDState = {
-  draggedFrom: null,
-  draggedTo: null,
-  isDragging: false,
-  originalOrder: [],
-  updatedOrder: [],
+let keySeed = 0;
+/** Local-only key so drag and drop can track a stop. */
+const newPlaceKey = () => {
+  keySeed += 1;
+  return `p${Date.now().toString(36)}${keySeed}`;
 };
 
-const placeInitialDnDState: PlaceDnDState = {
-  placeDraggedFrom: null,
-  placeDraggedTo: null,
-  placeIsDragging: false,
-  placeOriginalOrder: [],
-  placeUpdatedOrder: [],
-};
+/** Gives days and stops local keys for React and drag and drop; never saved. */
+function withDayKeys(schedule: Schedule): Schedule {
+  return {
+    ...schedule,
+    trip_days: schedule.trip_days.map((day, index) => ({
+      ...day,
+      key: index,
+      places: day.places.map((place) => ({ ...place, localKey: newPlaceKey() })),
+    })),
+  };
+}
+
+/** The schedule as stored in Firestore, without the local keys. */
+function withoutLocalKeys(schedule: Schedule): Schedule {
+  return {
+    ...schedule,
+    trip_days: schedule.trip_days.map(({ key: _dayKey, ...day }) => ({
+      ...day,
+      places: day.places.map(({ localKey: placeKey, ...place }) => place),
+    })),
+  };
+}
 
 function SchedulePlan() {
   const { isLoaded } = useLoadScript({
@@ -169,26 +132,20 @@ function SchedulePlan() {
       if (draft) recipe(draft);
     });
   };
-  const [chatBox, updateChatBox] = useImmer<Partial<ChatRoomData>>({});
   const [recommendList, setRecommendList] = useState<google.maps.places.PlaceResult[]>([]);
-  const [inputMessage, setInputMessage] = useState('');
   const [active, setActive] = useState(false);
   const [selected, setSelected] = useState<Partial<google.maps.places.AutocompletePrediction>>({});
   const [clickedDayIndex, setClickedDayIndex] = useState(0);
-  const [openChat, setOpenChat] = useState(false);
-  const [unreadMessage, setUnreadMessage] = useState(0);
   const [schdeuleDisplay, setScheduleDisplay] = useState(true);
   const [mapDisplay, setMapDisplay] = useState(false);
   const [distance, setDistance] = useImmer<RouteInfo>({});
   const [duration, setDuration] = useImmer<RouteInfo>({});
-  const user = useContext(UserContext);
-  const [dragAndDrop, setDragAndDrop] = useState(initialDnDState);
-  const [placeDragAndDrop, setPlaceDragAndDrop] = useState(placeInitialDnDState);
   const [choosedDayIndex, setChoosedDayIndex] = useState(0);
   const [isEditing, setIsEditing] = useState(false);
   const { search } = useLocation();
   const existScheduleId = new URLSearchParams(search).get('id');
-  const messagesEndRef = useRef<HTMLDivElement>(null);
+  const aiAllowed = useAiAccess();
+  const { t } = useI18n();
 
   useEffect(() => {
     if (!existScheduleId) return;
@@ -197,32 +154,15 @@ function SchedulePlan() {
       const docRef = doc(db, 'schedules', scheduleId);
       const docSnap = await getDoc(docRef);
       const snapData = docSnap.data() as Schedule | undefined;
-      if (docSnap.exists() && snapData) {
-        const data: Schedule = {
-          ...snapData,
-          trip_days: snapData.trip_days.map((day, index) => ({ ...day, key: index })),
-        };
-        updateScheduleData(data);
-      }
-    }
-    async function getChatRoom() {
-      const chatRoomMessageIdRef = query(collection(db, 'chat_rooms'), where('schedule_id', '==', scheduleId));
-      const chatroom = await getDocs(chatRoomMessageIdRef);
-      chatroom.forEach((document) => {
-        updateChatBox(document.data() as ChatRoomData);
-      });
+      if (docSnap.exists() && snapData) updateScheduleData(withDayKeys(snapData));
     }
     getCertainSchedule();
-    getChatRoom();
-  }, [updateScheduleData, existScheduleId, updateChatBox]);
-
-  const newDay: TripDay = {
-    places: [],
-  };
+  }, [updateScheduleData, existScheduleId]);
 
   function addDayInSchedule() {
     updateSchedule((draft) => {
-      draft.trip_days.push(newDay);
+      const nextKey = Math.max(-1, ...draft.trip_days.map((day) => day.key ?? -1)) + 1;
+      draft.trip_days.push({ places: [], key: nextKey });
       const originalEndDateToMilliSecond = Date.parse(draft.end_date);
       const MilliSecondsToDate = new Date(originalEndDateToMilliSecond + 86400000)
         .toISOString();
@@ -232,15 +172,18 @@ function SchedulePlan() {
     setIsEditing(true);
   }
 
-  const newPlace: SchedulePlace = {
-    place_title: '',
-    place_address: '',
-    stay_time: 60,
-  };
-
   function addPlaceInDay(dayIndex: number) {
     updateSchedule((draft) => {
-      draft.trip_days[dayIndex]?.places.push(newPlace);
+      draft.trip_days[dayIndex]?.places.push({
+        place_title: '', place_address: '', stay_time: 60, localKey: newPlaceKey(),
+      });
+    });
+    setIsEditing(true);
+  }
+
+  function addRecommendedPlace(place: SchedulePlace) {
+    updateSchedule((draft) => {
+      draft.trip_days[choosedDayIndex]?.places.push({ ...place, localKey: newPlaceKey() });
     });
     setIsEditing(true);
   }
@@ -251,6 +194,10 @@ function SchedulePlan() {
         (item, index) => index !== targetDeleteDayIndex,
       );
     });
+    setChoosedDayIndex((current) => Math.max(0, Math.min(
+      current > targetDeleteDayIndex ? current - 1 : current,
+      (scheduleData?.trip_days.length ?? 1) - 2,
+    )));
     setIsEditing(true);
   }
 
@@ -264,30 +211,19 @@ function SchedulePlan() {
     setIsEditing(true);
   }
 
-  function updatePlaceTitle(placeTitle: string, dayIndex: number, placeIndex: number) {
+  function updatePlace(dayIndex: number, placeIndex: number, patch: Partial<SchedulePlace>) {
     updateSchedule((draft) => {
-      draft.trip_days[dayIndex].places[placeIndex].place_title = placeTitle;
+      Object.assign(draft.trip_days[dayIndex].places[placeIndex], patch);
     });
     setIsEditing(true);
   }
-  function updatePlaceAddress(placeAddress: string, dayIndex: number, placeIndex: number) {
-    updateSchedule((draft) => {
-      draft.trip_days[dayIndex].places[placeIndex].place_address = placeAddress;
-    });
+
+  function replaceDays(days: TripDay[], nextSelectedDay?: number) {
+    updateSchedule((draft) => { draft.trip_days = days; });
+    if (nextSelectedDay !== undefined && nextSelectedDay >= 0) setChoosedDayIndex(nextSelectedDay);
     setIsEditing(true);
   }
-  function updateStayTime(stayTime: string, dayIndex: number, placeIndex: number) {
-    if (Number(stayTime) > 1440) {
-      updateSchedule((draft) => {
-        draft.trip_days[dayIndex].places[placeIndex].stay_time = 1440;
-      });
-    } else {
-      updateSchedule((draft) => {
-        draft.trip_days[dayIndex].places[placeIndex].stay_time = stayTime;
-      });
-    }
-    setIsEditing(true);
-  }
+
   function updatePlaceTitleBySearch(placeTitle: string, selectedDayIndex: number) {
     updateSchedule((draft) => {
       draft.trip_days[selectedDayIndex]
@@ -307,7 +243,9 @@ function SchedulePlan() {
   async function setCompletedScheduleToDb() {
     if (existScheduleId && scheduleData) {
       const scheduleRef = doc(db, 'schedules', existScheduleId);
-      await updateDoc(scheduleRef, { ...scheduleData });
+      await updateDoc(scheduleRef, { ...withoutLocalKeys(scheduleData) });
+      setIsEditing(false);
+      toast.success(t('planner.saved'));
     }
   }
 
@@ -315,168 +253,14 @@ function SchedulePlan() {
     if (existScheduleId) {
       const theScheduleBeingEdited = doc(db, 'schedules', existScheduleId);
       return onSnapshot(theScheduleBeingEdited, (querySnapshot) => {
-        updateScheduleData(querySnapshot.data() as Schedule | undefined);
+        const snapData = querySnapshot.data() as Schedule | undefined;
+        updateScheduleData(snapData && withDayKeys(snapData));
       });
     }
     return undefined;
   }, [existScheduleId, updateScheduleData]);
 
-  const newMessage = {
-    user_id: user.uid,
-    user_name: user.displayName,
-    message: inputMessage,
-    sent_time: new Date(),
-    photo_url: user.photoURL,
-    unread: false,
-  };
-
-  async function addNewMessageToFirestoreFirst() {
-    if (!chatBox.chat_room_id) return;
-    const chatRoomMessageArray = doc(db, 'chat_rooms', chatBox.chat_room_id);
-    await updateDoc(chatRoomMessageArray, {
-      messages: arrayUnion(newMessage),
-    });
-  }
-
-  const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
-  };
-
-  useEffect(() => {
-    scrollToBottom();
-  }, [chatBox]);
-
-  const handleEnter = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === 'Enter') {
-      e.preventDefault();
-      setInputMessage(''); addNewMessageToFirestoreFirst();
-    }
-  };
-
-  useEffect(() => {
-    if (existScheduleId) {
-      const chatRoomMessageArray = query(collection(db, 'chat_rooms'), where('schedule_id', '==', existScheduleId));
-      return onSnapshot(chatRoomMessageArray, (querySnapshot) => {
-        if (openChat === false) {
-          querySnapshot.forEach((document) => {
-            updateChatBox(document.data() as ChatRoomData);
-            setUnreadMessage((prev) => prev + 1);
-          });
-        } else if (openChat === true) {
-          querySnapshot.forEach((document) => {
-            updateChatBox(document.data() as ChatRoomData);
-            setUnreadMessage(0);
-          });
-        }
-      });
-    }
-    return undefined;
-  }, [existScheduleId, updateChatBox, openChat]);
-
-  const weekday = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
-
   if (!isLoaded) return <div>...</div>;
-
-  const onDragStart = (event: React.DragEvent<HTMLElement>) => {
-    const initialPosition = Number(event.currentTarget.dataset.position);
-    setDragAndDrop({
-      ...dragAndDrop,
-      draggedFrom: initialPosition,
-      isDragging: true,
-      originalOrder: scheduleData?.trip_days ?? [],
-    });
-  };
-
-  const onDragOver = (event: React.DragEvent<HTMLElement>) => {
-    event.preventDefault();
-    let newList = dragAndDrop.originalOrder;
-    const { draggedFrom } = dragAndDrop;
-    if (draggedFrom === null) return;
-    const draggedTo = Number(event.currentTarget.dataset.position);
-    const itemDragged = newList[draggedFrom];
-    const remainingItems = newList.filter((item, index) => index !== draggedFrom);
-    newList = [
-      ...remainingItems.slice(0, draggedTo),
-      itemDragged,
-      ...remainingItems.slice(draggedTo),
-    ];
-    if (draggedTo !== dragAndDrop.draggedTo) {
-      setDragAndDrop({
-        ...dragAndDrop,
-        updatedOrder: newList,
-        draggedTo,
-      });
-    }
-  };
-
-  const onDrop = () => {
-    updateSchedule((draft) => {
-      draft.trip_days = dragAndDrop.updatedOrder;
-    });
-    setDragAndDrop({
-      ...dragAndDrop,
-      draggedFrom: null,
-      draggedTo: null,
-      isDragging: false,
-    });
-  };
-  const onDragLeave = () => {
-    setDragAndDrop({
-      ...dragAndDrop,
-      draggedTo: null,
-    });
-  };
-
-  const onPlaceDragStart = (event: React.DragEvent<HTMLElement>) => {
-    const initialPosition = Number(event.currentTarget.dataset.position);
-    setPlaceDragAndDrop({
-      ...placeDragAndDrop,
-      placeDraggedFrom: initialPosition,
-      placeIsDragging: true,
-      placeOriginalOrder: scheduleData?.trip_days[choosedDayIndex]?.places ?? [],
-    });
-  };
-  const onPlaceDragOver = (event: React.DragEvent<HTMLElement>) => {
-    event.preventDefault();
-    let placeNewList = placeDragAndDrop.placeOriginalOrder;
-    const { placeDraggedFrom } = placeDragAndDrop;
-    if (placeDraggedFrom === null) return;
-    const placeDraggedTo = Number(event.currentTarget.dataset.position);
-    const placeItemDragged = placeNewList[placeDraggedFrom];
-    const placeRemainingItems = placeNewList?.filter((item, index) => index !== placeDraggedFrom);
-    placeNewList = [
-      ...placeRemainingItems.slice(0, placeDraggedTo),
-      placeItemDragged,
-      ...placeRemainingItems.slice(placeDraggedTo),
-    ];
-
-    if (placeDraggedTo !== placeDragAndDrop.placeDraggedTo) {
-      setPlaceDragAndDrop({
-        ...placeDragAndDrop,
-        placeUpdatedOrder: placeNewList,
-        placeDraggedTo,
-      });
-    }
-  };
-
-  const onPlaceDrop = () => {
-    updateSchedule((draft) => {
-      draft.trip_days[choosedDayIndex].places = placeDragAndDrop?.placeUpdatedOrder;
-    });
-    setPlaceDragAndDrop({
-      ...placeDragAndDrop,
-      placeDraggedFrom: null,
-      placeDraggedTo: null,
-      placeIsDragging: false,
-    });
-  };
-
-  const onPlaceDragLeave = () => {
-    setPlaceDragAndDrop({
-      ...placeDragAndDrop,
-      placeDraggedTo: null,
-    });
-  };
 
   return (
     <>
@@ -523,129 +307,81 @@ function SchedulePlan() {
           </ResultsArea>
         </AddAndSearchBox>
         <LeftContainer active={active} show={schdeuleDisplay}>
-          <ScheduleTitleAndCompleteButtonArea>
-            <Link to="/my-schedules">
-              <GoBackIcon src={ICONS?.GO_BACK_ICON} />
-            </Link>
-            <ScheduleTitle>
-              行程：
-              {scheduleData ? scheduleData.title : ''}
-            </ScheduleTitle>
-            <Link to="/my-schedules">
-              <CompleteButton isEditing={isEditing} onClick={() => setCompletedScheduleToDb()} type="button">儲存</CompleteButton>
-            </Link>
-          </ScheduleTitleAndCompleteButtonArea>
-          <DateContainer>
-            { scheduleData?.trip_days
-              ? (
-                <p>
-                  {new Date(Date.parse(scheduleData?.embark_date)
-               + (0 * 86400000))?.toISOString()?.split('T')?.[0]}
-                  { scheduleData?.trip_days.length > 1 ? `～${new Date(Date.parse(scheduleData?.embark_date)
-               + ((scheduleData.trip_days.length - 1) * 86400000))?.toISOString()?.split('T')?.[0]}` : ''}
-                </p>
-              )
-              : ''}
-            <AddDayButton type="button" onClick={() => addDayInSchedule()}>＋</AddDayButton>
-          </DateContainer>
-          <DayContainer>
-            {scheduleData ? scheduleData?.trip_days
-              ?.map((dayItem, dayIndex) => (
-                <DayContainerTitle
-                  active={dayIndex === choosedDayIndex}
-                  onClick={() => { setChoosedDayIndex(dayIndex); }}
-                  key={dayItem.key}
-                  data-position={dayIndex}
-                  draggable
-                  onDragStart={onDragStart}
-                  onDragOver={onDragOver}
-                  onDrop={onDrop}
-                  onDragLeave={onDragLeave}
-                  className={dragAndDrop && dragAndDrop.draggedTo === Number(dayIndex) ? 'dropArea' : ''}
-                >
-                  <DragIcon src={dayIndex === choosedDayIndex ? ICONS?.WHITE_DRAG_ICON : ICONS?.DRAG_ICON} style={{ width: '15px', height: '15px', marginRight: '3px' }} />
-                  {new Date(Date.parse(scheduleData?.embark_date) + (dayIndex * 86400000))?.toISOString()?.split('T')?.[0]?.split('-')?.[1]}
-                  /
-                  {new Date(Date.parse(scheduleData?.embark_date) + (dayIndex * 86400000))?.toISOString()?.split('T')?.[0]?.split('-')?.[2]}
-                  <br />
-                  {weekday[(new Date(scheduleData?.embark_date).getDay() + dayIndex) % 7]}
-                  <DeleteIcon style={{ width: '18px', height: '18px', marginLeft: '5px' }} src={dayIndex === choosedDayIndex ? ICONS?.WHITE_BIN_ICON : ICONS?.GREY_BIN_ICON} onClick={() => deleteCertainDay(dayIndex)} />
-                </DayContainerTitle>
-              ))
-              : ''}
-          </DayContainer>
-          {scheduleData ? scheduleData?.trip_days[choosedDayIndex]?.places
-            ?.map((placeItem, placeIndex) => (
-              <Fragment key={`${placeItem?.place_address}`}>
-                {(placeIndex !== 0
-                  ? (
-                    <DurationDistanceArea>
-                      <CarClockIconArea>
-                        <CarClockIcon src={ICONS?.CAR_ICON} />
-                        {distance?.[choosedDayIndex]?.[placeIndex - 1] ?? ''}
-                      </CarClockIconArea>
-                      <CarClockIconArea>
-                        <CarClockIcon src={ICONS?.CLOCK_ICON} />
-                        {duration?.[choosedDayIndex]?.[placeIndex - 1] ?? ''}
-                      </CarClockIconArea>
-                    </DurationDistanceArea>
-                  )
-                  : '')}
-                <PlaceContainer
-                  data-position={placeIndex}
-                  draggable
-                  onDragStart={onPlaceDragStart}
-                  onDragOver={onPlaceDragOver}
-                  onDrop={onPlaceDrop}
-                  onDragLeave={onPlaceDragLeave}
-                >
-                  <DragIcon src={ICONS?.DRAG_ICON} />
-                  <PlaceContainerInputArea>
-                    <InputBox style={{ width: '50px' }}>
-                      <StyledInput
-                        style={{ width: '40px' }}
-                        value={placeItem?.stay_time}
-                        onChange={(e) => {
-                          updateStayTime(e.target.value, choosedDayIndex, placeIndex);
-                        }}
-                      />
-                      <div style={{ fontSize: '14px' }}>分</div>
-                    </InputBox>
-                    <InputBox>
-                      <StyledInput
-                        value={placeItem?.place_title}
-                        onChange={(e) => {
-                          updatePlaceTitle(e.target.value, choosedDayIndex, placeIndex);
-                        }}
-                      />
-                    </InputBox>
-                    <InputBox>
-                      <StyledInput
-                        value={placeItem?.place_address}
-                        onChange={(e) => {
-                          updatePlaceAddress(e.target.value, choosedDayIndex, placeIndex);
-                        }}
-                      />
-                    </InputBox>
-                  </PlaceContainerInputArea>
-                  <DeleteIcon
-                    src={ICONS?.BLUE_BIN_ICON}
-                    onClick={() => deleteCertainPlace(choosedDayIndex, placeIndex)}
-                  />
-                </PlaceContainer>
-              </Fragment>
-            ))
-            : ''}
-          <DayContainerBoxes />
-          <AddNewScheduleButton type="button" onClick={() => { setActive(true); setScheduleDisplay(false); addPlaceInDay(choosedDayIndex); setClickedDayIndex(choosedDayIndex); }}>
-            新增景點
-            <AddNewScheduleIcon alt="add-new-schedule" src={ICONS?.PLUS_ICON} />
-          </AddNewScheduleButton>
+          <div className="sticky top-[0] z-[5] w-full border-b border-solid border-border border-x-0 border-t-0 bg-glass px-[20px] py-[14px] backdrop-blur-xl">
+            <div className="flex items-center gap-[12px]">
+              <Link
+                to="/my-schedules"
+                aria-label={t('planner.back')}
+                className="inline-flex h-[36px] w-[36px] shrink-0 items-center justify-center rounded-full border border-solid border-border bg-card text-foreground hover:border-primary"
+              >
+                <ArrowLeft className="size-[17px]" />
+              </Link>
+              <div className="min-w-0 flex-1 text-left">
+                <h1 className="m-0 truncate font-display text-[20px] font-bold text-foreground">{scheduleData?.title}</h1>
+                {scheduleData && (
+                  <p className="m-0 text-[13px] text-muted-foreground">
+                    {`${scheduleData.embark_date.replaceAll('-', '/')} – ${new Date(Date.parse(scheduleData.embark_date)
+                      + (scheduleData.trip_days.length - 1) * 86400000).toISOString().slice(5, 10).replace('-', '/')}`}
+                  </p>
+                )}
+              </div>
+              <button
+                type="button"
+                onClick={() => setCompletedScheduleToDb()}
+                className={`inline-flex h-[38px] shrink-0 items-center gap-[6px] rounded-full px-[16px] text-[14px] font-semibold cursor-pointer transition-all ${isEditing
+                  ? 'border-0 bg-holo text-white shadow-glow'
+                  : 'border border-solid border-border bg-card text-foreground'}`}
+              >
+                <Check className="size-[15px]" />
+                {t('planner.save')}
+              </button>
+            </div>
+          </div>
+          {scheduleData && (
+            <div className="w-full">
+              <ItineraryEditor
+                days={scheduleData.trip_days}
+                embarkDate={scheduleData.embark_date}
+                selectedDay={choosedDayIndex}
+                distance={distance}
+                duration={duration}
+                onSelectDay={setChoosedDayIndex}
+                onAddDay={() => addDayInSchedule()}
+                onDeleteDay={(index) => deleteCertainDay(index)}
+                onChangeDays={(days, next) => replaceDays(days, next)}
+                onUpdatePlace={(day, place, patch) => updatePlace(day, place, patch)}
+                onDeletePlace={(dayIndex, placeIndex) => deleteCertainPlace(dayIndex, placeIndex)}
+              />
+            </div>
+          )}
+          {aiAllowed && scheduleData && (
+            <AiRecommend
+              map={() => mapRef.current}
+              scheduleData={scheduleData}
+              dayIndex={choosedDayIndex}
+              onAdd={(place) => addRecommendedPlace(place)}
+            />
+          )}
+          <div className="sticky bottom-[0] mt-auto w-full bg-gradient-to-t from-[var(--background)] via-[var(--background)] to-transparent px-[16px] pb-[16px] pt-[24px] max-tablet:pb-[66px]">
+            <button
+              type="button"
+              onClick={() => {
+                setActive(true);
+                setScheduleDisplay(false);
+                addPlaceInDay(choosedDayIndex);
+                setClickedDayIndex(choosedDayIndex);
+              }}
+              className="inline-flex h-[48px] w-full items-center justify-center gap-[8px] rounded-[16px] border-0 bg-holo text-[15px] font-semibold text-white cursor-pointer shadow-glow transition-all hover:brightness-105"
+            >
+              <Plus className="size-[18px]" />
+              {t('planner.addPlace')}
+            </button>
+          </div>
         </LeftContainer>
         <ChooseShowMapOrSchedule>
-          <SchdeuleMapButton type="button" onClick={() => { setScheduleDisplay(true); setActive(false); setMapDisplay(false); }}>顯示行程</SchdeuleMapButton>
+          <SchdeuleMapButton type="button" onClick={() => { setScheduleDisplay(true); setActive(false); setMapDisplay(false); }}>{t('planner.showSchedule')}</SchdeuleMapButton>
           <SeperateLine />
-          <SchdeuleMapButton type="button" onClick={() => { setScheduleDisplay(false); setMapDisplay(true); }}>顯示地圖</SchdeuleMapButton>
+          <SchdeuleMapButton type="button" onClick={() => { setScheduleDisplay(false); setMapDisplay(true); }}>{t('planner.showMap')}</SchdeuleMapButton>
         </ChooseShowMapOrSchedule>
         <RightContainer>
           <Map
@@ -656,60 +392,14 @@ function SchedulePlan() {
             setDistance={setDistance}
             setDuration={setDuration}
             mapDisplay={mapDisplay}
+            dayIndex={choosedDayIndex}
             onClickClose={() => {
               setScheduleDisplay(true);
               setActive(false);
             }}
           />
         </RightContainer>
-        <ChatRoom openChat={openChat}>
-          <ChatRoomTitle>
-            聊天室
-            <CloseIcon src={ICONS?.CLOSE_CHAT_ICON} onClick={() => setOpenChat(false)} />
-          </ChatRoomTitle>
-          <MessagesDisplayArea>
-            {chatBox ? chatBox?.messages?.map((item) => (
-              <MessageBox key={item?.message} ref={messagesEndRef}>
-                <UserPhoto src={item?.photo_url} />
-                <NameMessage>
-                  <Name>
-                    {item?.user_name}
-                  </Name>
-                  <Message>{item?.message}</Message>
-                </NameMessage>
-              </MessageBox>
-            )) : ''}
-          </MessagesDisplayArea>
-          <EnterArea>
-            <MessageInput
-              onKeyPress={handleEnter}
-              value={inputMessage}
-              onChange={(e) => {
-                setInputMessage(e.target.value);
-              }}
-            />
-            <EnterMessageButton onClick={() => { setInputMessage(''); addNewMessageToFirestoreFirst(); }}>
-              send
-            </EnterMessageButton>
-          </EnterArea>
-        </ChatRoom>
-        <div>
-          {unreadMessage > 1 && openChat === false
-            ? (
-              <UnreadMessage
-                active={unreadMessage > 1 && openChat === false}
-              >
-                {unreadMessage - 1 }
-              </UnreadMessage>
-            )
-            : ''}
-          <ChatIcon
-            active={unreadMessage > 1 && openChat === false}
-            src={ICONS?.SPEAK_ICON}
-            openChat={openChat}
-            onClick={() => setOpenChat(true)}
-          />
-        </div>
+        {existScheduleId && <TripChat scheduleId={existScheduleId} />}
       </ScheduleWrapper>
       <GoogleMap
         id="map"

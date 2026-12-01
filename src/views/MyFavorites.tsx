@@ -1,458 +1,150 @@
-import Swal from 'sweetalert2';
 import React, {
-  useEffect, useContext, useState, useRef, useCallback,
+  useCallback, useContext, useEffect, useRef, useState,
 } from 'react';
 import {
-  getDoc, doc, updateDoc, arrayRemove,
+  arrayRemove, arrayUnion, doc, getDoc, updateDoc,
 } from 'firebase/firestore';
-import { Link, useNavigate } from '@/lib/router';
 import { GoogleMap, useLoadScript, type LoadScriptProps } from '@react-google-maps/api';
-import { useImmer } from 'use-immer';
-import produce from 'immer';
-import tw from '@/lib/tw';
-import GreyHeaderComponent from '../components/Headers/GreyHeader';
-import ProfileSideBarElement from '../components/ProfileSideBar';
-import db from '../utils/firebase-init';
-import UserContext from '../components/UserContextComponent';
-import REMINDER_ICONS from '../constants/reminder.icon';
-import SchedulesWrapper, {
-  ConfirmDayButton, CurrentSchedulesTitle, ScheduleBoxWrapper, ScheduleBox, ScheduleTitle,
-} from '../components/Modal/ScheduleChoice';
-import LeftButton from '../components/Modal/GoBackButton';
-import WriteArticleRemind, {
-  WriteArticleImg, WriteRightArea, WriteText, WriteButton,
-} from '../components/Reminder/CreateArticle';
-import Modal from '../components/Modal/Modal';
-import CloseModalButton from '../components/Modal/CloseButton';
-import ARTICLE_COVER from '../constants/article.cover';
-import Line from '../components/Line';
-import MyArticle, {
-  CoverPhotoInMyArticle, MyArticleBelowArea, MyArticleTitle, MyArticleSummary,
-} from '../components/Cards/Article';
-import type {
-  Article, Attraction, Schedule, SchedulePlace,
-} from '../types';
+import { Heart, Loader2 } from 'lucide-react';
+import { Link } from '@/lib/router';
+import { cn } from '@/lib/utils';
+import { useI18n } from '@/lib/i18n';
+import { buttonVariants } from '@/components/ui/button';
+import AccountLayout from '../components/Account/AccountLayout';
+import EmptyState from '../components/Account/EmptyState';
+import PageTabs from '../components/Account/PageTabs';
+import StoryCard from '../components/Account/StoryCard';
 import PlaceDetailModal from '../components/Modal/PlaceDetailModal';
+import AddToScheduleDialog from '../components/Account/AddToScheduleDialog';
+import { loadPlaceDetails, type PlaceDetails } from '../lib/place-details';
+import UserContext from '../components/UserContextComponent';
+import ARTICLE_COVER from '../constants/article.cover';
+import db from '../utils/firebase-init';
+import { loadDocs, pickCover } from '../lib/account-data';
+import type { Article, Attraction, UserProfile } from '../types';
 
-const PageWrapper = tw.div`
-  w-full h-[calc(100vh_-_60px)] flex flex-row pt-[60px] max-tablet:justify-center
-`;
-
-const MyArticlesArea = tw.div`
-  w-[80vw] h-[85vh] flex flex-col pl-[50px] mt-[30px] max-tablet:pl-[0px]
-  max-tablet:w-[93vw]
-`;
-
-const MyPageTitle = tw.div`
-  w-[90%] h-auto text-[28px] font-semibold text-left max-tablet:text-center
-  max-tablet:text-[25px] max-tablet:w-full
-`;
-
-const Tabs = tw.div`
-  flex w-[90%] h-auto gap-[20px] mt-[10px] max-tablet:w-full
-`;
-
-const Tab = tw.div<{ isClicked?: boolean }>`
-  w-[50px] h-[30px] text-[15px] font-medium flex items-center justify-center cursor-pointer
-  ${(p) => (p.isClicked ? 'bg-[#E6D1F2]' : '')}
-  ${(p) => (p.isClicked ? 'text-black' : '[color:grey]')}
-`;
-
-const MyArticlesContainer = tw.div<{ isClicked?: boolean }>`
-  w-[90%] flex-wrap gap-[15px] mt-[10px] pb-[10px] pl-[5px] overflow-auto
-  [&::-webkit-scrollbar-track]:[-webkit-box-shadow:transparent]
-  [&::-webkit-scrollbar-track]:rounded-[10px] [&::-webkit-scrollbar-track]:bg-transparent
-  [&::-webkit-scrollbar]:w-[6px] [&::-webkit-scrollbar]:bg-transparent
-  [&::-webkit-scrollbar-thumb]:rounded-[10px]
-  [&::-webkit-scrollbar-thumb]:[-webkit-box-shadow:transparent]
-  [&::-webkit-scrollbar-thumb]:bg-[#D3D3D3] max-tablet:w-full max-tablet:justify-center
-  max-tablet:pl-[0px] max-mobile-xs:gap-[5px]
-  ${(p) => (p.isClicked ? 'flex' : 'hidden')}
-`;
-
-const UpperLine = tw.div`
-  h-[1px] shrink-0 [background-color:grey] w-[90%] max-tablet:w-full
-`;
-
-const StyledLink = tw(Link)`
-  cursor-pointer [text-decoration:none] text-white [border:none]
-`;
+type Tab = 'articles' | 'places';
 
 const libraries: LoadScriptProps['libraries'] = ['places'];
+const hiddenMapStyle = { height: '0px', width: '0px' };
 
-const mapContainerStyle = {
-  height: '0vh',
-  width: '0vw',
-};
-
-function MyLovedArticles() {
+function MyFavorites() {
+  const { t, locale } = useI18n();
   const user = useContext(UserContext);
-  const [myLovedArticles, setMyLovedArticles] = useImmer<Article[]>([]);
-  const [myLovedAttractions, setMyLovedAttractions] = useImmer<Attraction[]>([]);
-  const [publishIsClicked, setPublishIsClciked] = useState(true);
-  const [saveIsClicked, setSaveIsClciked] = useState(false);
-  const navigate = useNavigate();
-  const [liked, setLiked] = useState(false);
-  // 是這個人所有行程！不是單一!
-  const [categoryPageScheduleData, setCategoryPageScheduleData] = useImmer<Schedule[]>([]);
-  const [clickedScheduleIndex, setClickedScheduleIndex] = useState<number>(); // 點到的那個行程的index!
-  const [clickedScheduleId, setClickedScheduleId] = useState<string>(); // 點到的那個行程的ID!
-  const [dayIndex, setDayIndex] = useState<number>();
-  const [modalIsActive, setModalIsActive] = useState(false);
-  const [chooseScheduleModalIsActive, setChooseScheduleModalIsActive] = useState(false);
-  const [chooseDayModalIsActive, setChooseDayModalIsActive] = useState(false);
-  const [modalDetail, setModalDetail] = useState<google.maps.places.PlaceResult>({});
+  const [articles, setArticles] = useState<Article[]>();
+  const [places, setPlaces] = useState<Attraction[]>();
+  const [tab, setTab] = useState<Tab>('articles');
+  const [detail, setDetail] = useState<PlaceDetails>();
+  const [detailOpen, setDetailOpen] = useState(false);
+  const [liked, setLiked] = useState(true);
+  const [addOpen, setAddOpen] = useState(false);
 
   const { isLoaded } = useLoadScript({
     googleMapsApiKey: process.env.NEXT_PUBLIC_GOOGLE_API_KEY,
     libraries,
   });
-
   const mapRef = useRef<google.maps.Map | undefined>(undefined);
-  const onMapLoad = useCallback((map: google.maps.Map) => {
-    mapRef.current = map;
-  }, []);
+  const onMapLoad = useCallback((map: google.maps.Map) => { mapRef.current = map; }, []);
 
   useEffect(() => {
-    async function getUser() {
-      if (!user?.uid) { return; }
-      const docRef = doc(db, 'users', user.uid);
-      const docSnap = await getDoc(docRef);
-      function getLovedArticles() {
-        docSnap.data()?.loved_article_ids?.forEach(async (item: string) => {
-          const docs = doc(db, 'articles', item);
-          const Snap = await getDoc(docs);
-          if (Snap.exists()) {
-            setMyLovedArticles((draft) => {
-              draft.push(Snap.data() as Article);
-            });
-          }
-        });
-      }
-      function getLovedAttractions() {
-        docSnap.data()?.loved_attraction_ids?.forEach(async (item: string) => {
-          const docs = doc(db, 'attractions', item);
-          const Snap = await getDoc(docs);
-          if (Snap.exists()) {
-            setMyLovedAttractions((draft) => {
-              draft.push(Snap.data() as Attraction);
-            });
-          }
-        });
-      }
-      getLovedArticles();
-      getLovedAttractions();
-    }
-    getUser();
-  }, [setMyLovedArticles, setMyLovedAttractions, user.uid]);
+    if (!user.uid) return undefined;
+    let cancelled = false;
+    (async () => {
+      const profile = (await getDoc(doc(db, 'users', user.uid!))).data() as UserProfile | undefined;
+      const [lovedArticles, lovedPlaces] = await Promise.all([
+        loadDocs<Article>('articles', profile?.loved_article_ids),
+        loadDocs<Attraction>('attractions', profile?.loved_attraction_ids),
+      ]);
+      if (!cancelled) { setArticles(lovedArticles); setPlaces(lovedPlaces); }
+    })();
+    return () => { cancelled = true; };
+  }, [user.uid]);
 
-  useEffect(() => {
-    async function getUserArrayList() {
-      if (!user?.uid) { return; }
-      const docRef = doc(db, 'users', user.uid);
-      const docSnap = await getDoc(docRef);
-      function getSchedulesFromList() {
-        docSnap.data()?.owned_schedule_ids?.forEach(async (item: string) => {
-          const docs = doc(db, 'schedules', item);
-          const Snap = await getDoc(docs);
-          if (Snap.exists()) {
-            if (Snap.data().deleted === false) {
-              setCategoryPageScheduleData((draft) => {
-                draft.push(Snap.data() as Schedule);
-              });
-            }
-          }
-        });
-      }
-      getSchedulesFromList();
-    }
-    getUserArrayList();
-  }, [setCategoryPageScheduleData, user.uid]);
-
-  // 確認加入
-
-  function ComfirmedAdded() {
-    if (clickedScheduleIndex === undefined || dayIndex === undefined || !clickedScheduleId) return;
-    const scheduleId = clickedScheduleId;
-    const scheduleIndex = clickedScheduleIndex;
-    const newPlace: SchedulePlace = {
-      place_title: modalDetail?.name ?? '',
-      place_address: modalDetail?.formatted_address ?? '',
-      stay_time: 60,
-    };
-    const newScheduleData = produce(categoryPageScheduleData, (draft) => {
-      draft[clickedScheduleIndex]?.trip_days[dayIndex].places.push(newPlace);
+  function openPlace(place: Attraction) {
+    setLiked(true);
+    setDetail({
+      name: place.place_title,
+      formatted_address: place.place_address,
+      place_id: place.place_id,
     });
-    setCategoryPageScheduleData(newScheduleData);
-    async function passAddedDataToFirestore() {
-      const scheduleRef = doc(db, 'schedules', scheduleId);
-      await updateDoc(scheduleRef, { ...newScheduleData[scheduleIndex] });
-    }
-    passAddedDataToFirestore();
-  }
-  function handleUserOrNot() {
-    if (!user.uid) {
-      Swal.fire({
-        title: '請先登入唷！',
-        text: '您即將被導引至登入頁面~',
-        icon: 'warning',
-      });
-      navigate({ pathname: '/profile' });
-    } else {
-      setModalIsActive(false); setChooseScheduleModalIsActive(true);
-    }
-  }
-
-  async function checkLikeOrNot(placeId: string) {
-    if (!user.uid) return;
-    const userArticlesArray = doc(db, 'users', user.uid);
-    const docSnap = await getDoc(userArticlesArray);
-    if (docSnap.data()?.loved_attraction_ids?.includes(placeId)) {
-      setLiked(true);
-    } else {
-      setLiked(false);
-    }
-  }
-
-  function ShowDetailNCheckLikedOrNot(clickedPlaceId: string) {
-    if (user.uid) {
-      checkLikeOrNot(clickedPlaceId);
-    } else {
-      setLiked(false);
-    }
-    setModalIsActive(true);
-    const placeRequest = {
-      placeId: clickedPlaceId,
-    };
+    setDetailOpen(true);
     if (!mapRef.current) return;
-    const service = new google.maps.places.PlacesService(mapRef.current);
-    service.getDetails(placeRequest, (place, status) => {
-      if (status === google.maps.places.PlacesServiceStatus.OK && place) {
-        setModalDetail(place);
-      }
-    });
+    loadPlaceDetails(mapRef.current, place.place_id, locale, place.place_url || undefined)
+      .then((details) => { if (details) setDetail(details); });
   }
 
-  function handleModalClose() {
-    setModalIsActive(false);
-  }
-
-  async function handleFavorite(placeId?: string) {
-    if (!placeId) return;
-    if (!user.uid) {
-      Swal.fire({
-        title: '請先登入唷！',
-        text: '您即將被導引至登入頁面~',
-        icon: 'warning',
-      });
-      navigate({ pathname: '/profile' });
+  async function toggleFavorite(placeId?: string) {
+    if (!placeId || !user.uid) return;
+    const userRef = doc(db, 'users', user.uid);
+    if (liked) {
+      setLiked(false);
+      setPlaces((list) => list?.filter((p) => p.place_id !== placeId));
+      await updateDoc(userRef, { loved_attraction_ids: arrayRemove(placeId) });
     } else {
-      const userArticlesArray = doc(db, 'users', user.uid);
-      if (liked) {
-        setLiked(false);
-        await updateDoc(userArticlesArray, {
-          loved_attraction_ids: arrayRemove(placeId),
-        });
-      } else if (!liked) {
-        setLiked(true);
-      }
+      setLiked(true);
+      await updateDoc(userRef, { loved_attraction_ids: arrayUnion(placeId) });
     }
   }
 
-  if (!isLoaded) return null;
+  const loading = articles === undefined || places === undefined;
+  const exploreButton = (
+    <Link to="/" className={cn(buttonVariants({ variant: 'holo' }), '[text-decoration:none]')}>
+      {t('favorites.explore')}
+    </Link>
+  );
 
   return (
-    <>
-      <GoogleMap
-        id="map"
-        mapContainerStyle={mapContainerStyle}
-        onLoad={onMapLoad}
+    <AccountLayout title={t('favorites.title')} description={t('favorites.description')}>
+      {isLoaded && <GoogleMap mapContainerStyle={hiddenMapStyle} onLoad={onMapLoad} />}
+      <PageTabs
+        value={tab}
+        onChange={setTab}
+        tabs={[
+          { value: 'articles', label: t('favorites.articles'), count: articles?.length },
+          { value: 'places', label: t('favorites.places'), count: places?.length },
+        ]}
       />
-      <GreyHeaderComponent />
-      <PageWrapper>
-        <ProfileSideBarElement />
-        <Line />
-        <MyArticlesArea>
-          <MyPageTitle>我的收藏</MyPageTitle>
-          <Tabs>
-            <Tab
-              isClicked={publishIsClicked}
-              onClick={() => { setPublishIsClciked(true); setSaveIsClciked(false); }}
-            >
-              文章
-            </Tab>
-            <Tab
-              isClicked={saveIsClicked}
-              onClick={() => { setPublishIsClciked(false); setSaveIsClciked(true); }}
-            >
-              景點
-            </Tab>
-          </Tabs>
-          <UpperLine />
-          <MyArticlesContainer isClicked={publishIsClicked}>
-            {myLovedArticles.length === 0 ? (
-              <WriteArticleRemind>
-                <WriteArticleImg src={REMINDER_ICONS?.ADD_FAVO_ICON} />
-                <WriteRightArea>
-                  <WriteText>
-                    還沒有收藏唷～
-                    <br />
-                    收藏景點與文章
-                    <br />
-                    準備開啟旅行吧！
-                  </WriteText>
-                  <WriteButton>
-                    <StyledLink to="/">
-                      點我去收藏
-                    </StyledLink>
-                  </WriteButton>
-                </WriteRightArea>
-              </WriteArticleRemind>
-            ) : myLovedArticles?.map((item) => (
-              <StyledLink key={item?.schedule_id} to={`/article?art_id=${item?.article_id}&sch_id=${item?.schedule_id}`}>
-                <MyArticle>
-                  <CoverPhotoInMyArticle
-                    src={item?.cover_img ? item?.cover_img
-                      : ARTICLE_COVER[Math.floor(Math.random()
-                        * ARTICLE_COVER.length)]}
-                  />
-                  <MyArticleBelowArea>
-                    <MyArticleTitle style={{ color: 'black' }}>{item?.article_title}</MyArticleTitle>
-                    <MyArticleSummary>
-                      {item?.summary?.slice(0, 16)}
-                      ...
-                    </MyArticleSummary>
-                  </MyArticleBelowArea>
-                </MyArticle>
-              </StyledLink>
-            ))}
-          </MyArticlesContainer>
-          <MyArticlesContainer isClicked={saveIsClicked}>
-            {myLovedAttractions.length === 0 ? (
-              <WriteArticleRemind>
-                <WriteArticleImg src={REMINDER_ICONS?.ADD_FAVO_ICON} />
-                <WriteRightArea>
-                  <WriteText>
-                    還沒有收藏唷～
-                    <br />
-                    收藏景點與文章
-                    <br />
-                    準備開啟旅行吧！
-                  </WriteText>
-                  <WriteButton>
-                    <StyledLink to="/">
-                      點我去收藏
-                    </StyledLink>
-                  </WriteButton>
-                </WriteRightArea>
-              </WriteArticleRemind>
-            ) : myLovedAttractions?.map((item) => (
-              <MyArticle
-                key={item?.place_id}
-                onClick={() => {
-                  ShowDetailNCheckLikedOrNot(item.place_id);
-                }}
-              >
-                <CoverPhotoInMyArticle
-                  src={item?.place_url ? item?.place_url
-                    : ARTICLE_COVER[Math.floor(Math.random()
-                        * ARTICLE_COVER.length)]}
-                />
-                <MyArticleBelowArea>
-                  <MyArticleTitle>{item?.place_title?.slice(0, 10)}</MyArticleTitle>
-                  <MyArticleSummary>
-                    {item?.place_address?.slice(0, 16)}
-                  </MyArticleSummary>
-                </MyArticleBelowArea>
-              </MyArticle>
-            ))}
-          </MyArticlesContainer>
-        </MyArticlesArea>
-      </PageWrapper>
+      {loading && (
+        <p className="flex items-center gap-[8px] text-muted-foreground">
+          <Loader2 className="size-[16px] animate-spin" />
+          {t('common.loading')}
+        </p>
+      )}
+      {!loading && (tab === 'articles' ? articles : places)?.length === 0 && (
+        <EmptyState icon={Heart} title={t('favorites.empty')} body={t('favorites.emptyBody')} action={exploreButton} />
+      )}
+      <div className="grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-[18px]">
+        {tab === 'articles' && articles?.map((article) => (
+          <StoryCard
+            key={article.article_id}
+            to={`/article?art_id=${article.article_id}&sch_id=${article.schedule_id}`}
+            image={article.cover_img || pickCover(article.article_id, ARTICLE_COVER)}
+            title={article.article_title}
+            subtitle={article.summary || undefined}
+          />
+        ))}
+        {tab === 'places' && places?.map((place) => (
+          <StoryCard
+            key={place.place_id}
+            onClick={() => openPlace(place)}
+            image={place.place_url || pickCover(place.place_id, ARTICLE_COVER)}
+            title={place.place_title}
+            subtitle={place.place_address}
+          />
+        ))}
+      </div>
+
       <PlaceDetailModal
-        active={modalIsActive}
-        place={modalDetail}
+        active={detailOpen}
+        place={detail}
         liked={liked}
-        onAddToSchedule={() => handleUserOrNot()}
-        onToggleFavorite={(placeId) => handleFavorite(placeId)}
-        onClose={() => handleModalClose()}
+        onAddToSchedule={() => { setDetailOpen(false); setAddOpen(true); }}
+        onToggleFavorite={(placeId) => toggleFavorite(placeId)}
+        onClose={() => setDetailOpen(false)}
       />
-      <Modal active={chooseScheduleModalIsActive} flexDirection="column">
-        <LeftButton
-          type="button"
-          onClick={() => {
-            setModalIsActive(true);
-            setChooseScheduleModalIsActive(false);
-          }}
-        />
-        <SchedulesWrapper>
-          <CurrentSchedulesTitle>您的現有行程</CurrentSchedulesTitle>
-          <ScheduleBoxWrapper>
-            {categoryPageScheduleData ? categoryPageScheduleData.map((item, index) => (
-              <ScheduleBox
-                key={item?.schedule_id}
-                onClick={() => {
-                  setClickedScheduleId(item.schedule_id);
-                  setClickedScheduleIndex(index);
-                  setChooseDayModalIsActive(true); setChooseScheduleModalIsActive(false);
-                }}
-                id={item.schedule_id}
-              >
-                <ScheduleTitle>
-                  {item.title}
-                </ScheduleTitle>
-              </ScheduleBox>
-            )) : ''}
-          </ScheduleBoxWrapper>
-        </SchedulesWrapper>
-        <CloseModalButton
-          type="button"
-          onClick={() => setChooseScheduleModalIsActive(false)}
-        >
-          X
-        </CloseModalButton>
-      </Modal>
-      <Modal active={chooseDayModalIsActive} flexDirection="column">
-        <LeftButton
-          type="button"
-          onClick={() => {
-            setChooseDayModalIsActive(false);
-            setChooseScheduleModalIsActive(true);
-          }}
-        />
-        <SchedulesWrapper>
-          <CurrentSchedulesTitle>請選擇天數</CurrentSchedulesTitle>
-          <ScheduleBoxWrapper>
-            {categoryPageScheduleData
-              ? categoryPageScheduleData[clickedScheduleIndex ?? -1]
-                ?.trip_days.map((item, index) => (
-                  <ScheduleBox
-                    key={`${index + 1}day`}
-                    clicked={dayIndex === index}
-                    onClick={() => {
-                      setDayIndex(index);
-                    }}
-                    style={{ display: 'flex' }}
-                  >
-                    <ScheduleTitle>
-                      第
-                      {index + 1}
-                      天
-                    </ScheduleTitle>
-                  </ScheduleBox>
-                )) : ''}
-          </ScheduleBoxWrapper>
-          <ConfirmDayButton type="button" onClick={() => { ComfirmedAdded(); setChooseDayModalIsActive(false); }}>完成選擇</ConfirmDayButton>
-        </SchedulesWrapper>
-        <CloseModalButton
-          type="button"
-          onClick={() => setChooseDayModalIsActive(false)}
-        >
-          X
-        </CloseModalButton>
-      </Modal>
-    </>
+      {detail && <AddToScheduleDialog place={detail} open={addOpen} onOpenChange={setAddOpen} />}
+    </AccountLayout>
   );
 }
 
-export default MyLovedArticles;
+export default MyFavorites;

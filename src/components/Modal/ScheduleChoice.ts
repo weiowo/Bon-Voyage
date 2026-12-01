@@ -7,13 +7,13 @@ const SchedulesWrapper = tw.div`
   [&::-webkit-scrollbar]:w-[6px] [&::-webkit-scrollbar]:bg-transparent
   [&::-webkit-scrollbar-thumb]:rounded-[10px]
   [&::-webkit-scrollbar-thumb]:[-webkit-box-shadow:transparent]
-  [&::-webkit-scrollbar-thumb]:bg-[#D3D3D3]
+  [&::-webkit-scrollbar-thumb]:bg-muted
 `;
 
 export const ConfirmDayButton = tw.button`
   w-[20%] h-[35px]
-  [background:linear-gradient(312deg,rgb(178,228,238)_0%,rgb(161,176,246)_100%)]
-  rounded-[25px] [border:none] text-black font-semibold text-[16px] cursor-pointer
+  bg-holo
+  rounded-[25px] [border:none] text-white font-semibold text-[16px] cursor-pointer
 `;
 
 export const CurrentSchedulesTitle = tw.div`
@@ -28,13 +28,13 @@ export const ScheduleBoxWrapper = tw.div`
   [&::-webkit-scrollbar]:w-[6px] [&::-webkit-scrollbar]:bg-transparent
   [&::-webkit-scrollbar-thumb]:rounded-[10px]
   [&::-webkit-scrollbar-thumb]:[-webkit-box-shadow:transparent]
-  [&::-webkit-scrollbar-thumb]:bg-[#D3D3D3]
+  [&::-webkit-scrollbar-thumb]:bg-muted
 `;
 
 export const ScheduleBox = tw.div<{ clicked?: boolean }>`
   flex items-center w-[220px] h-[60px] rounded-[10px] cursor-pointer
-  [box-shadow:0_4px_8px_0_rgba(0,0,0,0.2),0_6px_20px_0_rgba(0,0,0,0.19)] hover:bg-[#E6D1F2]
-  ${(p) => (p.clicked ? 'bg-[#E6D1F2]' : 'bg-[#e7f5fe]')}
+  shadow-card outline outline-border hover:bg-primary/20
+  ${(p) => (p.clicked ? 'bg-primary/20' : 'bg-muted')}
 `;
 
 export const ScheduleTitle = tw.div`
@@ -43,9 +43,9 @@ export const ScheduleTitle = tw.div`
 
 export const ChooseButton = tw.button<{ clicked?: boolean }>`
   flex items-center justify-center w-[60px] h-[25px] rounded-[10px]
-  [border:1px_solid_#296D98] text-[13px] [font-weight:550] mr-[10px] cursor-pointer
-  ${(p) => (p.clicked ? '[background-color:grey]' : 'bg-white')}
-  ${(p) => (p.clicked ? 'text-white' : 'text-black')}
+  [border:1px_solid_var(--brand)] text-[13px] [font-weight:550] mr-[10px] cursor-pointer
+  ${(p) => (p.clicked ? 'bg-muted' : 'bg-card')}
+  ${(p) => (p.clicked ? 'text-white' : 'text-foreground')}
 `;
 
 export default SchedulesWrapper;

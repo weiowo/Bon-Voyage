@@ -1,517 +1,232 @@
-import React, { useState, useEffect, useContext } from 'react';
-import { Swiper, SwiperSlide } from 'swiper/react';
-import { useImmer } from 'use-immer';
-import { useNavigate } from '@/lib/router';
-import Swal from 'sweetalert2';
+import React, {
+  useCallback, useContext, useEffect, useRef, useState,
+} from 'react';
 import {
-  doc, getDoc, updateDoc, arrayRemove, arrayUnion, setDoc,
+  arrayRemove, arrayUnion, doc, getDoc, setDoc, updateDoc,
 } from 'firebase/firestore';
-import { EffectCoverflow, Navigation } from 'swiper/modules';
-import produce from 'immer';
-import tw from '@/lib/tw';
+import { AnimatePresence, motion } from 'motion/react';
+import {
+  ChevronLeft, ChevronRight, ExternalLink, Heart, Maximize2, Move3d, Plus,
+} from 'lucide-react';
+import { cn } from '@/lib/utils';
+import { useI18n } from '@/lib/i18n';
+import { Button } from '@/components/ui/button';
+import { useSignIn } from '@/components/Auth/SignInProvider';
+import SiteHeader from '../components/Headers/SiteHeader';
+import AddToScheduleDialog from '../components/Account/AddToScheduleDialog';
 import UserContext from '../components/UserContextComponent';
 import db from '../utils/firebase-init';
-import 'swiper/css';
-import 'swiper/css/effect-coverflow';
-import 'swiper/css/pagination';
-import 'swiper/css/navigation';
-import './style.css';
 import vrPlaces from './vr-place-data';
-import BlackHeaderComponent from '../components/Headers/BlackHeader';
-import STAR from '../constants/stars';
-import type { Schedule, SchedulePlace } from '../types';
 
-const rightArrow = '/images/up-arrow.webp';
+type VrPlace = (typeof vrPlaces)[number];
 
-const PageTitle = tw.div`
-  w-full h-[30px] text-[30px] text-white [text-shadow:2px_2px_3px_black] font-semibold
-  max-tablet-sm:w-[85%] max-tablet-sm:text-[23px]
-`;
+const glassButton = `inline-flex h-[40px] items-center gap-[8px] rounded-full border border-solid
+  border-white/30 bg-black/35 px-[16px] text-[14px] font-semibold text-white backdrop-blur-md
+  cursor-pointer transition-colors hover:bg-black/55 [text-decoration:none] [&_svg]:size-[16px]`;
 
-const TitleStarArea = tw.div`
-  w-full h-auto flex items-center justify-center
-`;
-
-const ConfirmChooseDayButton = tw.button`
-  w-[20%] h-[35px]
-  [background:linear-gradient(312deg,rgb(178,228,238)_0%,rgb(161,176,246)_100%)]
-  rounded-[25px] [border:none] text-black font-semibold text-[16px] cursor-pointer
-`;
-
-const PlaceBox = tw.div`
-  w-full h-full rounded-[5px] cursor-pointer bg-cover bg-no-repeat bg-[rgb(0,0,0,0.15)]
-  [background-blend-mode:multiply] bg-center
-`;
-
-const PlaceTitle = tw.div`
-  absolute left-[15px] top-[12px] text-[20px] font-semibold text-white
-  [text-shadow:1px_1px_2px_black]
-`;
-
-const AddFavoriteIcon = tw.img`
-  w-[25px] h-[25px] cursor-pointer absolute right-[15%] [justify-self:right]
-`;
-
-const PlaceCountryTitle = tw.div`
-  [font-family:"Pangolin",sans-serif] absolute right-[15px] bottom-[12px] text-[26px]
-  font-semibold text-[#CEE8F0] [text-shadow:1px_1px_2px_black]
-`;
-
-const PlaceEngishTitle = tw.div`
-  absolute left-[15px] top-[40px] text-[16px] font-semibold text-[#F4E6D3]
-  [text-shadow:1px_1px_2px_black]
-`;
-
-const RemindArrow = tw.img`
-  w-[50px] h-auto absolute bottom-[20px] right-[20px]
-  [animation:bounce_1600ms_infinite_cubic-bezier(0.445,0.05,0.55,0.95)] max-tablet-lg:hidden
-`;
-
-const RemindText = tw.div`
-  w-[60px] h-auto absolute bottom-[-10px] right-[20px] [font-weight:550] text-[12px]
-  rounded-[3px] [border:1px_solid_black] max-tablet-lg:hidden
-`;
-
-const VRModalBackground = tw.div<{ active?: boolean }>`
-  w-full h-[100vh] fixed top-[0] bottom-[0] left-[0] right-[0] bg-[rgba(0,0,0,0.7)]
-  justify-center items-center z-[500]
-  ${(p) => (p.active ? 'flex' : 'hidden')}
-`;
-
-const ModalBox = tw.div`
-  flex w-[80vw] h-[40vw] bg-white rounded-[10px] relative items-center z-[1500] flex-row
-  max-wide:h-[80vh] max-desktop:h-[85vh] max-desktop:w-[90vw] max-tablet-lg:h-[80vh]
-  max-tablet-lg:w-[90vw] max-tablet-lg:flex-col
-`;
-
-const ModalImgArea = tw.div`
-  w-[60%] h-full flex flex-wrap items-center gap-[10px] max-tablet-lg:w-full
-  max-tablet-lg:justify-center
-`;
-
-const ModalLeftArea = tw.div`
-  w-[40%] h-[85%] flex flex-col items-center [justify-content:left] gap-[15px] relative
-  max-tablet-lg:h-[90%] max-tablet-lg:mt-[20px] max-tablet-lg:w-full max-tablet-lg:h-[50%]
-  max-tablet-lg:gap-[5px]
-`;
-
-const IFrame = tw.iframe`
-  w-[90%] h-[90%] [border:0] rounded-[13px] cursor-pointer
-  [box-shadow:0_4px_8px_0_rgba(0,0,0,0.2),0_6px_20px_0_rgba(0,0,0,0.19)] max-tablet-lg:w-[90%]
-  max-tablet-lg:h-[95%]
-`;
-
-const ModalPlaceTitle = tw.div`
-  text-[30px] font-semibold w-[75%] max-tablet-lg:text-[25px]
-`;
-
-const ModalPlaceSubtitle = tw.div`
-  text-[18px] [font-weight:550] w-[75%] [color:grey] max-wide:text-[16px]
-  max-desktop:text-[15px] max-tablet-lg:text-[14px] max-tablet-lg:hidden
-`;
-
-const ModalPlaceDescription = tw.div`
-  text-[15px] w-[75%] text-justify h-auto max-tablet-lg:w-[85%]
-`;
-
-const SeperateLine = tw.div`
-  w-[75%] h-[1.5px] mt-[10px] mb-[10px] bg-black shrink-0 max-tablet-lg:w-[85%]
-  max-tablet-lg:mt-[5px] max-tablet-lg:mb-[5px]
-`;
-
-const ModalPlaceAddress = tw.div`
-  w-[75%] text-[#696969] text-[13px] flex flex-col items-start gap-[10px] text-justify
-  max-tablet-lg:hidden
-`;
-
-const ModalPlaceCountry = tw.div`
-  w-[20%] flex items-center justify-center h-[20px] bg-black p-[5px_5px_5px_5px]
-  rounded-[3px] text-white font-medium
-`;
-
-const AddToScheduleButton = tw.button`
-  w-[20%] h-[40px] rounded-[5px] [background-color:grey] font-medium [border:none]
-  text-white cursor-pointer text-[15px] max-desktop:w-[35%] max-tablet-lg:hidden
-`;
-
-const SmallScreenAddButton = tw.button`
-  hidden max-tablet-lg:block max-tablet-lg:w-[200px] max-tablet-lg:h-[40px] max-tablet-lg:shrink-0
-  max-tablet-lg:rounded-[25px] max-tablet-lg:[background-color:grey] max-tablet-lg:font-medium
-  max-tablet-lg:[border:none] max-tablet-lg:text-white max-tablet-lg:cursor-pointer
-  max-tablet-lg:text-[17px] max-tablet-lg:mb-[30px] max-tablet-lg:mt-[10px]
-`;
-
-const CloseModalButton = tw.button`
-  h-[25px] w-[25px] absolute flex items-center justify-center right-[20px] top-[20px]
-  text-center [border:none] rounded-[50%] bg-black text-white cursor-pointer
-`;
-
-const LeftButton = tw.button`
-  h-[25px] w-[25px] absolute bg-[url(/images/left-arrow.webp)] bg-cover bg-no-repeat
-  bg-[rgb(0,0,0,0.2)] [background-blend-mode:multiply] left-[20px] top-[20px] text-center
-  [border:none] rounded-[50%] text-white cursor-pointer
-`;
-
-const TransparentBackground = tw.div`
-  w-full h-[450px] bg-white opacity-[0.4] z-[100] absolute top-[30%]
-`;
-
-const CurrentSchedulesTitle = tw.div`
-  w-full h-[30px] text-[17px] font-semibold mt-[20px] mb-[10px]
-`;
-
-const ScheduleChoicesBoxWrapper = tw.div`
-  flex [flex-flow:wrap] h-auto w-[80%] items-center justify-center gap-[15px] pt-[10px]
-  pb-[20px] pl-[2px] after:content-[""] after:w-[455px] overflow-auto
-  [&::-webkit-scrollbar-track]:[-webkit-box-shadow:transparent]
-  [&::-webkit-scrollbar-track]:rounded-[10px] [&::-webkit-scrollbar-track]:bg-transparent
-  [&::-webkit-scrollbar]:w-[5px] [&::-webkit-scrollbar]:bg-transparent
-  [&::-webkit-scrollbar-thumb]:rounded-[10px]
-  [&::-webkit-scrollbar-thumb]:[-webkit-box-shadow:transparent]
-  [&::-webkit-scrollbar-thumb]:bg-[#D3D3D3]
-`;
-
-const Loading = tw.div`
-  m-auto [border-right:10px_solid_#EAF0F6] [border-bottom:10px_solid_#EAF0F6]
-  [border-left:10px_solid_#EAF0F6] rounded-[50%] [border-top:10px_solid_#FF7A59] w-[70px]
-  h-[70px] [animation:spinner_3s_linear_infinite]
-`;
-
-const ScheduleChoicesBox = tw.div<{ clicked?: boolean }>`
-  flex items-center w-[220px] h-[60px] rounded-[10px] cursor-pointer
-  [box-shadow:0_4px_8px_0_rgba(0,0,0,0.2),0_6px_20px_0_rgba(0,0,0,0.19)] hover:bg-[#E6D1F2]
-  ${(p) => (p.clicked ? 'bg-[#E6D1F2]' : 'bg-[#e7f5fe]')}
-`;
-
-const ScheduleChoiceTitle = tw.div`
-  w-[170px] text-left h-auto font-medium text-[15px] ml-[20px]
-`;
-
-const ModalContentWrapper = tw.div`
-  w-[80%] h-[80%] flex flex-col items-center z-[500] overflow-auto
-  [&::-webkit-scrollbar-track]:[-webkit-box-shadow:transparent]
-  [&::-webkit-scrollbar-track]:rounded-[10px] [&::-webkit-scrollbar-track]:bg-transparent
-  [&::-webkit-scrollbar]:w-[5px] [&::-webkit-scrollbar]:bg-transparent
-  [&::-webkit-scrollbar-thumb]:rounded-[10px]
-  [&::-webkit-scrollbar-thumb]:[-webkit-box-shadow:transparent]
-  [&::-webkit-scrollbar-thumb]:bg-[#D3D3D3]
-`;
-
+/** Immersive 360° viewer: the Street View panorama fills the stage, places below. */
 function VR() {
-  const [dayIndex, setDayIndex] = useState<number>();
-  const [modalIsActive, setModalIsActive] = useState(false);
-  const [chooseScheduleModalIsActive, setChooseScheduleModalIsActive] = useState(false);
-  const [chooseDayModalIsActive, setChooseDayModalIsActive] = useState(false);
-  const [vrPageScheduleData, setVrPageScheduleData] = useImmer<Schedule[]>([]);
-  const [clickedScheduleIndex, setClickedScheduleIndex] = useState<number>();
-  const [clickedScheduleId, setClickedScheduleId] = useState<string>();
-  const [modalIndex, setModalIndex] = useState(0);
+  const { t } = useI18n();
   const user = useContext(UserContext);
-  const navigate = useNavigate();
+  const { openSignIn } = useSignIn();
+  const [index, setIndex] = useState(0);
   const [liked, setLiked] = useState(false);
-  const [clickedPlaceUrl, setClickedPlaceUrl] = useState('');
-  const [clickedPlaceName, setClickedPlaceName] = useState('');
-  const [clickedPlaceAddress, setClickedPlaceAddress] = useState('');
+  const [addOpen, setAddOpen] = useState(false);
+  const [loaded, setLoaded] = useState(false);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const stripRef = useRef<HTMLDivElement>(null);
+  const place: VrPlace = vrPlaces[index];
 
-  function handleUserOrNot() {
-    if (!user.uid) {
-      Swal.fire({
-        title: '請先登入唷！',
-        text: '您即將被導引至登入頁面~',
-        icon: 'warning',
-      });
-      navigate({ pathname: '/profile' });
-    } else {
-      setModalIsActive(false); setChooseScheduleModalIsActive(true);
-    }
-  }
+  const go = useCallback((next: number) => {
+    setIndex((next + vrPlaces.length) % vrPlaces.length);
+    setLoaded(false);
+  }, []);
 
-  async function checkLikeOrNot(placeId: string) {
-    if (!user.uid) return;
-    const userArticlesArray = doc(db, 'users', user.uid);
-    const docSnap = await getDoc(userArticlesArray);
-    if (docSnap.data()?.loved_attraction_ids?.includes(placeId)) {
-      setLiked(true);
-    } else {
-      setLiked(false);
-    }
-  }
+  // Arrow keys switch places (unless typing somewhere).
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.target as HTMLElement)?.closest('input, textarea')) return;
+      if (e.key === 'ArrowRight') go(index + 1);
+      if (e.key === 'ArrowLeft') go(index - 1);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [go, index]);
 
-  function ShowDetailNCheckLikedOrNot(clickedPlaceId: string, clickedPlaceIndex: number) {
-    if (user.uid) {
-      checkLikeOrNot(clickedPlaceId);
-    } else {
-      setLiked(false);
+  // Keep the active thumbnail in view.
+  useEffect(() => {
+    // Scroll only the strip; scrollIntoView would also scroll the page.
+    const strip = stripRef.current;
+    const thumb = strip?.querySelector<HTMLElement>(`[data-index="${index}"]`);
+    if (strip && thumb) {
+      const left = thumb.offsetLeft - strip.clientWidth / 2 + thumb.clientWidth / 2;
+      strip.scrollTo({ left, behavior: 'smooth' });
     }
-    setModalIsActive(true);
-    setModalIndex(clickedPlaceIndex);
-  }
-
-  async function handleFavorite(placeId?: string) {
-    if (!placeId) return;
-    if (!user.uid) {
-      Swal.fire({
-        title: '請先登入唷！',
-        text: '您即將被導引至登入頁面~',
-        icon: 'warning',
-      });
-      navigate({ pathname: '/profile' });
-    } else {
-      const userArticlesArray = doc(db, 'users', user.uid);
-      if (liked) {
-        setLiked(false);
-        await updateDoc(userArticlesArray, {
-          loved_attraction_ids: arrayRemove(placeId),
-        });
-      } else if (!liked) {
-        setLiked(true);
-        await updateDoc(userArticlesArray, {
-          loved_attraction_ids: arrayUnion(placeId),
-        });
-        const createAttraction = doc(db, 'attractions', placeId);
-        await setDoc(createAttraction, ({
-          place_id: placeId,
-          place_title: clickedPlaceName,
-          place_address: clickedPlaceAddress,
-          place_url: clickedPlaceUrl,
-        }));
-      }
-    }
-  }
+  }, [index]);
 
   useEffect(() => {
-    async function getUserArrayList() {
-      if (!user.uid) return;
-      const docRef = doc(db, 'users', user.uid);
-      const docSnap = await getDoc(docRef);
-      function getSchedulesFromList() {
-        docSnap.data()?.owned_schedule_ids?.forEach(async (item: string) => {
-          const docs = doc(db, 'schedules', item);
-          const Snap = await getDoc(docs);
-          if (Snap.exists()) {
-            if (Snap.data().deleted === false) {
-              setVrPageScheduleData((draft) => {
-                draft.push(Snap.data() as Schedule);
-              });
-            }
-          }
-        });
-      }
-      getSchedulesFromList();
-    }
-    getUserArrayList();
-  }, [setVrPageScheduleData, user.uid]);
-
-  function ComfirmedAdded() {
-    if (clickedScheduleIndex === undefined || dayIndex === undefined || !clickedScheduleId) return;
-    const scheduleId = clickedScheduleId;
-    const scheduleIndex = clickedScheduleIndex;
-    const newPlace: SchedulePlace = {
-      place_title: vrPlaces[modalIndex].place_title,
-      place_address: vrPlaces[modalIndex].place_address,
-      stay_time: 60,
-    };
-    const newScheduleData = produce(vrPageScheduleData, (draft) => {
-      draft[scheduleIndex]?.trip_days[dayIndex]?.places?.push(newPlace);
+    if (!user.uid) { setLiked(false); return; }
+    getDoc(doc(db, 'users', user.uid)).then((snap) => {
+      setLiked(Boolean(snap.data()?.loved_attraction_ids?.includes(place.place_id)));
     });
-    setVrPageScheduleData(newScheduleData);
-    async function passAddedDataToFirestore() {
-      const scheduleRef = doc(db, 'schedules', scheduleId);
-      await updateDoc(scheduleRef, { ...newScheduleData[scheduleIndex] });
-    }
-    passAddedDataToFirestore();
+  }, [user.uid, place.place_id]);
+
+  function requireLogin() {
+    if (user.uid) return true;
+    openSignIn();
+    return false;
   }
+
+  async function toggleFavorite() {
+    if (!requireLogin() || !user.uid) return;
+    const userRef = doc(db, 'users', user.uid);
+    if (liked) {
+      setLiked(false);
+      await updateDoc(userRef, { loved_attraction_ids: arrayRemove(place.place_id) });
+    } else {
+      setLiked(true);
+      await updateDoc(userRef, { loved_attraction_ids: arrayUnion(place.place_id) });
+      await setDoc(doc(db, 'attractions', place.place_id), {
+        place_id: place.place_id,
+        place_title: place.place_title,
+        place_address: place.place_address,
+        place_url: place.cover_photo,
+      });
+    }
+  }
+
   return (
     <>
-      <BlackHeaderComponent />
-      <VRModalBackground active={modalIsActive}>
-        <ModalBox>
-          {vrPlaces
-            ? (
-              <>
-                <ModalLeftArea>
-                  <TitleStarArea>
-                    <ModalPlaceTitle>
-                      {vrPlaces?.[modalIndex]?.place_title}
-                    </ModalPlaceTitle>
-                    <AddFavoriteIcon
-                      onClick={() => { handleFavorite(vrPlaces?.[modalIndex]?.place_id); }}
-                      src={liked ? STAR?.FULL_STAR : STAR?.EMPTY_STAR}
-                    />
-                  </TitleStarArea>
-                  <ModalPlaceSubtitle>{vrPlaces?.[modalIndex]?.place_subtitle}</ModalPlaceSubtitle>
-                  <SeperateLine />
-                  <ModalPlaceDescription>
-                    {vrPlaces?.[modalIndex]?.place_description}
-                  </ModalPlaceDescription>
-                  <SeperateLine />
-                  <ModalPlaceAddress>
-                    <ModalPlaceCountry>
-                      {vrPlaces?.[modalIndex]
-                        ?.place_country_title}
-                    </ModalPlaceCountry>
-                    地址：
-                    {vrPlaces?.[modalIndex]
-                      ?.place_address}
-                  </ModalPlaceAddress>
-                  <AddToScheduleButton
-                    onClick={() => { handleUserOrNot(); }}
-                  >
-                    加入行程
-                  </AddToScheduleButton>
-                  <RemindArrow src={rightArrow} />
-                  <RemindText>
-                    360°滑動
-                    <br />
-                    探索當地
-                  </RemindText>
-                </ModalLeftArea>
-                <ModalImgArea>
-                  <IFrame title={vrPlaces?.[modalIndex]?.place_title} src={vrPlaces?.[modalIndex]?.vr_embed_link} allowFullScreen loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
-                </ModalImgArea>
-                <SmallScreenAddButton
-                  onClick={() => { handleUserOrNot(); }}
-                >
-                  加入行程
-                </SmallScreenAddButton>
-                <CloseModalButton
-                  type="button"
-                  onClick={() => setModalIsActive(false)}
-                >
-                  X
-                </CloseModalButton>
+      <SiteHeader />
+      <main className="min-h-[100vh] bg-holo-wash pt-[76px] pb-[40px]">
+        <div className="mx-auto w-[min(1320px,calc(100%-32px))]">
+          <div className="mb-[16px] flex flex-wrap items-end justify-between gap-[12px] text-left">
+            <div>
+              <p className="m-0 text-[12px] font-semibold uppercase tracking-[0.22em] text-holo w-fit">{t('vr.eyebrow')}</p>
+              <h1 className="m-0 mt-[6px] font-display text-[32px] font-bold tracking-[-0.02em] text-foreground max-tablet:text-[24px]">
+                {t('vr.title')}
+              </h1>
+              <p className="m-0 mt-[4px] text-[15px] text-muted-foreground">{t('vr.subtitle')}</p>
+            </div>
+            <div className="flex gap-[8px]">
+              <Button variant="outline" size="icon" aria-label={t('vr.prev')} onClick={() => go(index - 1)}>
+                <ChevronLeft />
+              </Button>
+              <Button variant="outline" size="icon" aria-label={t('vr.next')} onClick={() => go(index + 1)}>
+                <ChevronRight />
+              </Button>
+            </div>
+          </div>
 
-              </>
-            )
-            : <Loading />}
-        </ModalBox>
-      </VRModalBackground>
-      <VRModalBackground active={chooseScheduleModalIsActive}>
-        <ModalBox style={{ display: 'flex', flexDirection: 'column' }}>
-          <LeftButton
-            type="button"
-            onClick={() => {
-              setModalIsActive(true);
-              setChooseScheduleModalIsActive(false);
-            }}
-          />
-          <ModalContentWrapper>
-            <CurrentSchedulesTitle>您的現有行程</CurrentSchedulesTitle>
-            <ScheduleChoicesBoxWrapper>
-              {vrPageScheduleData ? vrPageScheduleData.map((item, index) => (
-                <ScheduleChoicesBox
-                  key={item?.schedule_id}
-                  onClick={() => {
-                    setClickedScheduleId(item.schedule_id);
-                    setClickedScheduleIndex(index);
-                    setChooseDayModalIsActive(true); setChooseScheduleModalIsActive(false);
-                  }}
-                  id={item.schedule_id}
+          {/* Stage: the live panorama */}
+          <div
+            ref={stageRef}
+            className="relative h-[min(68vh,720px)] min-h-[380px] overflow-hidden rounded-[28px] bg-[#0b0d12] shadow-card max-tablet:h-[58vh]"
+          >
+            <img
+              src={place.cover_photo}
+              alt=""
+              className={cn(
+                'absolute inset-[0] h-full w-full object-cover blur-[2px] transition-opacity duration-700',
+                loaded ? 'opacity-0' : 'opacity-60',
+              )}
+            />
+            <iframe
+              key={place.place_id}
+              title={place.place_title}
+              src={place.vr_embed_link}
+              onLoad={() => setLoaded(true)}
+              allowFullScreen
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              className={cn(
+                'absolute inset-[0] h-full w-full border-0 transition-opacity duration-700',
+                loaded ? 'opacity-100' : 'opacity-0',
+              )}
+            />
+
+            {/* Info overlay: only its buttons take clicks, so the panorama stays draggable. */}
+            <div className="pointer-events-none absolute inset-x-[0] bottom-[0] bg-gradient-to-t from-black/75 via-black/30 to-transparent p-[24px] pt-[80px] text-left text-white max-tablet:p-[16px] max-tablet:pt-[60px]">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={place.place_id}
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.35 }}
                 >
-                  <ScheduleChoiceTitle
-                    key={`${item?.schedule_id}+${item?.title}`}
-                  >
-                    {item.title}
-                  </ScheduleChoiceTitle>
-                </ScheduleChoicesBox>
-              )) : ''}
-            </ScheduleChoicesBoxWrapper>
-          </ModalContentWrapper>
-          <CloseModalButton
-            type="button"
-            onClick={() => setChooseScheduleModalIsActive(false)}
-          >
-            X
-          </CloseModalButton>
-        </ModalBox>
-      </VRModalBackground>
-      <VRModalBackground active={chooseDayModalIsActive}>
-        <ModalBox style={{ display: 'flex', flexDirection: 'column' }}>
-          <LeftButton
-            type="button"
-            onClick={() => {
-              setChooseDayModalIsActive(false);
-              setChooseScheduleModalIsActive(true);
-            }}
-          />
-          <ModalContentWrapper>
-            <CurrentSchedulesTitle>請選擇天數</CurrentSchedulesTitle>
-            <ScheduleChoicesBoxWrapper>
-              {vrPageScheduleData
-                ? vrPageScheduleData[clickedScheduleIndex ?? -1]?.trip_days.map((item, index) => (
-                  <ScheduleChoicesBox
-                    // Trip days have no id; their position is their identity.
-                    // eslint-disable-next-line react/no-array-index-key
-                    key={index}
-                    clicked={dayIndex === index}
-                    onClick={() => {
-                      setDayIndex(index);
-                    }}
-                    style={{ display: 'flex' }}
-                  >
-                    <ScheduleChoiceTitle>
-                      第
-                      {index + 1}
-                      天
-                    </ScheduleChoiceTitle>
-                  </ScheduleChoicesBox>
-                )) : ''}
-            </ScheduleChoicesBoxWrapper>
-            <ConfirmChooseDayButton type="button" onClick={() => { ComfirmedAdded(); setChooseDayModalIsActive(false); }}>完成選擇</ConfirmChooseDayButton>
-          </ModalContentWrapper>
-          <CloseModalButton
-            type="button"
-            onClick={() => setChooseDayModalIsActive(false)}
-          >
-            X
-          </CloseModalButton>
-        </ModalBox>
-      </VRModalBackground>
-      <div className="vr-container">
-        <PageTitle>
-          With VR, The world is just in front of you.
-        </PageTitle>
-        <TransparentBackground />
-        <Swiper
-          modules={[EffectCoverflow, Navigation]}
-          navigation
-          effect="coverflow"
-          centeredSlides
-          slidesPerView={1}
-          breakpoints={{ 768: { slidesPerView: 'auto' } }}
-          loop
-          coverflowEffect={{
-            rotate: 50,
-            stretch: 0,
-            depth: 100,
-            modifier: 1,
-            slideShadows: true,
-          }}
-          className="mySwiper"
-        >
-          {vrPlaces?.map((item, index) => (
-            <SwiperSlide
-              key={item?.place_id}
-              onClick={() => {
-                ShowDetailNCheckLikedOrNot(item.place_id, index);
-                setClickedPlaceUrl(item?.cover_photo);
-                setClickedPlaceName(item?.place_title);
-                setClickedPlaceAddress(item?.place_address);
-              }}
-            >
-              <PlaceBox
-                key={item?.place_id}
-                style={{ backgroundImage: `url(${item.cover_photo})` }}
+                  <p className="m-0 text-[13px] font-semibold uppercase tracking-[0.18em] text-white/75">
+                    {`${place.place_english_title} · ${place.place_country_title}`}
+                  </p>
+                  <h2 className="m-0 mt-[4px] font-display text-[40px] font-bold leading-[1.1] max-tablet:text-[28px]">{place.place_title}</h2>
+                  <p className="m-0 mt-[6px] max-w-[640px] text-[16px] text-white/90 max-tablet:text-[14px]">{place.place_subtitle}</p>
+                </motion.div>
+              </AnimatePresence>
+              <div className="pointer-events-auto mt-[16px] flex flex-wrap gap-[8px]">
+                <button type="button" onClick={() => { if (requireLogin()) setAddOpen(true); }} className={cn(glassButton, 'border-transparent bg-holo hover:bg-holo hover:shadow-glow')}>
+                  <Plus />
+                  {t('vr.addToTrip')}
+                </button>
+                <button type="button" onClick={() => toggleFavorite()} aria-pressed={liked} className={glassButton}>
+                  <Heart className={cn(liked && 'fill-[var(--holo-c)] text-[var(--holo-c)]')} />
+                  {liked ? t('vr.saved') : t('vr.save')}
+                </button>
+                <button type="button" onClick={() => stageRef.current?.requestFullscreen?.()} className={glassButton}>
+                  <Maximize2 />
+                  {t('vr.fullscreen')}
+                </button>
+                <a href={place.vr_link} target="_blank" rel="noopener noreferrer" className={glassButton}>
+                  <ExternalLink />
+                  {t('vr.openMaps')}
+                </a>
+              </div>
+            </div>
+
+            <div className="pointer-events-none absolute right-[16px] top-[16px] inline-flex items-center gap-[6px] rounded-full bg-black/40 px-[12px] py-[6px] text-[12px] font-semibold text-white backdrop-blur-md">
+              <Move3d className="size-[15px]" />
+              {t('vr.hint')}
+            </div>
+          </div>
+
+          {/* Destination strip */}
+          <div ref={stripRef} className="relative mt-[16px] flex gap-[12px] overflow-x-auto pb-[6px] [scrollbar-width:thin]">
+            {vrPlaces.map((item, i) => (
+              <button
+                key={item.place_id}
+                type="button"
+                data-index={i}
+                onClick={() => go(i)}
+                aria-current={i === index}
+                className={cn(
+                  'group relative h-[104px] w-[168px] shrink-0 overflow-hidden rounded-[18px] border-0 p-0 cursor-pointer transition-all',
+                  i === index ? 'ring-[3px] ring-primary shadow-glow' : 'opacity-75 hover:opacity-100',
+                )}
               >
-                <PlaceTitle>{item.place_title}</PlaceTitle>
-                <PlaceEngishTitle>{item.place_english_title}</PlaceEngishTitle>
-                <PlaceCountryTitle>{item.place_country_title}</PlaceCountryTitle>
-              </PlaceBox>
-            </SwiperSlide>
-          ))}
-        </Swiper>
-      </div>
+                <img src={item.cover_photo} alt="" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.08]" />
+                <span className="absolute inset-[0] bg-gradient-to-t from-black/70 to-transparent" />
+                <span className="absolute bottom-[8px] left-[10px] right-[10px] text-left text-white">
+                  <span className="block truncate text-[14px] font-bold">{item.place_title}</span>
+                  <span className="block truncate text-[11px] text-white/75">{item.place_country_title}</span>
+                </span>
+              </button>
+            ))}
+          </div>
 
+          <p className="m-0 mt-[20px] max-w-[860px] text-left text-[15px] leading-[1.9] text-muted-foreground">
+            {place.place_description}
+          </p>
+        </div>
+      </main>
+
+      <AddToScheduleDialog
+        place={{
+          name: place.place_title,
+          formatted_address: place.place_address,
+          place_id: place.place_id,
+        }}
+        open={addOpen}
+        onOpenChange={setAddOpen}
+      />
     </>
   );
 }

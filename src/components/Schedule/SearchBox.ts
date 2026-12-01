@@ -10,14 +10,14 @@ export const SearchedPlace = tw.div`
 `;
 
 export const RecommendPlaces = tw.div`
-  flex flex-col items-center h-[90vh] w-[45vw] overflow-scroll bg-[#e7f5fe]
+  flex flex-col items-center h-[90vh] w-[45vw] overflow-scroll bg-muted
   [border-top:1px_solid_black] pt-[20px] gap-[10px] text-[16px] [font-weight:450]
   max-tablet:w-full
 `;
 
 export const RecommendPlace = tw.div`
-  gap-[30px] flex justify-between w-[90%] [border:1.5px_#226788_solid] rounded-[15px]
-  pt-[20px] pb-[20px] bg-white max-tablet:w-[90%]
+  gap-[30px] flex justify-between w-[90%] [border:1.5px_var(--brand)_solid] rounded-[15px]
+  pt-[20px] pb-[20px] bg-card max-tablet:w-[90%]
 `;
 
 export const RecommendPlaceLeftArea = tw.div`
@@ -25,11 +25,11 @@ export const RecommendPlaceLeftArea = tw.div`
 `;
 
 export const RecommendPlaceTitle = tw.div`
-  font-semibold text-[15px] text-left w-[270px] text-[#226788] max-tablet:w-full
+  font-semibold text-[15px] text-left w-[270px] text-brand max-tablet:w-full
 `;
 
 export const SearchedPlaceTitle = tw.div`
-  font-semibold text-[25px] text-left w-auto text-[#226788]
+  font-semibold text-[25px] text-left w-auto text-brand
 `;
 
 export const RecommendPlcePhoto = tw.img`

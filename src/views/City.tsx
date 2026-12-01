@@ -1,8 +1,7 @@
 import React, {
   useCallback, useEffect, useRef, useState, useContext,
 } from 'react';
-import Swal from 'sweetalert2';
-import { useLocation, useNavigate } from '@/lib/router';
+import { useLocation } from '@/lib/router';
 import { GoogleMap, useLoadScript, type LoadScriptProps } from '@react-google-maps/api';
 import {
   doc, getDoc, updateDoc, arrayRemove, arrayUnion, setDoc,
@@ -10,6 +9,9 @@ import {
 import { useImmer } from 'use-immer';
 import produce from 'immer';
 import tw from '@/lib/tw';
+import { useI18n } from '@/lib/i18n';
+import { loadPlaceDetails, type PlaceDetails } from '@/lib/place-details';
+import { useSignIn } from '@/components/Auth/SignInProvider';
 import db from '../utils/firebase-init';
 import BlackHeaderComponent from '../components/Headers/BlackHeader';
 import UserContext from '../components/UserContextComponent';
@@ -38,12 +40,11 @@ import type { NearbyPlaces, Schedule, SchedulePlace } from '../types';
 import PlaceDetailModal from '../components/Modal/PlaceDetailModal';
 
 const Banner = tw.div`
-  w-full h-[50vw] bg-[url(/images/city.webp)] bg-cover bg-no-repeat
-  [background-blend-mode:multiply]
+  w-full h-[300px] bg-holo-wash max-tablet:h-[220px]
 `;
 
 const CityTitle = tw.div`
-  w-full h-auto z-[10] text-[35px] font-semibold absolute top-[130px]
+  w-full h-auto z-[10] text-[35px] font-display font-bold text-foreground absolute top-[130px]
   max-laptop:top-[100px] max-laptop:text-[30px] max-tablet:top-[70px]
   max-tablet:text-[30px] max-mobile:top-[60px] max-mobile:text-[20px]
   max-mobile-xs:top-[50px] max-mobile-xs:text-[20px]
@@ -89,6 +90,8 @@ const center = {
 function City() {
   const { search } = useLocation();
   const user = useContext(UserContext);
+  const { openSignIn } = useSignIn();
+  const { locale } = useI18n();
   const [nearbyData, setNearbyData] = useState<NearbyPlaces>();
   const [cityPageScheduleData, setCityPageScheduleData] = useImmer<Schedule[]>([]);
   const [clickedScheduleIndex, setClickedScheduleIndex] = useState<number>();
@@ -97,8 +100,7 @@ function City() {
   const [modalIsActive, setModalIsActive] = useState(false);
   const [chooseScheduleModalIsActive, setChooseScheduleModalIsActive] = useState(false);
   const [chooseDayModalIsActive, setChooseDayModalIsActive] = useState(false);
-  const [modalDetail, setModalDetail] = useState<google.maps.places.PlaceResult>();
-  const navigate = useNavigate();
+  const [modalDetail, setModalDetail] = useState<PlaceDetails>();
   const [liked, setLiked] = useState(false);
   const [clickedPlaceUrl, setClickedPlaceUrl] = useState('');
   const [clickedPlaceName, setClickedPlaceName] = useState('');
@@ -170,26 +172,21 @@ function City() {
   }, [searchNearby, isLoaded]);
 
   useEffect(() => {
+    // Load all of the user's schedules, then replace the list in one go: appending
+    // per document duplicated entries whenever the effect ran more than once.
+    let cancelled = false;
     async function getUserArrayList() {
       if (!user.uid) { return; }
-      const docRef = doc(db, 'users', user.uid);
-      const docSnap = await getDoc(docRef);
-      function getSchedulesFromList() {
-        docSnap?.data()?.owned_schedule_ids?.forEach(async (item: string) => {
-          const docs = doc(db, 'schedules', item);
-          const Snap = await getDoc(docs);
-          if (Snap.exists()) {
-            if (Snap.data().deleted === false) {
-              setCityPageScheduleData((draft) => {
-                draft.push(Snap.data() as Schedule);
-              });
-            }
-          }
-        });
-      }
-      getSchedulesFromList();
+      const docSnap = await getDoc(doc(db, 'users', user.uid));
+      const ids: string[] = docSnap.data()?.owned_schedule_ids ?? [];
+      const snaps = await Promise.all(ids.map((id) => getDoc(doc(db, 'schedules', id))));
+      const schedules = snaps
+        .filter((snap) => snap.exists() && snap.data().deleted === false)
+        .map((snap) => snap.data() as Schedule);
+      if (!cancelled) setCityPageScheduleData(schedules);
     }
     getUserArrayList();
+    return () => { cancelled = true; };
   }, [setCityPageScheduleData, user.uid]);
 
   function ComfirmedAdded() {
@@ -214,12 +211,7 @@ function City() {
 
   function handleUserOrNot() {
     if (!user.uid) {
-      Swal.fire({
-        title: '請先登入唷！',
-        text: '您即將被導引至登入頁面~',
-        icon: 'warning',
-      });
-      navigate({ pathname: '/profile' });
+      openSignIn();
     } else {
       setModalIsActive(false); setChooseScheduleModalIsActive(true);
     }
@@ -242,17 +234,14 @@ function City() {
     } else {
       setLiked(false);
     }
+    setModalDetail(undefined);
     setModalIsActive(true);
-    const placeRequest = {
-      placeId: clickedPlaceId,
-    };
     if (!mapRef.current) return;
-    const service = new google.maps.places.PlacesService(mapRef.current);
-    service.getDetails(placeRequest, (place, status) => {
-      if (status === google.maps.places.PlacesServiceStatus.OK && place) {
-        setModalDetail(place);
-      }
-    });
+    // The card's own photo is reused when the details come from our cache.
+    const card = Object.values(nearbyData ?? {}).flat().find((p) => p?.place_id === clickedPlaceId);
+    const cardPhoto = card?.photos?.[0]?.getUrl({ maxWidth: 900 });
+    loadPlaceDetails(mapRef.current, clickedPlaceId, locale, cardPhoto)
+      .then((details) => { if (details) setModalDetail(details); });
   }
 
   // 按下星星時更改狀態與user資料
@@ -260,12 +249,7 @@ function City() {
   async function handleFavorite(placeId?: string) {
     if (!placeId) return;
     if (!user.uid) {
-      Swal.fire({
-        title: '請先登入唷！',
-        text: '您即將被導引至登入頁面~',
-        icon: 'warning',
-      });
-      navigate({ pathname: '/profile' });
+      openSignIn();
     } else {
       const userArticlesArray = doc(db, 'users', user.uid);
       if (liked) {

@@ -7,8 +7,8 @@ const PlaceBoxWrapper = tw.div`
 `;
 
 export const PlaceBox = tw.div`
-  w-[200px] h-[290px] mt-[10px] bg-white
-  [box-shadow:0_4px_8px_0_rgba(0,0,0,0.2),0_6px_20px_0_rgba(0,0,0,0.19)]
+  w-[200px] h-[290px] mt-[10px] bg-card
+  shadow-card outline outline-border
   max-laptop:w-[160px] max-laptop:h-[232px] max-tablet-sm:w-[200px] max-tablet-sm:h-[290px]
   max-mobile-lg:w-[160px] max-mobile-lg:h-[232px] max-mobile-md:w-[140px] max-mobile-md:h-[210px]
 `;
@@ -25,12 +25,12 @@ export const PlaceBoxBelowPart = tw.div`
 `;
 
 export const PlaceTitle = tw.div`
-  w-[175px] text-[14px] font-medium text-black text-left max-laptop:w-[90%]
+  w-[175px] text-[14px] font-medium text-foreground text-left max-laptop:w-[90%]
   max-mobile-md:text-[12px]
 `;
 
 export const AddPlaceToScheduleButton = tw.div`
-  w-[65px] text-[10px] h-[20px] [background-color:grey] text-white rounded-[3px] flex
+  w-[65px] text-[10px] h-[20px] bg-primary text-white rounded-[6px] flex
   justify-center items-center
 `;
 

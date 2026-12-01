@@ -52,10 +52,14 @@
   gap:50px;
   /* background: linear-gradient(-45deg, #141e30,  #243b55, #141e30,  #243b55); */
   /* background: linear-gradient(-45deg, #141e30,  #243b55, #141e30,  #53749a); */
-  background: linear-gradient(-45deg, #bedde7, #acd1df, #fbebd0, #ffbdbd);
+  background-color: var(--background);
+  background-image:
+    radial-gradient(60% 70% at 15% 10%, color-mix(in srgb, var(--holo-a) 30%, transparent), transparent 70%),
+    radial-gradient(55% 65% at 85% 20%, color-mix(in srgb, var(--holo-c) 26%, transparent), transparent 70%),
+    radial-gradient(70% 80% at 50% 100%, color-mix(in srgb, var(--holo-b) 30%, transparent), transparent 70%);
   align-items:center;
   animation: gradient 10s ease infinite;
-  background-size: 400% 400%;
+  background-size: 160% 160%;
 }
 
 .vr-container .swiper {

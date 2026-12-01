@@ -1,6 +1,6 @@
 // Import the functions you need from the SDKs you need
 import { initializeApp } from 'firebase/app';
-import { getFirestore } from 'firebase/firestore';
+import { enableMultiTabIndexedDbPersistence, getFirestore } from 'firebase/firestore';
 import { getStorage } from 'firebase/storage';
 import { getAuth } from 'firebase/auth';
 
@@ -24,6 +24,12 @@ const firebaseConfig = {
 // Initialize Firebase
 export const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
+// Keep Firestore data on the device so trips already opened still load
+// offline (the installed app is often used while travelling). Fails quietly
+// where IndexedDB is unavailable, e.g. some private windows.
+if (typeof window !== 'undefined') {
+  enableMultiTabIndexedDbPersistence(db).catch(() => {});
+}
 export const storage = getStorage(app);
 export const auth = getAuth(app);
 
