@@ -1,8 +1,8 @@
 import React, { useContext, useState } from 'react';
 import { addDays, format } from 'date-fns';
 import {
-  ArrowLeft, ArrowRight, CalendarDays, Clock, Footprints, Gauge, Lightbulb, Loader2, MapPin,
-  Sparkles, Sun, Wallet,
+  ArrowLeft, ArrowRight, BedDouble, CalendarDays, Clock, ExternalLink, Gauge, Lightbulb, Loader2,
+  MapPin, Ship, Sparkles, Sun, TrainFront, Wallet,
 } from 'lucide-react';
 import { toast } from '@/components/ui/sonner';
 import { Link, useLocation, useNavigate } from '@/lib/router';
@@ -14,7 +14,9 @@ import Avatar from '@/components/ui/avatar';
 import {
   Dialog, DialogContent, DialogDescription, DialogTitle,
 } from '@/components/ui/dialog';
-import { findGuide, type Guide, type GuidePlace } from '@/data/guides';
+import {
+  findGuide, type Guide, type GuidePlace, type GuideStay,
+} from '@/data/guides';
 import wikiImage, { guidePlaceImage } from '@/data/wiki';
 import { useSignIn } from '@/components/Auth/SignInProvider';
 import SiteHeader from '../components/Headers/SiteHeader';
@@ -122,6 +124,41 @@ function StopPhoto({ place }: { place: GuidePlace }) {
   );
 }
 
+const mapsLink = (query: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+
+const STAY_ICONS = { hotel: BedDouble, train: TrainFront, ship: Ship };
+
+/** Where the night is spent: hotel, night train or ferry. */
+function StayCard({ stay }: { stay: GuideStay }) {
+  const { t } = useI18n();
+  const Icon = STAY_ICONS[stay.kind];
+  return (
+    <div className="flex gap-[14px] rounded-[16px] border border-dashed border-primary/40 bg-primary/5 p-[12px] pr-[14px]">
+      <span className="flex size-[44px] shrink-0 items-center justify-center rounded-[12px] bg-holo text-white shadow-glow">
+        <Icon className="size-[20px]" />
+      </span>
+      <div className="min-w-0 flex-1">
+        <p className="m-0 text-[11px] font-bold uppercase tracking-[0.12em] text-brand">
+          {t(stay.kind === 'hotel' ? 'guides.stayHotel' : 'guides.stayOnboard')}
+        </p>
+        <p className="m-0 mt-[2px] text-[15px] font-bold text-foreground">{stay.name}</p>
+        {stay.note && <p className="m-0 mt-[4px] text-[14px] leading-[1.6] text-muted-foreground max-mobile:text-[13px]">{stay.note}</p>}
+        {stay.kind === 'hotel' && (
+          <a
+            href={stay.mapsUrl ?? mapsLink(stay.name)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-[6px] inline-flex items-center gap-[4px] text-[12px] font-semibold text-brand [text-decoration:none] hover:underline"
+          >
+            <ExternalLink className="size-[12px]" />
+            {t('guides.openMaps')}
+          </a>
+        )}
+      </div>
+    </div>
+  );
+}
+
 /** One curated guide: overview, gallery, day-by-day plan and tips. */
 export default function GuideDetail() {
   const { t } = useI18n();
@@ -181,12 +218,12 @@ export default function GuideDetail() {
                 <Avatar name={guide.author} decorative className="h-[36px] w-[36px] ring-2 ring-white/70" />
                 <div className="text-left leading-tight">
                   <p className="m-0 text-[14px] font-bold">{guide.author}</p>
-                  <p className="m-0 mt-[2px] inline-flex items-center gap-[4px] text-[12px] font-semibold text-brand">
-                    <Footprints className="size-[13px]" />
-                    {guide.travelledOn
-                      ? t('guides.travelledOn', { date: guide.travelledOn })
-                      : t('guides.travelled')}
-                  </p>
+                  {guide.travelledOn && (
+                    <p className="m-0 mt-[2px] inline-flex items-center gap-[4px] text-[12px] font-semibold text-muted-foreground">
+                      <CalendarDays className="size-[13px]" />
+                      {t('guides.travelledOn', { date: guide.travelledOn })}
+                    </p>
+                  )}
                 </div>
               </div>
             )}
@@ -278,9 +315,19 @@ export default function GuideDetail() {
                             </span>
                           </div>
                           <p className="m-0 mt-[4px] text-[14px] leading-[1.6] text-muted-foreground max-mobile:text-[13px]">{place.note}</p>
+                          <a
+                            href={mapsLink(place.query)}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="mt-[6px] inline-flex items-center gap-[4px] text-[12px] font-semibold text-brand [text-decoration:none] hover:underline"
+                          >
+                            <MapPin className="size-[12px]" />
+                            {t('guides.openMaps')}
+                          </a>
                         </div>
                       </div>
                     ))}
+                    {day.stay && <StayCard stay={day.stay} />}
                   </div>
                 </li>
               ))}

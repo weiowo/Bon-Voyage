@@ -381,9 +381,10 @@ const zhTW = {
   'planner.done': '完成',
   'planner.clearSearch': '清除搜尋',
   'guides.cities': '{count} 個城市',
-  'guides.travelledBy': '{name} 親身走過',
-  'guides.travelled': '親身走過的路線',
-  'guides.travelledOn': '{date} 親身走過',
+  'guides.travelledOn': '{date} 出發',
+  'guides.openMaps': 'Google 地圖',
+  'guides.stayHotel': '今晚住宿',
+  'guides.stayOnboard': '今晚在車船上過夜',
 };
 
 export type MessageKey = keyof typeof zhTW;
@@ -769,9 +770,10 @@ const en: Messages = {
   'planner.done': 'Done',
   'planner.clearSearch': 'Clear search',
   'guides.cities': '{count} cities',
-  'guides.travelledBy': 'Travelled by {name}',
-  'guides.travelled': 'A route the author travelled',
   'guides.travelledOn': 'Travelled {date}',
+  'guides.openMaps': 'Google Maps',
+  'guides.stayHotel': 'Tonight’s stay',
+  'guides.stayOnboard': 'Overnight on board',
 };
 
 const ja: Messages = {
@@ -1154,9 +1156,10 @@ const ja: Messages = {
   'planner.done': '完了',
   'planner.clearSearch': '検索をクリア',
   'guides.cities': '{count} 都市',
-  'guides.travelledBy': '{name} が実際に旅したルート',
-  'guides.travelled': '作者が実際に旅したルート',
-  'guides.travelledOn': '{date} に実際に旅しました',
+  'guides.travelledOn': '{date} に出発',
+  'guides.openMaps': 'Google マップ',
+  'guides.stayHotel': '今夜の宿',
+  'guides.stayOnboard': '今夜は車中・船中泊',
 };
 
 export const LOCALES = ['zh-TW', 'en', 'ja'] as const;

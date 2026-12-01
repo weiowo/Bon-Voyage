@@ -11,10 +11,20 @@ export interface GuidePlace {
   note: string;
 }
 
+export interface GuideStay {
+  kind: 'hotel' | 'train' | 'ship';
+  name: string;
+  note?: string;
+  /** Google Maps link; when missing, the name is searched. */
+  mapsUrl?: string;
+}
+
 export interface GuideDay {
   title: string;
   city: string;
   places: GuidePlace[];
+  /** Where the night is spent. */
+  stay?: GuideStay;
 }
 
 export interface Guide {
@@ -52,7 +62,7 @@ const GUIDES: Guide[] = [
     bestSeason: '9 – 10 月（秋色、極光季開始）',
     budget: '約 NT$ 15–20 萬 / 人（含機票）',
     pace: '緊湊',
-    tags: ['親身走過', '自駕', '峽灣', '夜車', '郵輪', '北極圈', '家族旅行'],
+    tags: ['自駕', '峽灣', '夜車', '郵輪', '北極圈', '家族旅行'],
     author: 'Weiwei',
     travelledOn: '2026 年 10 月',
     cover: 'Nærøyfjord',
@@ -92,6 +102,12 @@ const GUIDES: Guide[] = [
             name: '市政廳廣場 & 安徒生雕像', query: 'Hans Christian Andersen statue City Hall Square Copenhagen', stay: 15, note: 'Strøget 走到底就是。回機場飯店搭地鐵 M3 轉 M2 約 30 分鐘。',
           },
         ],
+        stay: {
+          kind: 'hotel',
+          name: 'Comfort Hotel Copenhagen Airport',
+          note: '就在機場旁，搭地鐵直達市區。含早餐，凌晨就有外帶早餐盒，適合隔天的早班機。',
+          mapsUrl: 'https://maps.app.goo.gl/KndVULbt93rexZ3x6',
+        },
       },
       {
         title: '飛奧斯陸、取車，逛峽灣邊的新城區',
@@ -113,6 +129,12 @@ const GUIDES: Guide[] = [
             name: 'WayNor 紀念品店', query: 'WayNor Lille Grensen 7 Oslo', stay: 45, note: '買挪威伴手禮。之後散步回飯店，路上吃鮭魚湯、逛超市。',
           },
         ],
+        stay: {
+          kind: 'hotel',
+          name: 'Comfort Hotel Xpress Youngstorget',
+          note: '奧斯陸市中心，走路到歌劇院一帶。不含早餐、房內沒有廚房，對面就是 Onepark 停車場。',
+          mapsUrl: 'https://maps.app.goo.gl/3oopkAghGUrjVMnW6',
+        },
       },
       {
         title: '自駕橫越高原，看沃靈瀑布',
@@ -131,6 +153,12 @@ const GUIDES: Guide[] = [
             name: '艾德峽灣小鎮 Eidfjord', query: 'Vøringfossen Hotel Eidfjord', stay: 30, note: '住 Vøringfossen Hotel，走 2 分鐘到超市。週日 Coop 可能沒開，Joker 17:00 就關。全天車程約 4 小時 50 分。',
           },
         ],
+        stay: {
+          kind: 'hotel',
+          name: 'Vøringfossen Hotel',
+          note: '艾德峽灣鎮上，含早餐，離沃靈瀑布約 20 分鐘車程，走幾步就到峽灣邊。',
+          mapsUrl: 'https://maps.app.goo.gl/LdijqguDFAtmNyfbA',
+        },
       },
       {
         title: 'Nærøyfjord 峽灣遊船',
@@ -149,6 +177,12 @@ const GUIDES: Guide[] = [
             name: 'Flåm 小鎮', query: 'Flåm', stay: 45, note: '逛紀念品店、超市採買晚餐，開 10 分鐘到艾于蘭的 Wangen Apartments（有廚房）。',
           },
         ],
+        stay: {
+          kind: 'hotel',
+          name: 'Wangen Apartments',
+          note: '艾于蘭峽灣邊的公寓，有廚房可以自己煮，離 Flåm 約 10 分鐘車程。',
+          mapsUrl: 'https://maps.app.goo.gl/jVTzswiMCYMyRw8n6',
+        },
       },
       {
         title: 'Stegastein 觀景台，開進卑爾根',
@@ -173,6 +207,12 @@ const GUIDES: Guide[] = [
             name: 'Vågen 港邊', query: 'Vågen Bergen', stay: 60, note: '港邊散步、吃晚餐。之後開到機場飯店，加滿油在卑爾根機場還車（22:00 前，先拍油表與車況）。',
           },
         ],
+        stay: {
+          kind: 'hotel',
+          name: 'Comfort Hotel Bergen Airport',
+          note: '卑爾根機場旁，含早餐（04:30 起冷食、06:00 起熱食），方便還車和隔天早班機。',
+          mapsUrl: 'https://maps.app.goo.gl/sDfTMcjUHiL5C2u68',
+        },
       },
       {
         title: '飛赫爾辛基，搭北極夜車北上',
@@ -200,6 +240,11 @@ const GUIDES: Guide[] = [
             name: '赫爾辛基中央車站', query: 'Helsinki Central Station', stay: 15, note: '取行李搭 VR 夜車，19:29 出發、隔天 07:20 到羅瓦涅米。先在車站旁超市買零食和早餐。',
           },
         ],
+        stay: {
+          kind: 'train',
+          name: 'VR 夜車（北極特快車）',
+          note: '19:29 從赫爾辛基出發、隔天 07:20 到羅瓦涅米，在車上臥舖過夜。',
+        },
       },
       {
         title: '羅瓦涅米：一腳跨進北極圈',
@@ -224,6 +269,12 @@ const GUIDES: Guide[] = [
             name: 'Glass Resort 玻璃屋', query: 'Glass Resort Rovaniemi', stay: 60, note: '就在村裡，有廚房和私人桑拿。10 月已是極光季，天氣好躺在床上就能等。',
           },
         ],
+        stay: {
+          kind: 'hotel',
+          name: 'Glass Resort',
+          note: '聖誕老人村裡的玻璃屋，含早餐、有廚房和私人桑拿，天氣好躺在床上就能等極光。',
+          mapsUrl: 'https://maps.app.goo.gl/1koF82oNxW1g5MkLA',
+        },
       },
       {
         title: '回赫爾辛基，搭郵輪過夜',
@@ -239,6 +290,11 @@ const GUIDES: Guide[] = [
             name: 'Olympia 郵輪碼頭', query: 'Olympia Terminal Helsinki', stay: 30, note: '搭 3 號電車約 15 分鐘。Tallink Silja 16:45 開船、隔天 10:00 到斯德哥爾摩，船上看波羅的海日落。',
           },
         ],
+        stay: {
+          kind: 'ship',
+          name: 'Tallink Silja Symphony 郵輪',
+          note: '海景艙房，16:45 開船、隔天 10:00 到斯德哥爾摩。不含餐，船上有自助餐可以看波羅的海日落。',
+        },
       },
       {
         title: '斯德哥爾摩老城一日',
@@ -260,6 +316,12 @@ const GUIDES: Guide[] = [
             name: 'IKEA City @ Gallerian', query: 'IKEA City Gallerian Stockholm', stay: 60, note: '市中心版 IKEA。傍晚搭 Arlanda Express 20 分鐘到機場旁的 Clarion Hotel。',
           },
         ],
+        stay: {
+          kind: 'hotel',
+          name: 'Clarion Hotel Arlanda Airport',
+          note: '就在 Arlanda 航廈旁，不含早餐，隔天早班機走過去就能報到。',
+          mapsUrl: 'https://maps.app.goo.gl/UiQWMqTJ6sbPCeyS7',
+        },
       },
       {
         title: '飛倫敦，泰晤士河地標',
@@ -281,6 +343,12 @@ const GUIDES: Guide[] = [
             name: 'Shake Shack 牛津街', query: 'Shake Shack Argyll Street London', stay: 60, note: '晚餐吃漢堡和奶昔，吃完回飯店休息。',
           },
         ],
+        stay: {
+          kind: 'hotel',
+          name: 'Native Hyde Park',
+          note: '海德公園旁的公寓式飯店，有廚房、空間大，靠近 Paddington 車站。',
+          mapsUrl: 'https://maps.app.goo.gl/mSt6W1VjresVuwg17',
+        },
       },
       {
         title: '衛兵交接、大英博物館、9¾ 月台',
