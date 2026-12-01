@@ -1,7 +1,4 @@
-import React, {
-  useContext, useEffect, useState, type ReactNode,
-} from 'react';
-import { doc, onSnapshot } from 'firebase/firestore';
+import React, { useContext, type ReactNode } from 'react';
 import {
   CalendarRange, Heart, NotebookPen, Stamp, UserRound,
 } from 'lucide-react';
@@ -12,8 +9,7 @@ import Avatar from '@/components/ui/avatar';
 import SiteHeader from '../Headers/SiteHeader';
 import SignInGate from '../Auth/SignInGate';
 import UserContext from '../UserContextComponent';
-import db from '../../utils/firebase-init';
-import type { UserProfile } from '../../types';
+import { useUserProfile } from '../../lib/account-data';
 
 const NAV: { to: string; label: MessageKey; icon: typeof Heart }[] = [
   { to: '/passport', label: 'nav.passport', icon: Stamp },
@@ -23,18 +19,8 @@ const NAV: { to: string; label: MessageKey; icon: typeof Heart }[] = [
   { to: '/profile', label: 'nav.profile', icon: UserRound },
 ];
 
-/** Live profile document of the signed-in user. */
-export function useUserProfile(): UserProfile | undefined {
-  const user = useContext(UserContext);
-  const [profile, setProfile] = useState<UserProfile>();
-  useEffect(() => {
-    if (!user.uid) return undefined;
-    return onSnapshot(doc(db, 'users', user.uid), (snap) => {
-      setProfile(snap.data() as UserProfile | undefined);
-    });
-  }, [user.uid]);
-  return profile;
-}
+// Kept here too so existing imports keep working.
+export { useUserProfile };
 
 function AccountNav() {
   const { pathname } = useLocation();

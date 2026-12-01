@@ -124,3 +124,16 @@ export function useMembers(scheduleId?: string) {
   }, [scheduleId]);
   return members;
 }
+
+/** Live profile document of the signed-in user. */
+export function useUserProfile(): UserProfile | undefined {
+  const user = useContext(UserContext);
+  const [profile, setProfile] = useState<UserProfile>();
+  useEffect(() => {
+    if (!user.uid) return undefined;
+    return onSnapshot(doc(db, 'users', user.uid), (snap) => {
+      setProfile(snap.data() as UserProfile | undefined);
+    });
+  }, [user.uid]);
+  return profile;
+}

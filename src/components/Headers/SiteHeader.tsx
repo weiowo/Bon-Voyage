@@ -16,6 +16,7 @@ import {
   DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import UserContext from '../UserContextComponent';
+import { useUserProfile } from '../../lib/account-data';
 import { useSignIn } from '../Auth/SignInProvider';
 import { auth } from '../../utils/firebase-init';
 
@@ -88,8 +89,10 @@ function SiteHeader() {
     });
   }
 
-  const avatar = user.photoURL;
-  const avatarName = user.displayName || user.email;
+  // Same photo and name as the profile page, not the sign-in provider's.
+  const profile = useUserProfile();
+  const avatar = profile?.photo_url || user.photoURL;
+  const avatarName = profile?.name || user.displayName || user.email;
 
   return (
     <>
@@ -140,7 +143,7 @@ function SiteHeader() {
                 <div className="flex items-center gap-[10px] px-[10px] py-[8px]">
                   <Avatar src={avatar} name={avatarName} decorative className="h-[40px] w-[40px]" />
                   <div className="min-w-0">
-                    <p className="m-0 truncate text-[14px] font-semibold">{user.displayName || t('account.traveler')}</p>
+                    <p className="m-0 truncate text-[14px] font-semibold">{avatarName || t('account.traveler')}</p>
                     <p className="m-0 truncate text-[12px] text-muted-foreground">{user.email}</p>
                   </div>
                 </div>
@@ -191,7 +194,7 @@ function SiteHeader() {
             <div className="relative flex items-center gap-[12px] bg-holo px-[20px] py-[24px] text-white">
               <Avatar src={avatar} name={avatarName} decorative className="h-[46px] w-[46px] ring-2 ring-white/70" />
               <Link to="/profile" className="font-semibold [text-decoration:none] text-white">
-                {user.displayName || t('nav.guest')}
+                {avatarName || t('nav.guest')}
               </Link>
               <button
                 type="button"

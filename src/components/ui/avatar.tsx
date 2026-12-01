@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { cn } from '@/lib/utils';
 
 const GRADIENTS = [
@@ -36,10 +36,11 @@ interface AvatarProps {
 export default function Avatar({
   src, name, className, decorative = false,
 }: AvatarProps) {
-  const [failed, setFailed] = useState(false);
-  useEffect(() => { setFailed(false); }, [src]);
+  // Remember which URL failed rather than a flag, so a new photo gets a fresh
+  // try without an effect that could undo an early load error.
+  const [failedSrc, setFailedSrc] = useState<string>();
   // The old placeholder seal is treated as "no photo".
-  const usable = src && !src.endsWith('/images/seal.webp') && !failed;
+  const usable = src && !src.endsWith('/images/seal.webp') && src !== failedSrc;
   const alt = decorative ? '' : (name ?? '');
 
   if (usable) {
@@ -49,7 +50,7 @@ export default function Avatar({
         alt={alt}
         // Google profile photos refuse requests that carry a Referer.
         referrerPolicy="no-referrer"
-        onError={() => setFailed(true)}
+        onError={() => setFailedSrc(src)}
         className={cn('shrink-0 rounded-full bg-muted object-cover', className)}
       />
     );
