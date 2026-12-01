@@ -4,6 +4,7 @@ import { countries, getEmojiFlag, type TCountryCode } from 'countries-list';
 
 // ISO 3166-1 numeric -> alpha-2, generated once from the i18n-iso-countries package.
 import numericToAlpha2 from './iso-numeric-to-alpha2.json';
+import capitalNames from '../../data/capital-names.json';
 
 const NUMERIC_TO_ALPHA2: Record<string, string> = numericToAlpha2;
 
@@ -228,9 +229,20 @@ export interface CountryInfo {
   nameZh: string;
   nameEn: string;
   nativeName: string;
+  /** Capital in English (used for geocoding). */
   capital: string;
+  /** Capital in the interface language; same as `capital` in English or when unknown. */
+  capitalLocal: string;
   continent: string;
   flag: string;
+}
+
+const CAPITAL_NAMES = capitalNames as Record<string, { zh?: string; ja?: string }>;
+function localCapital(code: string, locale: string, fallback: string) {
+  const names = CAPITAL_NAMES[code];
+  if (locale === 'zh-TW') return names?.zh ?? fallback;
+  if (locale === 'ja') return names?.ja ?? fallback;
+  return fallback;
 }
 
 const regionNames = new Map<string, Intl.DisplayNames>();
@@ -261,6 +273,7 @@ export function countryFromNumericId(
     nameEn: data.name,
     nativeName: data.native,
     capital: data.capital,
+    capitalLocal: localCapital(code, locale, data.capital),
     continent: (CONTINENTS[locale] ?? CONTINENTS['zh-TW'])[data.continent] ?? '',
     flag: getEmojiFlag(code as TCountryCode),
   };
@@ -285,6 +298,7 @@ export function countryByCode(code: string, locale = 'zh-TW'): CountryInfo | und
     nameEn: data.name,
     nativeName: data.native,
     capital: data.capital,
+    capitalLocal: localCapital(code, locale, data.capital),
     continent: (CONTINENTS[locale] ?? CONTINENTS['zh-TW'])[data.continent] ?? '',
     flag: getEmojiFlag(code as TCountryCode),
   };

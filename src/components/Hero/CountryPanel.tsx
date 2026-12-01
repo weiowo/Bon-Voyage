@@ -95,7 +95,9 @@ function CountryPanel({ country, onClose }: CountryPanelProps) {
       });
       const location = results[0]?.geometry.location;
       if (!location) throw new Error('not found');
-      navigate(cityPageUrl({ name: country.capital, lat: location.lat(), lng: location.lng() }));
+      navigate(cityPageUrl({
+        name: country.capitalLocal, lat: location.lat(), lng: location.lng(),
+      }));
     } catch {
       Swal.fire({ text: t('country.capitalNotFound'), icon: 'warning' });
     } finally {
@@ -132,7 +134,10 @@ function CountryPanel({ country, onClose }: CountryPanelProps) {
           <span className="flex items-center gap-[8px] text-[14px]">
             <Landmark className="size-[16px] text-brand" />
             <span className="text-muted-foreground">{t('country.capital')}</span>
-            <span className="font-semibold">{country.capital}</span>
+            <span className="font-semibold">{country.capitalLocal}</span>
+            {country.capitalLocal !== country.capital && (
+              <span className="text-[12px] text-muted-foreground">{country.capital}</span>
+            )}
           </span>
           <Button size="sm" variant="outline" disabled={locatingCapital} onClick={() => exploreCapital()}>
             {locatingCapital ? <Loader2 className="animate-spin" /> : <MapPin />}
