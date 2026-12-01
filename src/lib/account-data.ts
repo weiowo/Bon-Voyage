@@ -108,3 +108,19 @@ export function formatDateRange(start: string, end: string): string {
   if (!sy || !ey) return '';
   return sy === ey ? `${sy}/${sm}/${sd} – ${em}/${ed}` : `${sy}/${sm}/${sd} – ${ey}/${em}/${ed}`;
 }
+
+/** Live member profiles of one trip. */
+export function useMembers(scheduleId?: string) {
+  const [members, setMembers] = useState<UserProfile[]>([]);
+  useEffect(() => {
+    if (!scheduleId) return undefined;
+    let cancelled = false;
+    const unsubscribe = onSnapshot(doc(db, 'schedules', scheduleId), async (snap) => {
+      const ids = (snap.data() as Schedule | undefined)?.members ?? [];
+      const list = await loadDocs<UserProfile>('users', ids);
+      if (!cancelled) setMembers(list);
+    });
+    return () => { cancelled = true; unsubscribe(); setMembers([]); };
+  }, [scheduleId]);
+  return members;
+}

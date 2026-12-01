@@ -11,6 +11,7 @@ import { MessageCircle, SendHorizontal, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useI18n } from '@/lib/i18n';
 import UserContext from '../UserContextComponent';
+import { useMembers } from '../../lib/account-data';
 import db from '../../utils/firebase-init';
 import type { ChatMessage, ChatRoom } from '../../types';
 
@@ -30,6 +31,13 @@ export default function TripChat({ scheduleId }: { scheduleId: string }) {
   const [seen, setSeen] = useState(0);
   const listRef = useRef<HTMLDivElement>(null);
   const seenKey = `chat-seen:${scheduleId}`;
+  const members = useMembers(scheduleId);
+  // Current names and photos from profiles; older messages may have saved an
+  // empty name, and people rename themselves.
+  const people = new Map(members.map((m) => [m.user_id, m]));
+  const nameOf = (id: string, saved?: string) => people.get(id)?.name
+    || saved || people.get(id)?.email?.split('@')[0] || t('account.traveler');
+  const photoOf = (id: string, saved?: string) => people.get(id)?.photo_url || saved || '/images/seal.webp';
 
   useEffect(() => {
     try { setSeen(Number(localStorage.getItem(seenKey)) || 0); } catch { /* storage unavailable */ }
@@ -62,10 +70,10 @@ export default function TripChat({ scheduleId }: { scheduleId: string }) {
     setDraft('');
     const message: ChatMessage = {
       user_id: user.uid,
-      user_name: user.displayName ?? '',
+      user_name: nameOf(user.uid, user.displayName ?? undefined),
       message: text,
       sent_time: new Date(),
-      photo_url: user.photoURL ?? '',
+      photo_url: photoOf(user.uid, user.photoURL ?? undefined),
       unread: false,
     };
     await updateDoc(doc(db, 'chat_rooms', room.chat_room_id), { messages: arrayUnion(message) });
@@ -82,11 +90,31 @@ export default function TripChat({ scheduleId }: { scheduleId: string }) {
             transition={{ type: 'spring', stiffness: 320, damping: 28 }}
             className={`fixed bottom-[96px] right-[24px] z-[120] flex h-[min(520px,70vh)] w-[360px]
               max-w-[calc(100vw-24px)] origin-bottom-right flex-col overflow-hidden rounded-[24px]
-              border-holo shadow-card max-tablet:right-[12px] max-tablet:bottom-[84px]`}
+              border-holo shadow-card max-tablet:right-[12px] max-tablet:bottom-[140px] max-tablet:h-[min(520px,calc(100vh-220px))]`}
           >
             <header className="flex items-center gap-[10px] bg-holo px-[16px] py-[12px] text-white">
-              <MessageCircle className="size-[18px]" />
-              <h2 className="m-0 flex-1 text-left text-[15px] font-bold">{t('chat.title')}</h2>
+              <MessageCircle className="size-[18px] shrink-0" />
+              <div className="min-w-0 flex-1 text-left">
+                <h2 className="m-0 text-[15px] font-bold leading-tight">{t('chat.title')}</h2>
+                {members.length > 0 && (
+                  <p className="m-0 truncate text-[12px] text-white/85">
+                    {members.map((m) => (m.user_id === user.uid ? t('chat.you') : nameOf(m.user_id))).join('、')}
+                  </p>
+                )}
+              </div>
+              {members.length > 0 && (
+                <span className="flex shrink-0 -space-x-[8px]">
+                  {members.slice(0, 4).map((m) => (
+                    <img
+                      key={m.user_id}
+                      src={photoOf(m.user_id)}
+                      alt={nameOf(m.user_id)}
+                      title={nameOf(m.user_id)}
+                      className="h-[26px] w-[26px] rounded-full object-cover ring-2 ring-white/70"
+                    />
+                  ))}
+                </span>
+              )}
               <button
                 type="button"
                 aria-label={t('common.close')}
@@ -114,14 +142,16 @@ export default function TripChat({ scheduleId }: { scheduleId: string }) {
                   >
                     {!mine && (
                       <img
-                        src={msg.photo_url || '/images/seal.webp'}
-                        alt=""
+                        src={photoOf(msg.user_id, msg.photo_url)}
+                        alt={nameOf(msg.user_id, msg.user_name)}
                         className={cn('h-[28px] w-[28px] shrink-0 rounded-full object-cover', grouped && 'invisible')}
                       />
                     )}
                     <div className={cn('flex max-w-[75%] flex-col', mine ? 'items-end' : 'items-start')}>
-                      {!mine && !grouped && (
-                        <span className="mb-[2px] ml-[4px] text-[11px] font-semibold text-muted-foreground">{msg.user_name}</span>
+                      {!grouped && (
+                        <span className={cn('mb-[2px] text-[11px] font-semibold text-muted-foreground', mine ? 'mr-[4px]' : 'ml-[4px]')}>
+                          {mine ? t('chat.you') : nameOf(msg.user_id, msg.user_name)}
+                        </span>
                       )}
                       <div
                         className={cn(

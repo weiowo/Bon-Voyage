@@ -1,6 +1,6 @@
 import React, { useContext, useEffect, useState } from 'react';
 import {
-  arrayUnion, collection, doc, getDocs, onSnapshot, query, updateDoc, where,
+  arrayUnion, collection, doc, getDocs, query, updateDoc, where,
 } from 'firebase/firestore';
 import {
   ArrowUpRight, CalendarDays, Loader2, MapPin, NotebookPen, Plane, Plus, Search, Trash2,
@@ -20,28 +20,12 @@ import UserContext from '../components/UserContextComponent';
 import SQUARE_COVER from '../constants/schedule.square.cover';
 import db from '../utils/firebase-init';
 import {
-  createArticleFromSchedule, formatDateRange, loadDocs, pickCover, useMySchedules,
+  createArticleFromSchedule, formatDateRange, pickCover, useMembers, useMySchedules,
 } from '../lib/account-data';
 import type { Schedule, UserProfile } from '../types';
 
 const placeCount = (schedule: Schedule) => schedule.trip_days
   .reduce((sum, day) => sum + day.places.length, 0);
-
-/** Live member profiles of one trip. */
-function useMembers(scheduleId?: string) {
-  const [members, setMembers] = useState<UserProfile[]>([]);
-  useEffect(() => {
-    if (!scheduleId) return undefined;
-    let cancelled = false;
-    const unsubscribe = onSnapshot(doc(db, 'schedules', scheduleId), async (snap) => {
-      const ids = (snap.data() as Schedule | undefined)?.members ?? [];
-      const list = await loadDocs<UserProfile>('users', ids);
-      if (!cancelled) setMembers(list);
-    });
-    return () => { cancelled = true; unsubscribe(); setMembers([]); };
-  }, [scheduleId]);
-  return members;
-}
 
 function InviteDialog({ schedule, open, onOpenChange }: {
   schedule: Schedule; open: boolean; onOpenChange: (open: boolean) => void;

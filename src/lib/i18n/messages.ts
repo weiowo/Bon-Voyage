@@ -357,6 +357,7 @@ const zhTW = {
   'passport.endTitle': '旅途愉快',
   'passport.endBody': '前面還有空白的簽證頁，等你下一趟旅程來蓋滿。',
   'passport.flipHint': '點頁面或左右滑動，就能翻頁',
+  'chat.you': '我',
 };
 
 export type MessageKey = keyof typeof zhTW;
@@ -718,6 +719,7 @@ const en: Messages = {
   'passport.endTitle': 'Bon voyage!',
   'passport.endBody': 'There are still blank visa pages waiting for your next trip.',
   'passport.flipHint': 'Click a page or swipe to turn it',
+  'chat.you': 'You',
 };
 
 const ja: Messages = {
@@ -1076,6 +1078,7 @@ const ja: Messages = {
   'passport.endTitle': 'よい旅を',
   'passport.endBody': 'まだ白紙の査証ページが次の旅を待っています。',
   'passport.flipHint': 'ページをクリックまたはスワイプでめくれます',
+  'chat.you': '自分',
 };
 
 export const LOCALES = ['zh-TW', 'en', 'ja'] as const;
