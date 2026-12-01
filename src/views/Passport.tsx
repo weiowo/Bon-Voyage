@@ -178,7 +178,7 @@ export default function Passport() {
         </p>
       )}
 
-      <div className="grid grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] items-center gap-[24px] max-desktop:grid-cols-1">
+      <div className="grid grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] items-center gap-[24px] max-desktop:grid-cols-1">
         {/* Globe with visited countries lit up */}
         <div className="relative mx-auto aspect-square w-[min(440px,100%)]">
           {countries.length > 0 && (

@@ -307,14 +307,11 @@ const zhTW = {
   'passport.fromTrip': '來自行程',
   'passport.manual': '手動新增',
   'passport.remove': '移除這個章',
-  'passport.prevPage': '上一頁',
-  'passport.nextPage': '下一頁',
   'passport.inferring': '正在從 {count} 趟已結束的行程辨識國家…',
   'passport.holder': '持有人',
   'passport.nationality': '世界旅人',
   'passport.hint': '點地球上的國家也能直接新增',
   'passport.visited': '去過的國家',
-  'passport.page': '第 {page} / {total} 頁',
   'place.about': '關於這裡',
   'place.wikiSource': '來源：維基百科「{title}」',
   'place.reviews': '旅客評論',
@@ -359,8 +356,7 @@ const zhTW = {
   'passport.issued': '簽發日期',
   'passport.endTitle': '旅途愉快',
   'passport.endBody': '前面還有空白的簽證頁，等你下一趟旅程來蓋滿。',
-  'passport.open': '翻開護照',
-  'passport.close': '闔上',
+  'passport.flipHint': '點頁面或左右滑動，就能翻頁',
 };
 
 export type MessageKey = keyof typeof zhTW;
@@ -672,14 +668,11 @@ const en: Messages = {
   'passport.fromTrip': 'From a trip',
   'passport.manual': 'Added by you',
   'passport.remove': 'Remove this stamp',
-  'passport.prevPage': 'Previous page',
-  'passport.nextPage': 'Next page',
   'passport.inferring': 'Working out countries from {count} finished trips…',
   'passport.holder': 'Holder',
   'passport.nationality': 'World traveller',
   'passport.hint': 'You can also click a country on the globe',
   'passport.visited': 'Countries visited',
-  'passport.page': 'Page {page} of {total}',
   'place.about': 'About',
   'place.wikiSource': 'From Wikipedia: “{title}”',
   'place.reviews': 'Reviews',
@@ -724,8 +717,7 @@ const en: Messages = {
   'passport.issued': 'Date of issue',
   'passport.endTitle': 'Bon voyage!',
   'passport.endBody': 'There are still blank visa pages waiting for your next trip.',
-  'passport.open': 'Open passport',
-  'passport.close': 'Close',
+  'passport.flipHint': 'Click a page or swipe to turn it',
 };
 
 const ja: Messages = {
@@ -1034,14 +1026,11 @@ const ja: Messages = {
   'passport.fromTrip': '旅程から',
   'passport.manual': '手動で追加',
   'passport.remove': 'このスタンプを削除',
-  'passport.prevPage': '前のページ',
-  'passport.nextPage': '次のページ',
   'passport.inferring': '終わった {count} 件の旅程から国を判定中…',
   'passport.holder': '所持人',
   'passport.nationality': '世界の旅人',
   'passport.hint': '地球儀の国をクリックしても追加できます',
   'passport.visited': '行った国',
-  'passport.page': '{page} / {total} ページ',
   'place.about': 'このスポットについて',
   'place.wikiSource': '出典：Wikipedia「{title}」',
   'place.reviews': '口コミ',
@@ -1086,8 +1075,7 @@ const ja: Messages = {
   'passport.issued': '発行年月日',
   'passport.endTitle': 'よい旅を',
   'passport.endBody': 'まだ白紙の査証ページが次の旅を待っています。',
-  'passport.open': 'パスポートを開く',
-  'passport.close': '閉じる',
+  'passport.flipHint': 'ページをクリックまたはスワイプでめくれます',
 };
 
 export const LOCALES = ['zh-TW', 'en', 'ja'] as const;

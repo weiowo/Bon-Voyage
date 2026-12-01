@@ -3,11 +3,10 @@ import React, {
   type CSSProperties, type ReactNode,
 } from 'react';
 import {
-  BookOpen, ChevronLeft, ChevronRight, PenLine, Plane, Plus, X,
+  Hand, PenLine, Plane, Plus,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useI18n } from '@/lib/i18n';
-import { Button } from '@/components/ui/button';
 import { continentOf, countryByCode } from '@/lib/geo/countries';
 import type { PassportEntry } from '@/lib/passport';
 
@@ -16,6 +15,8 @@ import type { PassportEntry } from '@/lib/passport';
 const PAGE_W = 380;
 const PAGE_H = 540;
 const BOOK_W = PAGE_W * 2;
+/** Widest the open book is drawn on screen. */
+const MAX_W = 640;
 const STAMPS_PER_PAGE = 4;
 const TURN_MS = 750;
 
@@ -122,7 +123,9 @@ export default function PassportBook({
   const { t, locale } = useI18n();
   const stageRef = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(BOOK_W);
-  const [flipped, setFlipped] = useState(0);
+  // Opens on the data page; the cover is one page back.
+  const [flipped, setFlipped] = useState(1);
+  const [hasTurned, setHasTurned] = useState(false);
   const [turning, setTurning] = useState<number | null>(null);
   const [peek, setPeek] = useState(false);
   const swipe = useRef<{ x: number; moved: boolean } | null>(null);
@@ -134,7 +137,7 @@ export default function PassportBook({
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
-  const scale = Math.min(1, width / BOOK_W);
+  const scale = Math.min(MAX_W, width) / BOOK_W;
 
   // Stamps fill the book oldest first, like a real passport.
   const chronological = useMemo(
@@ -155,6 +158,7 @@ export default function PassportBook({
     setTurning(Math.min(next, flipped));
     setFlipped(next);
     setPeek(false);
+    setHasTurned(true);
     window.setTimeout(() => setTurning(null), TURN_MS);
   }, [flipped, leaves, turning]);
 
@@ -422,7 +426,13 @@ export default function PassportBook({
                       />
                       {/* Dog-ear hint on the right page */}
                       {side === 'front' && leaf > 0 && (
-                        <span className="pointer-events-none absolute bottom-[0] right-[0] size-[0] bg-[linear-gradient(135deg,transparent_50%,#ddd5bf_50%,#cfc6ad)] shadow-[-2px_-2px_6px_rgba(0,0,0,0.15)] transition-all duration-300 group-hover:size-[34px]" />
+                        <span
+                          className={cn(
+                            'pointer-events-none absolute bottom-[0] right-[0] size-[0] bg-[linear-gradient(135deg,transparent_50%,#ddd5bf_50%,#cfc6ad)] shadow-[-2px_-2px_6px_rgba(0,0,0,0.15)] transition-all duration-300 group-hover:size-[40px]',
+                            // Until the first turn, the open page keeps curling up as a hint.
+                            !hasTurned && leaf === flipped && 'animate-[page-curl_2.2s_ease-in-out_infinite]',
+                          )}
+                        />
                       )}
                     </div>
                   ))}
@@ -433,31 +443,15 @@ export default function PassportBook({
         </div>
       </div>
 
-      {/* Controls */}
-      <div className="mt-[18px] flex items-center justify-center gap-[10px]">
-        {closed ? (
-          <Button variant="holo" onClick={() => turnTo(1)}>
-            <BookOpen />
-            {t('passport.open')}
-          </Button>
-        ) : (
-          <>
-            <Button variant="outline" size="icon" aria-label={t('passport.prevPage')} onClick={() => turnTo(flipped - 1)}>
-              <ChevronLeft />
-            </Button>
-            <span className="min-w-[96px] text-center text-[13px] font-semibold text-muted-foreground">
-              {t('passport.page', { page: flipped, total: leaves })}
-            </span>
-            <Button variant="outline" size="icon" aria-label={t('passport.nextPage')} disabled={flipped >= leaves} onClick={() => turnTo(flipped + 1)}>
-              <ChevronRight />
-            </Button>
-            <Button variant="ghost" size="sm" onClick={() => turnTo(0)} disabled={turning !== null}>
-              <X />
-              {t('passport.close')}
-            </Button>
-          </>
+      <p
+        className={cn(
+          'm-0 mt-[10px] flex items-center justify-center gap-[6px] text-[12px] text-muted-foreground transition-opacity duration-500',
+          hasTurned && 'opacity-0',
         )}
-      </div>
+      >
+        <Hand className="size-[14px]" />
+        {t('passport.flipHint')}
+      </p>
     </div>
   );
 }
