@@ -9,7 +9,7 @@ import { Link, useLocation } from '@/lib/router';
 import { cn } from '@/lib/utils';
 import { useI18n, type MessageKey } from '@/lib/i18n';
 import SiteHeader from '../Headers/SiteHeader';
-import SignIn from '../SignIn';
+import SignInGate from '../Auth/SignInGate';
 import UserContext from '../UserContextComponent';
 import db from '../../utils/firebase-init';
 import type { UserProfile } from '../../types';
@@ -141,7 +141,7 @@ export default function AccountLayout({
             </main>
           </div>
         </div>
-      ) : <SignIn />}
+      ) : <SignInGate />}
     </>
   );
 }

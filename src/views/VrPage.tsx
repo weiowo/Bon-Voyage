@@ -8,11 +8,10 @@ import { AnimatePresence, motion } from 'motion/react';
 import {
   ChevronLeft, ChevronRight, ExternalLink, Heart, Maximize2, Move3d, Plus,
 } from 'lucide-react';
-import Swal from 'sweetalert2';
-import { useNavigate } from '@/lib/router';
 import { cn } from '@/lib/utils';
 import { useI18n } from '@/lib/i18n';
 import { Button } from '@/components/ui/button';
+import { useSignIn } from '@/components/Auth/SignInProvider';
 import SiteHeader from '../components/Headers/SiteHeader';
 import AddToScheduleDialog from '../components/Account/AddToScheduleDialog';
 import UserContext from '../components/UserContextComponent';
@@ -29,7 +28,7 @@ const glassButton = `inline-flex h-[40px] items-center gap-[8px] rounded-full bo
 function VR() {
   const { t } = useI18n();
   const user = useContext(UserContext);
-  const navigate = useNavigate();
+  const { openSignIn } = useSignIn();
   const [index, setIndex] = useState(0);
   const [liked, setLiked] = useState(false);
   const [addOpen, setAddOpen] = useState(false);
@@ -74,8 +73,7 @@ function VR() {
 
   function requireLogin() {
     if (user.uid) return true;
-    Swal.fire({ title: t('common.loginFirst'), text: t('common.loginRedirect'), icon: 'warning' });
-    navigate({ pathname: '/profile' });
+    openSignIn();
     return false;
   }
 

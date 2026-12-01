@@ -1,12 +1,13 @@
 'use client';
 
 import {
-  createContext, useContext, useEffect, useState, type ReactNode,
+  createContext, useCallback, useContext, useEffect, useState, type ReactNode,
 } from 'react';
 import { onAuthStateChanged } from 'firebase/auth';
 import { ThemeProvider } from 'next-themes';
 import { I18nProvider } from '@/lib/i18n';
 import UserContext, { type UserContextValue } from '@/components/UserContextComponent';
+import { SignInProvider } from '@/components/Auth/SignInProvider';
 
 export type LatLng = { lat: number; lng: number };
 
@@ -21,6 +22,14 @@ export function useCurrentLatLng() {
 export default function Providers({ children }: { children: ReactNode }) {
   const [currentLatLng, setCurrentLatLng] = useState<LatLng>(DEFAULT_LAT_LNG);
   const [user, setUser] = useState<UserContextValue>({});
+  const [authReady, setAuthReady] = useState(false);
+
+  // A fresh object so consumers re-render after e.g. updateProfile().
+  const refreshUser = useCallback(() => {
+    import('@/utils/firebase-init').then(({ auth }) => {
+      setUser(auth.currentUser ? { ...auth.currentUser } : {});
+    });
+  }, []);
 
   useEffect(() => {
     // Firebase is initialised in the browser only, never during server prerendering.
@@ -29,7 +38,8 @@ export default function Providers({ children }: { children: ReactNode }) {
     import('@/utils/firebase-init').then(({ auth }) => {
       if (cancelled) return;
       unsubscribe = onAuthStateChanged(auth, (userData) => {
-        if (userData) setUser(userData);
+        setUser(userData ?? {});
+        setAuthReady(true);
       });
     });
     return () => {
@@ -50,9 +60,11 @@ export default function Providers({ children }: { children: ReactNode }) {
     <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
       <I18nProvider>
         <UserContext.Provider value={user}>
-          <CurrentLatLngContext.Provider value={currentLatLng}>
-            {children}
-          </CurrentLatLngContext.Provider>
+          <SignInProvider authReady={authReady} refreshUser={refreshUser}>
+            <CurrentLatLngContext.Provider value={currentLatLng}>
+              {children}
+            </CurrentLatLngContext.Provider>
+          </SignInProvider>
         </UserContext.Provider>
       </I18nProvider>
     </ThemeProvider>

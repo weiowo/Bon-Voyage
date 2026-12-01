@@ -15,6 +15,7 @@ import {
   DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import UserContext from '../UserContextComponent';
+import { useSignIn } from '../Auth/SignInProvider';
 import { auth } from '../../utils/firebase-init';
 
 const NAV_ITEMS: { label: MessageKey; to: string; path: string; icon: typeof Compass }[] = [
@@ -75,6 +76,7 @@ function SiteHeader() {
   const { pathname } = useLocation();
   const { t } = useI18n();
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const { openSignIn } = useSignIn();
 
   // Close the drawer whenever the route changes.
   useEffect(() => { setDrawerOpen(false); }, [pathname]);
@@ -155,13 +157,14 @@ function SiteHeader() {
               </DropdownMenuContent>
             </DropdownMenu>
           ) : (
-            <Link
-              to="/profile"
-              className="max-tablet:hidden inline-flex h-[36px] items-center gap-[6px] rounded-full bg-holo px-[16px] text-[14px] font-semibold text-white [text-decoration:none] transition-shadow hover:shadow-glow"
+            <button
+              type="button"
+              onClick={() => openSignIn()}
+              className="max-tablet:hidden inline-flex h-[36px] items-center gap-[6px] rounded-full border-0 bg-holo px-[16px] text-[14px] font-semibold text-white cursor-pointer transition-shadow hover:shadow-glow"
             >
               <LogIn className="size-[15px]" />
               {t('nav.signIn')}
-            </Link>
+            </button>
           )}
           <button
             type="button"
@@ -226,13 +229,14 @@ function SiteHeader() {
                 {t('nav.signOut')}
               </button>
             ) : (
-              <Link
-                to="/profile"
-                className="mx-[16px] mt-auto mb-[20px] inline-flex h-[44px] shrink-0 items-center justify-center gap-[8px] rounded-[12px] bg-holo text-[14px] font-semibold text-white [text-decoration:none]"
+              <button
+                type="button"
+                onClick={() => { setDrawerOpen(false); openSignIn(); }}
+                className="mx-[16px] mt-auto mb-[20px] inline-flex h-[44px] shrink-0 items-center justify-center gap-[8px] rounded-[12px] border-0 bg-holo text-[14px] font-semibold text-white cursor-pointer"
               >
                 <LogIn className="size-[16px]" />
                 {t('nav.signIn')}
-              </Link>
+              </button>
             )}
           </aside>
         </div>

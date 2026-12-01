@@ -5,14 +5,14 @@ import React,
 import {
   doc, updateDoc, getDoc, arrayRemove, arrayUnion, setDoc,
 } from 'firebase/firestore';
-import Swal from 'sweetalert2';
 import { useImmer } from 'use-immer';
 import produce from 'immer';
 import { GoogleMap, useLoadScript, type LoadScriptProps } from '@react-google-maps/api';
-import { useLocation, useNavigate } from '@/lib/router';
+import { useLocation } from '@/lib/router';
 import tw from '@/lib/tw';
 import { useI18n } from '@/lib/i18n';
 import { loadPlaceDetails, type PlaceDetails } from '@/lib/place-details';
+import { useSignIn } from '@/components/Auth/SignInProvider';
 import db from '../utils/firebase-init';
 import BlackHeaderComponent
   from '../components/Headers/BlackHeader';
@@ -78,6 +78,7 @@ interface CategoryProps {
 function Category({ currentLatLng = DEFAULT_LAT_LNG }: CategoryProps) {
   const { search } = useLocation();
   const user = useContext(UserContext);
+  const { openSignIn } = useSignIn();
   const { locale } = useI18n();
   const categoryFromUrl = new URLSearchParams(search).get('category');
   const [categoryPageScheduleData, setCategoryPageScheduleData] = useImmer<Schedule[]>([]);
@@ -88,7 +89,6 @@ function Category({ currentLatLng = DEFAULT_LAT_LNG }: CategoryProps) {
   const [chooseScheduleModalIsActive, setChooseScheduleModalIsActive] = useState(false);
   const [chooseDayModalIsActive, setChooseDayModalIsActive] = useState(false);
   const [modalDetail, setModalDetail] = useState<PlaceDetails>();
-  const navigate = useNavigate();
   const [liked, setLiked] = useState(false);
   const [clickedPlaceUrl, setClickedPlaceUrl] = useState('');
   const [clickedPlaceName, setClickedPlaceName] = useState('');
@@ -100,12 +100,7 @@ function Category({ currentLatLng = DEFAULT_LAT_LNG }: CategoryProps) {
 
   function handleUserOrNot() {
     if (!user.uid) {
-      Swal.fire({
-        title: '請先登入唷！',
-        text: '您即將被導引至登入頁面~',
-        icon: 'warning',
-      });
-      navigate({ pathname: '/profile' });
+      openSignIn();
     } else {
       setModalIsActive(false); setChooseScheduleModalIsActive(true);
     }
@@ -114,12 +109,7 @@ function Category({ currentLatLng = DEFAULT_LAT_LNG }: CategoryProps) {
   async function handleFavorite(placeId?: string) {
     if (!placeId) return;
     if (!user.uid) {
-      Swal.fire({
-        title: '請先登入唷！',
-        text: '您即將被導引至登入頁面~',
-        icon: 'warning',
-      });
-      navigate({ pathname: '/profile' });
+      openSignIn();
     } else {
       const userArticlesArray = doc(db, 'users', user.uid);
       if (liked) {

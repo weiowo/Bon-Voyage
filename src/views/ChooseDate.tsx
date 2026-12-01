@@ -24,6 +24,7 @@ import { Button } from '@/components/ui/button';
 import { Calendar } from '@/components/ui/calendar';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import useMediaQuery from '@/lib/useMediaQuery';
+import { useSignIn } from '@/components/Auth/SignInProvider';
 import db from '../utils/firebase-init';
 import UserContext from '../components/UserContextComponent';
 import Loading from '../components/Loading';
@@ -115,6 +116,7 @@ const toDateKey = (date: Date) => format(date, 'yyyy-MM-dd');
 
 function ChooseDate() {
   const user = useContext(UserContext);
+  const { openSignIn } = useSignIn();
   const navigate = useNavigate();
   const { t, locale } = useI18n();
   const optionLabel = (value: string) => PREFERENCE_LABELS[value]?.[locale] ?? value;
@@ -181,8 +183,7 @@ function ChooseDate() {
 
   function validateBasics(): boolean {
     if (!user.uid) {
-      Swal.fire({ title: t('common.loginFirst'), text: t('newTrip.loginBody'), icon: 'info' });
-      navigate({ pathname: '/profile' });
+      openSignIn();
       return false;
     }
     if (newScheduleTitle.trim() === '') {

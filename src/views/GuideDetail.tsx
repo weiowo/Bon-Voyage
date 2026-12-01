@@ -15,6 +15,7 @@ import {
 } from '@/components/ui/dialog';
 import { findGuide, type Guide } from '@/data/guides';
 import wikiImage from '@/data/wiki';
+import { useSignIn } from '@/components/Auth/SignInProvider';
 import SiteHeader from '../components/Headers/SiteHeader';
 import Footer from '../components/Footer';
 import UserContext from '../components/UserContextComponent';
@@ -76,7 +77,7 @@ function ApplyDialog({ guide, open, onOpenChange }: {
 export default function GuideDetail() {
   const { t } = useI18n();
   const user = useContext(UserContext);
-  const navigate = useNavigate();
+  const { openSignIn } = useSignIn();
   const { search } = useLocation();
   const guide = findGuide(new URLSearchParams(search).get('id'));
   const [applyOpen, setApplyOpen] = useState(false);
@@ -95,8 +96,7 @@ export default function GuideDetail() {
 
   function apply() {
     if (!user.uid) {
-      Swal.fire({ title: t('common.loginFirst'), text: t('common.loginRedirect'), icon: 'info' });
-      navigate({ pathname: '/profile' });
+      openSignIn();
       return;
     }
     setApplyOpen(true);

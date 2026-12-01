@@ -2,15 +2,15 @@ import
 {
   doc, getDoc, updateDoc, arrayRemove, arrayUnion,
 } from 'firebase/firestore';
-import { useLocation, useNavigate } from '@/lib/router';
+import { useLocation } from '@/lib/router';
 import React, { useEffect, useState, useContext } from 'react';
 import {
   CalendarDays, Heart, MapPin, UserRound,
 } from 'lucide-react';
-import Swal from 'sweetalert2';
 import { useImmer } from 'use-immer';
 import { cn } from '@/lib/utils';
 import { useI18n } from '@/lib/i18n';
+import { useSignIn } from '@/components/Auth/SignInProvider';
 import HeaderComponent from '../components/Headers/Header';
 import db from '../utils/firebase-init';
 import UserContext from '../components/UserContextComponent';
@@ -28,7 +28,7 @@ function ShowArticle() {
   const [liked, setLiked] = useState(false);
   const { t } = useI18n();
   const user = useContext(UserContext);
-  const navigate = useNavigate();
+  const { openSignIn } = useSignIn();
   const { search } = useLocation();
   const currentArticleId = new URLSearchParams(search).get('art_id');
 
@@ -62,12 +62,7 @@ function ShowArticle() {
 
   async function handleFavorite() {
     if (!user.uid) {
-      Swal.fire({
-        title: '請先登入唷！',
-        text: '您即將被導引至登入頁面~',
-        icon: 'warning',
-      });
-      navigate({ pathname: '/profile' });
+      openSignIn();
     } else {
       const userArticlesArray = doc(db, 'users', user.uid);
       if (liked) {

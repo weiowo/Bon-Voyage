@@ -1,8 +1,7 @@
 import React, {
   useCallback, useEffect, useRef, useState, useContext,
 } from 'react';
-import Swal from 'sweetalert2';
-import { useLocation, useNavigate } from '@/lib/router';
+import { useLocation } from '@/lib/router';
 import { GoogleMap, useLoadScript, type LoadScriptProps } from '@react-google-maps/api';
 import {
   doc, getDoc, updateDoc, arrayRemove, arrayUnion, setDoc,
@@ -12,6 +11,7 @@ import produce from 'immer';
 import tw from '@/lib/tw';
 import { useI18n } from '@/lib/i18n';
 import { loadPlaceDetails, type PlaceDetails } from '@/lib/place-details';
+import { useSignIn } from '@/components/Auth/SignInProvider';
 import db from '../utils/firebase-init';
 import BlackHeaderComponent from '../components/Headers/BlackHeader';
 import UserContext from '../components/UserContextComponent';
@@ -90,6 +90,7 @@ const center = {
 function City() {
   const { search } = useLocation();
   const user = useContext(UserContext);
+  const { openSignIn } = useSignIn();
   const { locale } = useI18n();
   const [nearbyData, setNearbyData] = useState<NearbyPlaces>();
   const [cityPageScheduleData, setCityPageScheduleData] = useImmer<Schedule[]>([]);
@@ -100,7 +101,6 @@ function City() {
   const [chooseScheduleModalIsActive, setChooseScheduleModalIsActive] = useState(false);
   const [chooseDayModalIsActive, setChooseDayModalIsActive] = useState(false);
   const [modalDetail, setModalDetail] = useState<PlaceDetails>();
-  const navigate = useNavigate();
   const [liked, setLiked] = useState(false);
   const [clickedPlaceUrl, setClickedPlaceUrl] = useState('');
   const [clickedPlaceName, setClickedPlaceName] = useState('');
@@ -211,12 +211,7 @@ function City() {
 
   function handleUserOrNot() {
     if (!user.uid) {
-      Swal.fire({
-        title: '請先登入唷！',
-        text: '您即將被導引至登入頁面~',
-        icon: 'warning',
-      });
-      navigate({ pathname: '/profile' });
+      openSignIn();
     } else {
       setModalIsActive(false); setChooseScheduleModalIsActive(true);
     }
@@ -254,12 +249,7 @@ function City() {
   async function handleFavorite(placeId?: string) {
     if (!placeId) return;
     if (!user.uid) {
-      Swal.fire({
-        title: '請先登入唷！',
-        text: '您即將被導引至登入頁面~',
-        icon: 'warning',
-      });
-      navigate({ pathname: '/profile' });
+      openSignIn();
     } else {
       const userArticlesArray = doc(db, 'users', user.uid);
       if (liked) {
