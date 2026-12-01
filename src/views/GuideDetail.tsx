@@ -13,8 +13,8 @@ import { Calendar } from '@/components/ui/calendar';
 import {
   Dialog, DialogContent, DialogDescription, DialogTitle,
 } from '@/components/ui/dialog';
-import { findGuide, type Guide } from '@/data/guides';
-import wikiImage from '@/data/wiki';
+import { findGuide, type Guide, type GuidePlace } from '@/data/guides';
+import wikiImage, { guidePlaceImage } from '@/data/wiki';
 import { useSignIn } from '@/components/Auth/SignInProvider';
 import SiteHeader from '../components/Headers/SiteHeader';
 import Footer from '../components/Footer';
@@ -70,6 +70,54 @@ function ApplyDialog({ guide, open, onOpenChange }: {
         </Button>
       </DialogContent>
     </Dialog>
+  );
+}
+
+const fold = (text: string) => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+/** Commons file name of a thumbnail URL, ignoring the size prefix. */
+const fileName = (url = '') => url.split('?')[0].split('/').pop()?.replace(/^\d+px-/, '');
+
+/** Gallery photos with the stop and day they belong to, so each one has a caption. */
+function galleryHighlights(guide: Guide) {
+  const stops = guide.itinerary.flatMap(
+    (day, dayIndex) => day.places.map((place) => ({ place, dayIndex })),
+  );
+  return guide.gallery.map((title) => {
+    const key = fold(title.replace(/ \(.*\)$/, ''));
+    const file = fileName(wikiImage(title));
+    const match = stops.find(({ place }) => guidePlaceImage(place.query)?.title === title)
+      // Same photo under another article name (e.g. Sultan Ahmed / Blue Mosque).
+      ?? stops.find(({ place }) => fileName(guidePlaceImage(place.query)?.image) === file)
+      ?? stops.find(({ place }) => (
+        fold(place.query).includes(key) || fold(place.name).includes(key)
+      ));
+    return {
+      title, image: wikiImage(title), place: match?.place, dayIndex: match?.dayIndex,
+    };
+  });
+}
+
+function scrollToDay(dayIndex: number) {
+  document.getElementById(`guide-day-${dayIndex + 1}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function StopPhoto({ place }: { place: GuidePlace }) {
+  const photo = guidePlaceImage(place.query);
+  if (!photo) {
+    return (
+      <span className="flex h-[88px] w-[88px] shrink-0 items-center justify-center rounded-[12px] bg-holo-soft max-mobile:h-[72px] max-mobile:w-[72px]">
+        <MapPin className="size-[22px] text-brand" />
+      </span>
+    );
+  }
+  return (
+    <img
+      src={photo.image}
+      alt={place.name}
+      loading="lazy"
+      className="h-[88px] w-[88px] shrink-0 rounded-[12px] bg-muted object-cover max-mobile:h-[72px] max-mobile:w-[72px]"
+    />
   );
 }
 
@@ -163,10 +211,29 @@ export default function GuideDetail() {
               ))}
             </div>
 
-            {/* Gallery */}
+            {/* Highlights: each photo says what it is and jumps to its day */}
             <div className="mt-[28px] grid grid-cols-4 gap-[10px] max-tablet:grid-cols-2">
-              {guide.gallery.map((title) => (
-                <img key={title} src={wikiImage(title)} alt={title} loading="lazy" className="aspect-[4/5] w-full rounded-[18px] object-cover shadow-card" />
+              {galleryHighlights(guide).map(({
+                title, image, place, dayIndex,
+              }) => (
+                <button
+                  key={title}
+                  type="button"
+                  disabled={dayIndex === undefined}
+                  onClick={() => dayIndex !== undefined && scrollToDay(dayIndex)}
+                  className="group relative aspect-[4/5] overflow-hidden rounded-[18px] border-0 p-0 text-left shadow-card cursor-pointer disabled:cursor-default"
+                >
+                  <img src={image} alt={place?.name ?? title} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.06]" />
+                  <span className="absolute inset-[0] bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
+                  <span className="absolute inset-x-[12px] bottom-[12px] text-white">
+                    {dayIndex !== undefined && (
+                      <span className="mb-[4px] inline-block rounded-full bg-white/20 px-[8px] py-[2px] text-[11px] font-bold tracking-[0.08em] backdrop-blur-md">
+                        {`DAY ${dayIndex + 1}`}
+                      </span>
+                    )}
+                    <span className="block text-[15px] font-bold leading-[1.3]">{place?.name ?? title}</span>
+                  </span>
+                </button>
               ))}
             </div>
 
@@ -174,7 +241,7 @@ export default function GuideDetail() {
             <h2 className="m-0 mt-[44px] font-display text-[24px] font-bold text-foreground">{t('guides.itinerary')}</h2>
             <ol className="m-0 mt-[18px] list-none p-0">
               {guide.itinerary.map((day, i) => (
-                <li key={`${guide.id}-day-${i + 1}`} className="relative pb-[28px] pl-[64px] last:pb-0">
+                <li key={`${guide.id}-day-${i + 1}`} id={`guide-day-${i + 1}`} className="relative scroll-mt-[84px] pb-[28px] pl-[64px] last:pb-0 max-mobile:pl-[56px]">
                   {/* Timeline rail */}
                   <span className="absolute bottom-[0] left-[23px] top-[48px] w-[2px] bg-border" />
                   <span className="absolute left-[0] top-[0] inline-flex h-[48px] w-[48px] flex-col items-center justify-center rounded-[16px] bg-holo text-white shadow-glow">
@@ -185,8 +252,8 @@ export default function GuideDetail() {
                   <h3 className="m-0 mt-[2px] text-[19px] font-bold text-foreground">{day.title}</h3>
                   <div className="mt-[12px] flex flex-col gap-[8px]">
                     {day.places.map((place) => (
-                      <div key={place.name} className="flex gap-[12px] rounded-[16px] bg-card p-[14px] shadow-card outline outline-border">
-                        <MapPin className="mt-[2px] size-[17px] shrink-0 text-accent" />
+                      <div key={place.name} className="flex gap-[14px] rounded-[16px] bg-card p-[10px] pr-[14px] shadow-card outline outline-border">
+                        <StopPhoto place={place} />
                         <div className="min-w-0 flex-1">
                           <div className="flex flex-wrap items-baseline justify-between gap-x-[10px]">
                             <p className="m-0 text-[15px] font-bold text-foreground">{place.name}</p>
@@ -195,7 +262,7 @@ export default function GuideDetail() {
                               {t('guides.minutes', { count: place.stay })}
                             </span>
                           </div>
-                          <p className="m-0 mt-[4px] text-[14px] leading-[1.6] text-muted-foreground">{place.note}</p>
+                          <p className="m-0 mt-[4px] text-[14px] leading-[1.6] text-muted-foreground max-mobile:text-[13px]">{place.note}</p>
                         </div>
                       </div>
                     ))}
