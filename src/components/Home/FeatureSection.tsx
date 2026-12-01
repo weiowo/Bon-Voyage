@@ -1,6 +1,6 @@
 import React from 'react';
 import {
-  ArrowUpRight, BookOpen, Compass, Glasses, Route, Sparkles,
+  ArrowUpRight, BookOpen, Compass, Glasses, Route, Sparkles, Stamp,
 } from 'lucide-react';
 import { Link } from '@/lib/router';
 import { cn } from '@/lib/utils';
@@ -8,9 +8,9 @@ import { useI18n } from '@/lib/i18n';
 import SectionHeading from './SectionHeading';
 
 const FEATURES: {
-  icon: typeof Compass; key: 'explore' | 'plan' | 'write' | 'vr'; to: string;
+  icon: typeof Compass; key: 'passport' | 'plan' | 'write' | 'vr'; to: string;
 }[] = [
-  { icon: Compass, key: 'explore', to: '/city?lat=25.0329694&lng=121.5654177&city=台北&option=all' },
+  { icon: Stamp, key: 'passport', to: '/passport' },
   { icon: Route, key: 'plan', to: '/my-schedules' },
   { icon: BookOpen, key: 'write', to: '/all-articles' },
   { icon: Glasses, key: 'vr', to: '/vr-page' },

@@ -34,6 +34,8 @@ interface GlobeProps {
   onPin: (pin: City) => void;
   /** Spin fast at first, settling into the idle rotation (intro animation). */
   introSpin?: boolean;
+  /** Countries (ISO alpha-2) to fill as visited. */
+  highlightCodes?: string[];
   className?: string;
   ariaLabel: string;
   pinTitle: (pin: City) => string;
@@ -70,7 +72,7 @@ function angularRadius(feature: CountryFeature, center: [number, number]) {
  */
 const Globe = forwardRef<GlobeHandle, GlobeProps>(({
   countries, pins, selectedId, hoveredCode, onHover, onSelect, onPin, introSpin = false,
-  className, ariaLabel, pinTitle,
+  className, ariaLabel, pinTitle, highlightCodes,
 }, ref) => {
   const svgRef = useRef<SVGSVGElement>(null);
   const countryRefs = useRef(new Map<string, SVGPathElement>());
@@ -88,6 +90,7 @@ const Globe = forwardRef<GlobeHandle, GlobeProps>(({
     idle: true,
   });
   const [dragging, setDragging] = useState(false);
+  const highlightSet = useMemo(() => new Set(highlightCodes ?? []), [highlightCodes]);
 
   const projection = useMemo(
     () => geoOrthographic().translate([SIZE / 2, SIZE / 2]).clipAngle(90).precision(0.6),
@@ -347,7 +350,9 @@ const Globe = forwardRef<GlobeHandle, GlobeProps>(({
               else countryRefs.current.delete(key);
             }}
             data-country={key}
-            fill={isSelected || isHovered ? 'url(#globe-holo)' : 'var(--globe-land)'}
+            fill={isSelected || isHovered || (info && highlightSet.has(info.code))
+              ? 'url(#globe-holo)'
+              : 'var(--globe-land)'}
             stroke={isSelected ? 'white' : 'var(--globe-land-stroke)'}
             strokeWidth={isSelected ? 1.4 : 0.5}
             filter={isSelected ? 'url(#globe-glow)' : undefined}

@@ -273,3 +273,27 @@ export function cityPageUrl(city: City) {
   });
   return `/city?${params}`;
 }
+
+/** Country details from an ISO alpha-2 code. */
+export function countryByCode(code: string, locale = 'zh-TW'): CountryInfo | undefined {
+  const data = countries[code as TCountryCode];
+  if (!data) return undefined;
+  return {
+    code,
+    name: localName(code, locale, data.name),
+    nameZh: localName(code, 'zh-TW', data.name),
+    nameEn: data.name,
+    nativeName: data.native,
+    capital: data.capital,
+    continent: (CONTINENTS[locale] ?? CONTINENTS['zh-TW'])[data.continent] ?? '',
+    flag: getEmojiFlag(code as TCountryCode),
+  };
+}
+
+/** Continent code (AS, EU, …) of a country. */
+export function continentOf(code: string): string | undefined {
+  return countries[code as TCountryCode]?.continent;
+}
+
+/** Every country code, for pickers. */
+export const ALL_COUNTRY_CODES = Object.keys(countries);

@@ -3,7 +3,7 @@ import Swal from 'sweetalert2';
 import { signOut } from 'firebase/auth';
 import {
   BookOpen, CalendarRange, Compass, Glasses, Heart, Languages, LogIn, LogOut, Menu, NotebookPen,
-  Plane, UserRound, X,
+  Plane, Stamp, UserRound, X,
 } from 'lucide-react';
 import { useNavigate, Link, useLocation } from '@/lib/router';
 import { cn } from '@/lib/utils';
@@ -33,6 +33,7 @@ const NAV_ITEMS: { label: MessageKey; to: string; path: string; icon: typeof Com
 ];
 
 const ACCOUNT_ITEMS: { label: MessageKey; to: string; icon: typeof Compass }[] = [
+  { label: 'nav.passport', to: '/passport', icon: Stamp },
   { label: 'nav.mySchedules', to: '/my-schedules', icon: CalendarRange },
   { label: 'nav.myArticles', to: '/my-articles', icon: NotebookPen },
   { label: 'nav.myFavorites', to: '/my-favorites', icon: Heart },
@@ -197,7 +198,7 @@ function SiteHeader() {
               </button>
             </div>
             <nav className="flex flex-col py-[8px]">
-              {[...NAV_ITEMS, ...ACCOUNT_ITEMS.slice(1)].map(({ label, to, icon: Icon }) => (
+              {[...NAV_ITEMS, ...ACCOUNT_ITEMS.filter((item) => item.to !== '/my-schedules')].map(({ label, to, icon: Icon }) => (
                 <Link
                   key={to}
                   to={to}

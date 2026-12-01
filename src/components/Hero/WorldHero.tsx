@@ -3,9 +3,6 @@
 import React, {
   useEffect, useMemo, useRef, useState,
 } from 'react';
-import { feature } from 'topojson-client';
-import type { FeatureCollection, Geometry } from 'geojson';
-import type { Topology } from 'topojson-specification';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { Minus, Plus, RotateCcw } from 'lucide-react';
 import { useNavigate } from '@/lib/router';
@@ -13,31 +10,13 @@ import { useI18n } from '@/lib/i18n';
 import {
   FEATURED_PINS, cityLabel, cityPageUrl, countryFromNumericId, type CountryInfo,
 } from '@/lib/geo/countries';
-import Globe, { type CountryFeature, type GlobeCountry, type GlobeHandle } from './Globe';
+import Globe, { type GlobeCountry, type GlobeHandle } from './Globe';
+import useCountryShapes from './useCountryShapes';
 import Airliner from './Airliner';
 import PlaneCursor from './PlaneCursor';
 import CountryPanel from './CountryPanel';
 
 const FLIGHT_SECONDS = 2.6;
-
-/** Loads country shapes lazily so the ~100 KB TopoJSON stays out of the main bundle. */
-function useCountries() {
-  const [features, setFeatures] = useState<CountryFeature[]>([]);
-  useEffect(() => {
-    let cancelled = false;
-    import('world-atlas/countries-110m.json').then((mod) => {
-      if (cancelled) return;
-      const topology = (mod.default ?? mod) as unknown as Topology;
-      const collection = feature(
-        topology,
-        topology.objects.countries,
-      ) as unknown as FeatureCollection<Geometry, { name: string }>;
-      setFeatures(collection.features);
-    });
-    return () => { cancelled = true; };
-  }, []);
-  return features;
-}
 
 /** Airliner that crosses the hero, leaving contrails, before the globe spins in. */
 function IntroFlight() {
@@ -73,7 +52,7 @@ function WorldHero() {
   const navigate = useNavigate();
   const { t, locale } = useI18n();
   const reduceMotion = useReducedMotion() ?? false;
-  const features = useCountries();
+  const features = useCountryShapes();
   const globeRef = useRef<GlobeHandle>(null);
   const globeAreaRef = useRef<HTMLDivElement>(null);
   const [hovered, setHovered] = useState<CountryInfo | undefined>();

@@ -3,7 +3,7 @@ import React, {
 } from 'react';
 import { doc, onSnapshot } from 'firebase/firestore';
 import {
-  CalendarRange, Heart, NotebookPen, UserRound,
+  CalendarRange, Heart, NotebookPen, Stamp, UserRound,
 } from 'lucide-react';
 import { Link, useLocation } from '@/lib/router';
 import { cn } from '@/lib/utils';
@@ -15,6 +15,7 @@ import db from '../../utils/firebase-init';
 import type { UserProfile } from '../../types';
 
 const NAV: { to: string; label: MessageKey; icon: typeof Heart }[] = [
+  { to: '/passport', label: 'nav.passport', icon: Stamp },
   { to: '/my-schedules', label: 'nav.mySchedules', icon: CalendarRange },
   { to: '/my-articles', label: 'nav.myArticles', icon: NotebookPen },
   { to: '/my-favorites', label: 'nav.myFavorites', icon: Heart },
@@ -46,7 +47,7 @@ function AccountNav() {
       {/* Desktop: sidebar with a passport-style identity card. */}
       <aside className="sticky top-[84px] flex h-fit w-[240px] shrink-0 flex-col gap-[18px] max-laptop:w-[210px] max-tablet:hidden">
         <Link
-          to="/profile"
+          to="/passport"
           className="relative overflow-hidden rounded-[20px] border-holo p-[16px] text-left [text-decoration:none] text-foreground shadow-card"
         >
           <div className="pointer-events-none absolute -right-[30px] -top-[30px] h-[100px] w-[100px] rounded-full bg-holo opacity-25 blur-[24px]" />
