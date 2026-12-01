@@ -78,12 +78,25 @@
                         "allow": [
                             "main_text",
                             "place_id",
-                            "secondary_text"
+                            "secondary_text",
+                            "DM_Sans",
+                            "Space_Grotesk"
                         ],
                         "ignoreDestructuring": true,
                         "properties": "never"
                     }
                 ]
+            }
+        },
+        {
+            "files": [
+                "src/components/ui/**",
+                "src/lib/utils.ts"
+            ],
+            "rules": {
+                "react/prop-types": "off",
+                "react/jsx-props-no-spreading": "off",
+                "import/prefer-default-export": "off"
             }
         },
         {

@@ -92,7 +92,7 @@ export default function Search({
           listStyleType: 'none',
           listStyle: 'none',
           textDecoration: 'none',
-          backgroundColor: 'white',
+          backgroundColor: 'var(--card)',
           width: isSmallScreen ? 'calc( 100vw - 85px )' : 'calc( 45vw - 85px )',
           height: '30px',
           borderBottom:

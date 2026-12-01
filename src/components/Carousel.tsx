@@ -43,17 +43,17 @@ const NearByPlaceLeftArea = tw.div`
 `;
 
 const NearbyPlaceTitle = tw.div`
-  text-[25px] text-[#1F456E] font-semibold mb-[15px] max-tablet-lg:text-[24px]
+  text-[25px] text-brand font-semibold mb-[15px] max-tablet-lg:text-[24px]
   max-tablet-lg:mb-[15px]
 `;
 
 const NearByPlaceDescription = tw.div`
-  text-[12px] [color:grey] font-semibold mb-[15px] max-tablet-lg:text-[16px]
+  text-[12px] text-muted-foreground font-semibold mb-[15px] max-tablet-lg:text-[16px]
   max-tablet-lg:mb-[25px]
 `;
 
 const NearByViewMoreButton = tw.button`
-  hidden w-[130px] h-[40px] [border:none] bg-[#0492c2] rounded-[5px] text-white
+  hidden w-[130px] h-[40px] [border:none] bg-primary rounded-[5px] text-white
   font-semibold tracking-[3px] max-tablet-lg:hidden
 `;
 

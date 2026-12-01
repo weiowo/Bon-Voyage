@@ -1,9 +1,9 @@
 import tw from '@/lib/tw';
 
 const RestaurantBox = tw.div`
-  flex items-center w-[350px] h-[160px] mt-[20px] cursor-pointer bg-[#FAFAFA] pl-[38px]
-  rounded-[15px] [border:#3f3f3f_solid_1px]
-  [box-shadow:0_4px_8px_0_rgba(0,0,0,0.2),0_6px_20px_0_rgba(0,0,0,0.19)]
+  flex items-center w-[350px] h-[160px] mt-[20px] cursor-pointer bg-muted pl-[38px]
+  rounded-[15px] [border:var(--border)_solid_1px]
+  shadow-card outline outline-border
   max-tablet:mt-[15px] max-tablet:w-[330px] max-tablet:pl-[25px] max-mobile:mt-[15px]
   max-mobile:w-[330px] max-mobile:pl-[25px]
 `;
@@ -22,12 +22,13 @@ export const RestaurantTitle = tw.div`
 `;
 
 export const RestaurantDescription = tw.div`
-  text-[10px] mt-[5px] text-[#949494]
+  text-[10px] mt-[5px] text-muted-foreground
 `;
 
 export const RestaurantSeeMoreButton = tw.button`
-  w-[80px] bg-[#63666A] text-white rounded-[3px] text-[10px] [border:none] [outline:none]
-  mt-[10px] cursor-pointer
+  h-[28px] px-[14px] rounded-full border border-solid border-border bg-card text-foreground
+  text-[12px] font-semibold outline-none mt-[10px] cursor-pointer transition-colors
+  hover:border-primary hover:text-brand
 `;
 
 export default RestaurantBox;

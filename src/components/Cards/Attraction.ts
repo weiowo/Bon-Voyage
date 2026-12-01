@@ -17,7 +17,7 @@ export const AttractionPhoto = tw.img`
 `;
 
 export const AttractionTitle = tw.div`
-  text-[14px] mt-[10px] font-medium text-[#AAAAAA]
+  text-[14px] mt-[10px] font-medium text-muted-foreground
 `;
 
 export const AttractionDescription = tw.div`
@@ -25,8 +25,9 @@ export const AttractionDescription = tw.div`
 `;
 
 export const AttractionSeeMoreButton = tw.button`
-  bg-[#63666A] text-white rounded-[3px] text-[10px] [box-style:none] [border:none]
-  [outline:none] mt-[10px] cursor-pointer
+  h-[28px] px-[14px] rounded-full border border-solid border-border bg-card text-foreground
+  text-[12px] font-semibold outline-none mt-[10px] cursor-pointer transition-colors
+  hover:border-primary hover:text-brand
 `;
 
 export default AttractionBox;

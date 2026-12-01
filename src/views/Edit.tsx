@@ -13,7 +13,7 @@ import {
 } from 'firebase/storage';
 import tw from '@/lib/tw';
 import db, { storage } from '../utils/firebase-init';
-import HeaderComponent from '../components/Headers/Header';
+import HeaderComponent from '../components/Headers/GreyHeader';
 import type { Article } from '../types';
 
 const PageWrapper = tw.div`
@@ -21,9 +21,7 @@ const PageWrapper = tw.div`
 `;
 
 const ArticleCoverImage = tw.div`
-  w-full h-[500px] items-center justify-center bg-[url(/images/share_banner2.webp)]
-  bg-cover bg-no-repeat bg-[rgb(0,0,0,0.2)] [background-blend-mode:multiply] relative
-  bg-center object-cover max-tablet-lg:h-[300px]
+  w-full h-[260px] relative bg-holo-wash max-tablet-lg:h-[180px]
 `;
 
 const ArticlePageBelowPart = tw.div`
@@ -42,14 +40,14 @@ const ArticleCoverPhotoWrapper = tw.label`
   w-[50vw] h-[350px] ml-[5px] mt-[2px] rounded-[3px] [outline:none] [border:none]
   bg-[url(/images/cover_photo_default.webp)] bg-cover bg-no-repeat
   [background-blend-mode:multiply] bg-center shrink-0
-  [box-shadow:0_4px_8px_0_rgba(0,0,0,0.2)] cursor-pointer object-cover max-tablet-lg:w-[55vw]
+  shadow-card outline outline-border cursor-pointer object-cover max-tablet-lg:w-[55vw]
   max-tablet-sm:w-[80vw]
 `;
 
 const Description = tw.textarea`
   pl-[10px] pt-[10px] w-[calc(50vw_-_3px)] ml-[3px] mb-[10px] h-[100px] text-[16px]
   mt-[20px] [outline:none] shrink-0 rounded-[5px] [border:none] bg-transparent [resize:none]
-  [box-shadow:0_4px_8px_0_rgba(0,0,0,0.2)] max-tablet-lg:w-[calc(55vw_-_3px)]
+  shadow-card outline outline-border max-tablet-lg:w-[calc(55vw_-_3px)]
   max-tablet-lg:mt-[10px] max-tablet-sm:w-[80vw]
 `;
 
@@ -70,7 +68,7 @@ const EditingPart = tw.div`
   [&::-webkit-scrollbar]:w-[6px] [&::-webkit-scrollbar]:bg-transparent
   [&::-webkit-scrollbar-thumb]:rounded-[10px]
   [&::-webkit-scrollbar-thumb]:[-webkit-box-shadow:transparent]
-  [&::-webkit-scrollbar-thumb]:bg-[#D3D3D3] max-tablet-lg:w-[60vw] max-tablet-sm:w-[85vw]
+  [&::-webkit-scrollbar-thumb]:bg-muted max-tablet-lg:w-[60vw] max-tablet-sm:w-[85vw]
 `;
 
 const PlaceArea = tw.div`
@@ -88,7 +86,7 @@ const ScheduleSummaryDayAndPlacePart = tw.div`
 `;
 
 const ScheduleSummaryDayPart = tw.div`
-  w-[5vw] h-auto rounded-[2px] bg-[#729DC8] text-white [font-weight:550] gap-[10px]
+  w-[5vw] h-auto rounded-[2px] bg-primary text-white [font-weight:550] gap-[10px]
   max-tablet-lg:w-[7vw]
 `;
 
@@ -101,7 +99,7 @@ const SummaryPlaceTitle = tw.div`
 `;
 
 const DayTitle = tw.div`
-  flex items-center justify-center w-[70px] h-[30px] bg-[#296D98] rounded-[3px]
+  flex items-center justify-center w-[70px] h-[30px] bg-primary rounded-[3px]
   tracking-[2px] [font-weight:550] text-white
 `;
 
@@ -111,7 +109,7 @@ const PlaceTitle = tw.div`
 `;
 
 const PlaceImg = tw.img`
-  w-[100px] h-[100px] relative [box-shadow:0_4px_8px_0_rgba(0,0,0,0.2)]
+  w-[100px] h-[100px] relative shadow-card outline outline-border
 `;
 
 const ImgDisplayArea = tw.div`
@@ -129,13 +127,13 @@ const ButtonArea = tw.div`
 `;
 
 const SaveButton = tw.button`
-  w-[70px] h-[40px] bg-[#296D98] text-white rounded-[5px] [border:none] text-[16px]
+  w-[70px] h-[40px] bg-primary text-white rounded-[5px] [border:none] text-[16px]
   cursor-pointer font-semibold shrink-0 max-tablet-sm:w-[50px] max-tablet-sm:text-[13px]
   max-mobile-md:w-[50px] max-mobile-md:text-[13px]
 `;
 
 const PublishedButton = tw.button`
-  w-[70px] h-[40px] bg-[#296D98] text-white rounded-[5px] [border:none] cursor-pointer
+  w-[70px] h-[40px] bg-primary text-white rounded-[5px] [border:none] cursor-pointer
   text-[16px] font-semibold shrink-0 max-tablet-sm:w-[50px] max-tablet-sm:text-[13px]
   max-mobile-md:w-[50px] max-mobile-md:text-[13px]
 `;
@@ -303,7 +301,7 @@ function EditPage() {
                               display: 'flex',
                               alignItems: 'center',
                               justifyContent: 'center',
-                              backgroundColor: '#729DC8',
+                              backgroundColor: 'var(--primary)',
                               borderRadius: '3px',
                               cursor: 'pointer',
                               marginRight: '10px',
@@ -365,12 +363,12 @@ function EditPage() {
                     </ScheduleSummaryDayPart>
                   </HashLink>
                   <div style={{
-                    height: '20px', width: '2px', backgroundColor: 'black', marginTop: '2px',
+                    height: '20px', width: '2px', backgroundColor: 'var(--foreground)', marginTop: '2px',
                   }}
                   />
                   <ScheduleSummaryPlacePart>
                     {dayItem?.places ? dayItem?.places.map((placeItem, placeIndex) => (
-                      <HashLink style={{ textDecoration: 'none', color: 'black' }} smooth to={{ pathname: '/edit', search, hash: `place-${dayIndex + 1}-${placeIndex + 1}` }}>
+                      <HashLink style={{ textDecoration: 'none', color: 'var(--foreground)' }} smooth to={{ pathname: '/edit', search, hash: `place-${dayIndex + 1}-${placeIndex + 1}` }}>
                         <SummaryPlaceTitle>
                           {placeItem.place_title ? placeItem.place_title : '沒有景點唷'}
                         </SummaryPlaceTitle>

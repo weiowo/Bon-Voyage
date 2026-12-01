@@ -1,13 +1,16 @@
 /*
  * Tailwind without Preflight: the site was designed on browser default styles.
  * Utilities are imported unlayered so they keep the same cascade position the
- * old styled-components rules had relative to third-party CSS (Swiper, react-datepicker).
+ * old styled-components rules had relative to third-party CSS (Swiper).
  */
 @layer theme;
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css";
 
 @source "../";
+
+/* `dark:` follows the `.dark` class that next-themes puts on <html>. */
+@custom-variant dark (&:where(.dark, .dark *));
 
 /*
  * Desktop-first breakpoints. `max-tablet:` applies at widths <= 800px, etc.
@@ -28,17 +31,168 @@
   --breakpoint-mobile-xs: 401px; /* max-mobile-xs: = width <= 400px */
 }
 
+/*
+ * "Holo Passport" palette. Neutral surfaces, with the holographic
+ * cyan -> violet -> pink gradient reserved for highlights.
+ */
+:root {
+  --background: #f7f7fa;
+  --foreground: #14151a;
+  --card: #ffffff;
+  --card-foreground: #14151a;
+  --muted: #eef0f4;
+  --muted-foreground: #5f6472;
+  --border: #e3e5eb;
+  --input: #d8dbe3;
+  --primary: #6d4aff;
+  --primary-foreground: #ffffff;
+  --brand: #5536e0;
+  --accent: #0aa5c2;
+  --accent-foreground: #ffffff;
+  --pink: #e0408f;
+  --ring: #8f73ff;
+  --overlay: rgb(20 21 26 / 0.45);
+  --glass: rgb(255 255 255 / 0.72);
+  --shadow-color: 245 30% 30%;
+  --holo-a: #22c3e6;
+  --holo-b: #8b6cff;
+  --holo-c: #f0569e;
+  --globe-land: #ffffff;
+  --globe-land-stroke: #c9cde0;
+  color-scheme: light;
+}
+
+.dark {
+  --background: #1b1e27;
+  --foreground: #e8e9ee;
+  --card: #252935;
+  --card-foreground: #e8e9ee;
+  --muted: #2e3341;
+  --muted-foreground: #a7acbb;
+  --border: #3b4152;
+  --input: #474e61;
+  --primary: #7a5cff;
+  --primary-foreground: #ffffff;
+  --brand: #b7a4ff;
+  --accent: #3ad6f2;
+  --accent-foreground: #1b1e27;
+  --pink: #ff6fb1;
+  --ring: #a48bff;
+  --overlay: rgb(0 0 0 / 0.55);
+  --glass: rgb(37 41 53 / 0.78);
+  --shadow-color: 250 40% 6%;
+  --holo-a: #3ad6f2;
+  --holo-b: #a48bff;
+  --holo-c: #ff6fb1;
+  --globe-land: #4b5368;
+  --globe-land-stroke: #252935;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-brand: var(--brand);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-pink: var(--pink);
+  --color-ring: var(--ring);
+  --color-overlay: var(--overlay);
+  --color-glass: var(--glass);
+  --font-sans: var(--font-body), -apple-system, BlinkMacSystemFont, 'PingFang TC',
+    'Noto Sans TC', 'Segoe UI', sans-serif;
+  --font-display: var(--font-heading), var(--font-body), sans-serif;
+}
+
+/* Holographic helpers. */
+@utility bg-holo {
+  background-image: linear-gradient(115deg, var(--holo-a), var(--holo-b) 50%, var(--holo-c));
+}
+
+@utility text-holo {
+  background-image: linear-gradient(115deg, var(--holo-a), var(--holo-b) 50%, var(--holo-c));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Gradient outline: put on an element with its own background. */
+@utility border-holo {
+  border: 1.5px solid transparent;
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  background-image:
+    linear-gradient(var(--card), var(--card)),
+    linear-gradient(115deg, var(--holo-a), var(--holo-b) 50%, var(--holo-c));
+}
+
+/* Soft holographic wash used in place of the old banner photos. */
+@utility bg-holo-wash {
+  background-color: var(--background);
+  background-image:
+    radial-gradient(60% 80% at 10% 0%, color-mix(in srgb, var(--holo-a) 28%, transparent), transparent 70%),
+    radial-gradient(50% 70% at 90% 10%, color-mix(in srgb, var(--holo-c) 22%, transparent), transparent 70%),
+    radial-gradient(60% 80% at 50% 100%, color-mix(in srgb, var(--holo-b) 24%, transparent), transparent 70%);
+}
+
+@utility shadow-card {
+  box-shadow:
+    0 1px 2px hsl(var(--shadow-color) / 0.08),
+    0 8px 24px -8px hsl(var(--shadow-color) / 0.18);
+}
+
+@utility shadow-glow {
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--primary) 35%, transparent),
+    0 8px 28px -6px color-mix(in srgb, var(--primary) 45%, transparent);
+}
+
 * {
   box-sizing: border-box;
 }
 
+html {
+  background: var(--background);
+}
+
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Without Preflight, form controls keep UA colors; make them follow the theme. */
+input,
+textarea,
+select,
+button {
+  font-family: inherit;
+  color: inherit;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--muted-foreground);
+}
+
+a {
+  color: inherit;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--primary) 30%, transparent);
 }
 
 code {
@@ -48,4 +202,44 @@ code {
 
 .App {
   text-align: center;
+}
+
+/* SweetAlert2 dialogs follow the theme. */
+.swal2-popup {
+  background: var(--card) !important;
+  color: var(--card-foreground) !important;
+  border: 1px solid var(--border);
+  border-radius: 20px !important;
+}
+
+.swal2-title,
+.swal2-html-container {
+  color: var(--card-foreground) !important;
+}
+
+.swal2-styled.swal2-confirm {
+  background: linear-gradient(115deg, var(--holo-a), var(--holo-b) 50%, var(--holo-c)) !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+}
+
+.swal2-styled.swal2-cancel {
+  background: var(--muted) !important;
+  color: var(--foreground) !important;
+  border-radius: 12px !important;
+}
+
+.swal2-container.swal2-backdrop-show {
+  background: var(--overlay) !important;
+  backdrop-filter: blur(4px);
+}
+
+/* Pastel version of the holo gradient for title bars and panels. */
+@utility bg-holo-soft {
+  background-image: linear-gradient(
+    115deg,
+    color-mix(in srgb, var(--holo-a) 30%, var(--card)),
+    color-mix(in srgb, var(--holo-b) 30%, var(--card)) 55%,
+    color-mix(in srgb, var(--holo-c) 22%, var(--card))
+  );
 }

@@ -38,12 +38,11 @@ import type { NearbyPlaces, Schedule, SchedulePlace } from '../types';
 import PlaceDetailModal from '../components/Modal/PlaceDetailModal';
 
 const Banner = tw.div`
-  w-full h-[50vw] bg-[url(/images/city.webp)] bg-cover bg-no-repeat
-  [background-blend-mode:multiply]
+  w-full h-[300px] bg-holo-wash max-tablet:h-[220px]
 `;
 
 const CityTitle = tw.div`
-  w-full h-auto z-[10] text-[35px] font-semibold absolute top-[130px]
+  w-full h-auto z-[10] text-[35px] font-display font-bold text-foreground absolute top-[130px]
   max-laptop:top-[100px] max-laptop:text-[30px] max-tablet:top-[70px]
   max-tablet:text-[30px] max-mobile:top-[60px] max-mobile:text-[20px]
   max-mobile-xs:top-[50px] max-mobile-xs:text-[20px]
@@ -170,26 +169,21 @@ function City() {
   }, [searchNearby, isLoaded]);
 
   useEffect(() => {
+    // Load all of the user's schedules, then replace the list in one go: appending
+    // per document duplicated entries whenever the effect ran more than once.
+    let cancelled = false;
     async function getUserArrayList() {
       if (!user.uid) { return; }
-      const docRef = doc(db, 'users', user.uid);
-      const docSnap = await getDoc(docRef);
-      function getSchedulesFromList() {
-        docSnap?.data()?.owned_schedule_ids?.forEach(async (item: string) => {
-          const docs = doc(db, 'schedules', item);
-          const Snap = await getDoc(docs);
-          if (Snap.exists()) {
-            if (Snap.data().deleted === false) {
-              setCityPageScheduleData((draft) => {
-                draft.push(Snap.data() as Schedule);
-              });
-            }
-          }
-        });
-      }
-      getSchedulesFromList();
+      const docSnap = await getDoc(doc(db, 'users', user.uid));
+      const ids: string[] = docSnap.data()?.owned_schedule_ids ?? [];
+      const snaps = await Promise.all(ids.map((id) => getDoc(doc(db, 'schedules', id))));
+      const schedules = snaps
+        .filter((snap) => snap.exists() && snap.data().deleted === false)
+        .map((snap) => snap.data() as Schedule);
+      if (!cancelled) setCityPageScheduleData(schedules);
     }
     getUserArrayList();
+    return () => { cancelled = true; };
   }, [setCityPageScheduleData, user.uid]);
 
   function ComfirmedAdded() {

@@ -5,7 +5,7 @@ const ModalPlaceTitle = tw.div`
 `;
 
 export const ModalPlaceAddress = tw.div`
-  w-[80%] text-[#696969]
+  w-[80%] text-muted-foreground
 `;
 
 export default ModalPlaceTitle;
