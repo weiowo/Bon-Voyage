@@ -358,6 +358,9 @@ const zhTW = {
   'passport.endBody': '前面還有空白的簽證頁，等你下一趟旅程來蓋滿。',
   'passport.flipHint': '點頁面或左右滑動，就能翻頁',
   'chat.you': '我',
+  'pwa.install': '安裝 App',
+  'pwa.updateReady': '有新版本可以更新了',
+  'pwa.reload': '重新整理',
 };
 
 export type MessageKey = keyof typeof zhTW;
@@ -720,6 +723,9 @@ const en: Messages = {
   'passport.endBody': 'There are still blank visa pages waiting for your next trip.',
   'passport.flipHint': 'Click a page or swipe to turn it',
   'chat.you': 'You',
+  'pwa.install': 'Install app',
+  'pwa.updateReady': 'A new version is ready',
+  'pwa.reload': 'Reload',
 };
 
 const ja: Messages = {
@@ -1079,6 +1085,9 @@ const ja: Messages = {
   'passport.endBody': 'まだ白紙の査証ページが次の旅を待っています。',
   'passport.flipHint': 'ページをクリックまたはスワイプでめくれます',
   'chat.you': '自分',
+  'pwa.install': 'アプリをインストール',
+  'pwa.updateReady': '新しいバージョンがあります',
+  'pwa.reload': '再読み込み',
 };
 
 export const LOCALES = ['zh-TW', 'en', 'ja'] as const;

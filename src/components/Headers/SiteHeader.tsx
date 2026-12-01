@@ -2,7 +2,8 @@ import React, { useContext, useEffect, useState } from 'react';
 import { toast } from '@/components/ui/sonner';
 import { signOut } from 'firebase/auth';
 import {
-  BookOpen, CalendarRange, Compass, Glasses, Heart, Languages, LogIn, LogOut, Menu, NotebookPen,
+  BookOpen, CalendarRange, Compass, Download, Glasses, Heart, Languages, LogIn, LogOut, Menu,
+  NotebookPen,
   Plane, Stamp, UserRound, X,
 } from 'lucide-react';
 import { useNavigate, Link, useLocation } from '@/lib/router';
@@ -18,6 +19,7 @@ import {
 import UserContext from '../UserContextComponent';
 import { useUserProfile } from '../../lib/account-data';
 import { useSignIn } from '../Auth/SignInProvider';
+import useInstallPrompt from '../../lib/pwa';
 import { auth } from '../../utils/firebase-init';
 
 const NAV_ITEMS: { label: MessageKey; to: string; path: string; icon: typeof Compass }[] = [
@@ -79,6 +81,7 @@ function SiteHeader() {
   const { t } = useI18n();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const { openSignIn } = useSignIn();
+  const { canInstall, install } = useInstallPrompt();
 
   // Close the drawer whenever the route changes.
   useEffect(() => { setDrawerOpen(false); }, [pathname]);
@@ -155,6 +158,12 @@ function SiteHeader() {
                   </DropdownMenuItem>
                 ))}
                 <DropdownMenuSeparator />
+                {canInstall && (
+                  <DropdownMenuItem onSelect={() => install()}>
+                    <Download className="text-brand" />
+                    {t('pwa.install')}
+                  </DropdownMenuItem>
+                )}
                 <DropdownMenuItem onSelect={() => signOutFunction()}>
                   <LogOut />
                   {t('nav.signOut')}
@@ -224,6 +233,16 @@ function SiteHeader() {
               </span>
               <LanguageMenu />
             </div>
+            {canInstall && (
+              <button
+                type="button"
+                onClick={() => install()}
+                className="mx-[16px] mt-[10px] inline-flex h-[44px] shrink-0 items-center justify-center gap-[8px] rounded-[12px] border border-solid border-border bg-transparent text-[14px] font-semibold text-foreground cursor-pointer hover:bg-muted"
+              >
+                <Download className="size-[16px] text-brand" />
+                {t('pwa.install')}
+              </button>
+            )}
             {user.uid ? (
               <button
                 type="button"

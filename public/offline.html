@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#8b6cff">
+  <title>Bon Voyage · 離線中</title>
+  <link rel="icon" href="/icons/icon-192.png">
+  <style>
+    :root {
+      --bg: #f7f7fa; --fg: #1f2130; --muted: #6b6f80; --card: #ffffff; --border: #e4e4ec;
+      --a: #22c3e6; --b: #8b6cff; --c: #f0569e;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #1b1e27; --fg: #ecedf3; --muted: #a3a7b7; --card: #252935; --border: #353a49; --a: #3ad6f2; --b: #a48bff; --c: #ff6fb1; }
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      display: flex; align-items: center; justify-content: center; padding: 24px 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Segoe UI", sans-serif;
+      color: var(--fg); background: var(--bg);
+      background-image:
+        radial-gradient(60% 50% at 10% 0%, color-mix(in srgb, var(--a) 22%, transparent), transparent 70%),
+        radial-gradient(50% 50% at 90% 100%, color-mix(in srgb, var(--c) 18%, transparent), transparent 70%);
+    }
+    main { max-width: 380px; text-align: center; }
+    .logo {
+      width: 88px; height: 88px; margin: 0 auto; border-radius: 24px;
+      box-shadow: 0 12px 32px -10px color-mix(in srgb, var(--b) 70%, transparent);
+    }
+    .route { margin: 26px auto 0; width: 220px; height: 60px; }
+    h1 { margin: 10px 0 0; font-size: 26px; letter-spacing: -0.02em; }
+    p { margin: 10px 0 0; line-height: 1.7; color: var(--muted); font-size: 15px; }
+    button {
+      margin-top: 22px; height: 46px; padding: 0 22px; border: 0; border-radius: 14px; cursor: pointer;
+      font: inherit; font-weight: 700; color: #fff;
+      background: linear-gradient(115deg, var(--a), var(--b) 50%, var(--c));
+    }
+    button:focus-visible { outline: 3px solid color-mix(in srgb, var(--b) 50%, transparent); outline-offset: 3px; }
+    small { display: block; margin-top: 18px; color: var(--muted); font-size: 12px; }
+  </style>
+</head>
+<body>
+  <main>
+    <img class="logo" src="/icons/icon-192.png" alt="Bon Voyage">
+    <svg class="route" viewBox="0 0 220 60" aria-hidden="true">
+      <path d="M10 50 Q110 -10 210 50" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round" opacity="0.6"/>
+      <circle cx="10" cy="50" r="4" fill="var(--b)"/>
+      <circle cx="210" cy="50" r="4" fill="none" stroke="var(--c)" stroke-width="2"/>
+    </svg>
+    <h1>目前離線中</h1>
+    <p>飛機正在雲層裡，暫時連不上網路。<br>恢復連線後就能繼續規劃旅程。</p>
+    <p lang="en">You’re offline. Reconnect to keep planning your trip.</p>
+    <button type="button" onclick="location.reload()">重新連線</button>
+    <small>曾經開過的頁面，離線時也能再次打開。</small>
+  </main>
+  <script>
+    // Come back automatically as soon as the connection returns.
+    window.addEventListener('online', () => location.reload());
+  </script>
+</body>
+</html>

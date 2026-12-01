@@ -9,6 +9,7 @@ import { I18nProvider } from '@/lib/i18n';
 import UserContext, { type UserContextValue } from '@/components/UserContextComponent';
 import { SignInProvider } from '@/components/Auth/SignInProvider';
 import { Toaster } from '@/components/ui/sonner';
+import ServiceWorker from '@/components/Pwa/ServiceWorker';
 
 export type LatLng = { lat: number; lng: number };
 
@@ -68,6 +69,7 @@ export default function Providers({ children }: { children: ReactNode }) {
           </SignInProvider>
         </UserContext.Provider>
         <Toaster />
+        <ServiceWorker />
       </I18nProvider>
     </ThemeProvider>
   );

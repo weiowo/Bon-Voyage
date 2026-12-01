@@ -16,8 +16,16 @@ const heading = Space_Grotesk({ subsets: ['latin'], variable: '--font-heading', 
 export const metadata: Metadata = {
   title: 'Bon Voyage--旅遊查詢、行程規劃',
   description: 'A world exploring and trip planning website.',
-  icons: { icon: '/suitcase-2.png', apple: '/logo192.png' },
-  manifest: '/manifest.json',
+  applicationName: 'Bon Voyage',
+  icons: {
+    icon: [
+      { url: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
+      { url: '/icons/icon-512.png', sizes: '512x512', type: 'image/png' },
+    ],
+    apple: '/icons/apple-touch-icon.png',
+  },
+  // The manifest comes from app/manifest.ts.
+  appleWebApp: { capable: true, title: 'Bon Voyage', statusBarStyle: 'default' },
 };
 
 export const viewport: Viewport = {
