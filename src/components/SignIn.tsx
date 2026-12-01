@@ -9,52 +9,53 @@ import {
   doc,
   setDoc,
 } from 'firebase/firestore';
+import { X } from 'lucide-react';
 import tw from '@/lib/tw';
+import { useI18n } from '@/lib/i18n';
 import db, { app } from '../utils/firebase-init';
 
-const CloseIcon = '/images/close_style.webp';
-
 const SignInModalBackground = tw.div`
-  w-full h-[100vh] fixed top-[0] bottom-[0] left-[0] right-[0] bg-[rgba(0,0,0,0.7)]
-  justify-center items-center flex z-[100]
+  w-full h-[100vh] fixed inset-[0] bg-overlay backdrop-blur-sm flex justify-center
+  items-center z-[100] px-[16px]
 `;
 
 const ModalBox = tw.div`
-  flex w-[30vw] h-[30vw] bg-white rounded-[10px] z-[200] relative items-center
-  justify-center max-desktop:w-[350px] max-desktop:h-[350px] max-mobile-md:w-[330px]
-  max-mobile-md:h-[330px]
+  relative w-[420px] max-w-full rounded-[24px] border-holo shadow-card z-[200]
+  px-[32px] py-[36px] max-mobile:px-[20px]
 `;
 
 const SignUpArea = tw.div<{ active?: boolean }>`
-  w-[80%] h-[80%] flex-col items-center justify-center gap-[10px] max-desktop:w-[90%]
-  max-desktop:h-[90%]
+  w-full flex-col items-stretch gap-[12px]
   ${(p) => (p.active ? 'flex' : 'hidden')}
 `;
 
-const SignInSignUpTitle = tw.div`
-  w-[80%] h-[30px] font-semibold text-[20px] text-[#296D98]
+const SignInSignUpTitle = tw.h2`
+  m-0 mb-[8px] font-display text-[24px] font-bold text-foreground text-left
 `;
 
 const SignUpInOutButton = tw.button`
-  w-[80%] h-[40px] bg-[#87CEE8] text-white [font-weight:550] text-[14px] [border:none]
-  rounded-[5px] cursor-pointer
+  h-[46px] mt-[4px] rounded-[12px] border-0 bg-holo text-white font-semibold text-[15px]
+  cursor-pointer transition-all hover:shadow-glow
 `;
 
 const EmailPasswordInput = tw.input`
-  w-[80%] h-[40px] text-[17px] [outline:none] pl-[15px] [border:1px_solid_grey]
-  rounded-[3px]
+  h-[46px] rounded-[12px] border border-solid border-input bg-background px-[14px]
+  text-[16px] text-foreground outline-none transition-shadow focus:border-primary
+  focus:shadow-glow
 `;
 
 const GoToSignUpButton = tw.button`
-  w-[30%] h-[35px] bg-[#296D98] text-white font-medium rounded-[5px] [border:none]
-  cursor-pointer
+  h-[40px] rounded-[12px] border-0 bg-transparent text-brand font-semibold text-[14px]
+  cursor-pointer hover:bg-muted
 `;
 
-const StyledIcon = tw.img`
-  w-[28px] h-[28px] absolute top-[20px] right-[20px]
+const CloseButton = tw.span`
+  absolute top-[16px] right-[16px] inline-flex h-[34px] w-[34px] items-center justify-center
+  rounded-full text-muted-foreground hover:bg-muted hover:text-foreground
 `;
 
 function SignIn() {
+  const { t } = useI18n();
   const [userName, setUserName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -96,8 +97,8 @@ function SignIn() {
           },
         );
         Swal.fire({
-          title: '成功創立帳號～',
-          text: '準備開啟令人期待的旅程囉！',
+          title: t('signUp.success'),
+          text: t('signIn.successBody'),
           icon: 'success',
         });
         const createNewUserData = doc(db, 'users', userData.uid);
@@ -112,7 +113,7 @@ function SignIn() {
       .catch((error) => {
         const errorMessage = error.message;
         Swal.fire({
-          title: '發生了一點錯誤～',
+          title: t('common.error'),
           text: errorMessage,
           icon: 'warning',
         });
@@ -125,8 +126,8 @@ function SignIn() {
         await signInWithEmailAndPassword(auth, email, password);
         // const userCredentialData = userCredential;
         Swal.fire({
-          title: '成功登入囉～',
-          text: '準備開啟令人期待的旅程囉！',
+          title: t('signIn.success'),
+          text: t('signIn.successBody'),
           icon: 'success',
         });
       })
@@ -140,22 +141,22 @@ function SignIn() {
     <SignInModalBackground>
       <ModalBox>
         <Link to="/">
-          <StyledIcon src={CloseIcon} />
+          <CloseButton aria-label={t('common.close')}><X className="size-[18px]" /></CloseButton>
         </Link>
         <SignUpArea active={signInModal}>
-          <SignInSignUpTitle>BonVoyage會員帳戶登入</SignInSignUpTitle>
-          <EmailPasswordInput required value={email} type="email" placeholder="電子郵件" onChange={(e) => setEmail(e.target.value)} />
-          <EmailPasswordInput required value={password} type="password" placeholder="密碼" onChange={(e) => setPassword(e.target.value)} />
-          <SignUpInOutButton onClick={() => { signIn(); setEmail(''); setPassword(''); setUserName(''); }} type="button">登入</SignUpInOutButton>
-          <GoToSignUpButton type="button" onClick={() => { setSignInModal(false); setSignUpModal(true); }}>還沒註冊？</GoToSignUpButton>
+          <SignInSignUpTitle>{t('signIn.title')}</SignInSignUpTitle>
+          <EmailPasswordInput required value={email} type="email" placeholder={t('signIn.email')} onChange={(e) => setEmail(e.target.value)} />
+          <EmailPasswordInput required value={password} type="password" placeholder={t('signIn.password')} onChange={(e) => setPassword(e.target.value)} />
+          <SignUpInOutButton onClick={() => { signIn(); setEmail(''); setPassword(''); setUserName(''); }} type="button">{t('signIn.submit')}</SignUpInOutButton>
+          <GoToSignUpButton type="button" onClick={() => { setSignInModal(false); setSignUpModal(true); }}>{t('signIn.toSignUp')}</GoToSignUpButton>
         </SignUpArea>
         <SignUpArea active={signUpModal}>
-          <SignInSignUpTitle>BonVoyage會員帳戶註冊</SignInSignUpTitle>
-          <EmailPasswordInput required value={userName} type="text" placeholder="姓名或暱稱" onChange={(e) => setUserName(e.target.value)} />
-          <EmailPasswordInput required value={email} type="email" placeholder="電子郵件" onChange={(e) => setEmail(e.target.value)} />
-          <EmailPasswordInput required value={password} type="password" placeholder="密碼" onChange={(e) => setPassword(e.target.value)} />
-          <SignUpInOutButton onClick={() => { signUp(); setEmail(''); setPassword(''); setUserName(''); }} type="button">註冊</SignUpInOutButton>
-          <GoToSignUpButton type="button" onClick={() => { setSignInModal(true); setSignUpModal(false); }}>返回登入</GoToSignUpButton>
+          <SignInSignUpTitle>{t('signUp.title')}</SignInSignUpTitle>
+          <EmailPasswordInput required value={userName} type="text" placeholder={t('signIn.name')} onChange={(e) => setUserName(e.target.value)} />
+          <EmailPasswordInput required value={email} type="email" placeholder={t('signIn.email')} onChange={(e) => setEmail(e.target.value)} />
+          <EmailPasswordInput required value={password} type="password" placeholder={t('signIn.password')} onChange={(e) => setPassword(e.target.value)} />
+          <SignUpInOutButton onClick={() => { signUp(); setEmail(''); setPassword(''); setUserName(''); }} type="button">{t('signUp.submit')}</SignUpInOutButton>
+          <GoToSignUpButton type="button" onClick={() => { setSignInModal(true); setSignUpModal(false); }}>{t('signUp.toSignIn')}</GoToSignUpButton>
         </SignUpArea>
       </ModalBox>
     </SignInModalBackground>

@@ -4,6 +4,8 @@ import {
   createContext, useContext, useEffect, useState, type ReactNode,
 } from 'react';
 import { onAuthStateChanged } from 'firebase/auth';
+import { ThemeProvider } from 'next-themes';
+import { I18nProvider } from '@/lib/i18n';
 import UserContext, { type UserContextValue } from '@/components/UserContextComponent';
 
 export type LatLng = { lat: number; lng: number };
@@ -45,10 +47,14 @@ export default function Providers({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <UserContext.Provider value={user}>
-      <CurrentLatLngContext.Provider value={currentLatLng}>
-        {children}
-      </CurrentLatLngContext.Provider>
-    </UserContext.Provider>
+    <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+      <I18nProvider>
+        <UserContext.Provider value={user}>
+          <CurrentLatLngContext.Provider value={currentLatLng}>
+            {children}
+          </CurrentLatLngContext.Provider>
+        </UserContext.Provider>
+      </I18nProvider>
+    </ThemeProvider>
   );
 }
