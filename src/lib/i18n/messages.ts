@@ -350,6 +350,17 @@ const zhTW = {
   'auth.error.google': '目前無法使用 Google 登入，請改用電子郵件',
   'auth.error.tooMany': '嘗試次數太多，請稍後再試',
   'auth.error.generic': '發生錯誤，請再試一次',
+  'passport.coverTitle': '旅行護照',
+  'passport.visas': '簽證',
+  'passport.addHere': '蓋新章',
+  'passport.request': 'Bon Voyage 旅行聯盟請各國相關機關，對持照人給予通行便利，並讓他好好享受每一段旅程。',
+  'passport.nationalityLabel': '國籍',
+  'passport.number': '護照號碼',
+  'passport.issued': '簽發日期',
+  'passport.endTitle': '旅途愉快',
+  'passport.endBody': '前面還有空白的簽證頁，等你下一趟旅程來蓋滿。',
+  'passport.open': '翻開護照',
+  'passport.close': '闔上',
 };
 
 export type MessageKey = keyof typeof zhTW;
@@ -704,6 +715,17 @@ const en: Messages = {
   'auth.error.google': 'Google sign-in isn’t available right now. Please use email',
   'auth.error.tooMany': 'Too many attempts. Please try again later',
   'auth.error.generic': 'Something went wrong. Please try again',
+  'passport.coverTitle': 'TRAVEL',
+  'passport.visas': 'Visas',
+  'passport.addHere': 'New stamp',
+  'passport.request': 'The Bon Voyage Travel Union requests all whom it may concern to let the bearer pass freely, and to make sure they enjoy every trip.',
+  'passport.nationalityLabel': 'Nationality',
+  'passport.number': 'Passport no.',
+  'passport.issued': 'Date of issue',
+  'passport.endTitle': 'Bon voyage!',
+  'passport.endBody': 'There are still blank visa pages waiting for your next trip.',
+  'passport.open': 'Open passport',
+  'passport.close': 'Close',
 };
 
 const ja: Messages = {
@@ -1055,6 +1077,17 @@ const ja: Messages = {
   'auth.error.google': '現在 Google ログインは使えません。メールをご利用ください',
   'auth.error.tooMany': '試行回数が多すぎます。しばらくしてからお試しください',
   'auth.error.generic': 'エラーが発生しました。もう一度お試しください',
+  'passport.coverTitle': '旅券',
+  'passport.visas': '査証',
+  'passport.addHere': 'スタンプを押す',
+  'passport.request': 'Bon Voyage 旅行連盟は、本旅券の所持人が支障なく旅行でき、旅を心から楽しめるよう、関係の諸官に要請する。',
+  'passport.nationalityLabel': '国籍',
+  'passport.number': '旅券番号',
+  'passport.issued': '発行年月日',
+  'passport.endTitle': 'よい旅を',
+  'passport.endBody': 'まだ白紙の査証ページが次の旅を待っています。',
+  'passport.open': 'パスポートを開く',
+  'passport.close': '閉じる',
 };
 
 export const LOCALES = ['zh-TW', 'en', 'ja'] as const;

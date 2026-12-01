@@ -5,7 +5,7 @@ import { useLoadScript, type LoadScriptProps } from '@react-google-maps/api';
 import { format } from 'date-fns';
 import { AnimatePresence, motion } from 'motion/react';
 import {
-  Check, ChevronLeft, ChevronRight, Loader2, PenLine, Plane, Plus, Search, X,
+  Check, Loader2, Plus, Search, X,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useI18n } from '@/lib/i18n';
@@ -16,62 +16,16 @@ import {
 import {
   ALL_COUNTRY_CODES, continentOf, countryByCode, countryFromNumericId, type CountryInfo,
 } from '@/lib/geo/countries';
-import { usePassport, type PassportEntry } from '@/lib/passport';
+import { usePassport } from '@/lib/passport';
 import AccountLayout from '../components/Account/AccountLayout';
+import PassportBook from '../components/Passport/PassportBook';
 import UserContext from '../components/UserContextComponent';
 import Globe, { type GlobeCountry, type GlobeHandle } from '../components/Hero/Globe';
 import useCountryShapes from '../components/Hero/useCountryShapes';
 import type { PassportStamp } from '../types';
 
 const libraries: LoadScriptProps['libraries'] = ['places'];
-const STAMPS_PER_PAGE = 6;
 const WORLD_COUNTRIES = 195;
-
-/** Ink colour per continent, so the stamp pages look varied. */
-const INK: Record<string, string> = {
-  AS: '#e0408f', EU: '#6d4aff', NA: '#0aa5c2', SA: '#e8590c', AF: '#c48a00', OC: '#12a58a', AN: '#64748b',
-};
-
-const hash = (text: string) => [...text].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) % 997, 7);
-
-function Stamp({ entry, locale }: { entry: PassportEntry; locale: string }) {
-  const { t } = useI18n();
-  const info = countryByCode(entry.code, locale);
-  const ink = INK[continentOf(entry.code) ?? ''] ?? '#6d4aff';
-  const h = hash(entry.code);
-  const shape = h % 3; // circle, rounded rectangle or ticket
-  const fromTrip = entry.trips.length > 0;
-  return (
-    <motion.div
-      initial={{ scale: 1.6, opacity: 0 }}
-      animate={{ scale: 1, opacity: 0.92 }}
-      transition={{ type: 'spring', stiffness: 380, damping: 18 }}
-      style={{ color: ink, borderColor: ink, rotate: `${(h % 17) - 8}deg` }}
-      title={[info?.name, entry.date].filter(Boolean).join(' · ')}
-      className={cn(
-        'relative mx-auto flex aspect-square w-full max-w-[124px] flex-col items-center justify-center border-[2.5px] border-solid text-center',
-        'outline outline-[1.5px] outline-offset-[3px] outline-current mix-blend-multiply dark:mix-blend-normal',
-        shape === 0 && 'rounded-full',
-        shape === 1 && 'rounded-[18px]',
-        shape === 2 && 'aspect-[5/4] rounded-[6px] border-dashed',
-      )}
-    >
-      <span className="text-[9px] font-bold uppercase tracking-[0.2em]">
-        {fromTrip ? 'Arrived' : 'Visited'}
-      </span>
-      <span className="text-[26px] leading-[1.1]">{info?.flag}</span>
-      <span className="max-w-[92%] truncate font-display text-[13px] font-bold uppercase leading-tight">
-        {info?.nameEn ?? entry.code}
-      </span>
-      <span className="mt-[2px] text-[10px] font-semibold tracking-[0.06em]">
-        {entry.date.replaceAll('-', '.')}
-      </span>
-      <span className="absolute -bottom-[2px] right-[6px] inline-flex" aria-label={fromTrip ? t('passport.fromTrip') : t('passport.manual')}>
-        {fromTrip ? <Plane className="size-[12px] -rotate-45" /> : <PenLine className="size-[11px]" />}
-      </span>
-    </motion.div>
-  );
-}
 
 function AddStampDialog({
   open, onOpenChange, initialCode, onSave,
@@ -177,8 +131,6 @@ export default function Passport() {
   const shapes = useCountryShapes();
   const globeRef = useRef<GlobeHandle>(null);
   const [hovered, setHovered] = useState<CountryInfo>();
-  const [page, setPage] = useState(0);
-  const [direction, setDirection] = useState(1);
   const [addOpen, setAddOpen] = useState(false);
   const [addCode, setAddCode] = useState<string>();
 
@@ -188,17 +140,12 @@ export default function Passport() {
   );
   const visitedCodes = useMemo(() => entries.map((e) => e.code), [entries]);
   const continents = new Set(visitedCodes.map(continentOf).filter(Boolean)).size;
-  const pages = Math.max(1, Math.ceil(entries.length / STAMPS_PER_PAGE));
-  const currentPage = Math.min(page, pages - 1);
-  const pageStart = currentPage * STAMPS_PER_PAGE;
-  const pageEntries = entries.slice(pageStart, pageStart + STAMPS_PER_PAGE);
   const name = profile?.name || user.displayName || t('account.traveler');
   const photo = profile?.photo_url || user.photoURL || '/images/seal.webp';
-  const mrzName = (profile?.email?.split('@')[0] ?? 'TRAVELER').toUpperCase().replace(/[^A-Z]/g, '<');
 
-  const turn = (delta: number) => {
-    setDirection(delta);
-    setPage((p) => Math.min(pages - 1, Math.max(0, p + delta)));
+  const focusCountry = (code: string) => {
+    const shape = countries.find((c) => c.info?.code === code);
+    if (shape) globeRef.current?.focus(shape.feature);
   };
 
   const openAdd = (code?: string) => {
@@ -231,7 +178,7 @@ export default function Passport() {
         </p>
       )}
 
-      <div className="grid grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] items-center gap-[24px] max-desktop:grid-cols-1">
+      <div className="grid grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] items-center gap-[24px] max-desktop:grid-cols-1">
         {/* Globe with visited countries lit up */}
         <div className="relative mx-auto aspect-square w-[min(440px,100%)]">
           {countries.length > 0 && (
@@ -266,80 +213,15 @@ export default function Passport() {
         </div>
 
         {/* The passport book */}
-        <div className="rounded-[26px] bg-holo p-[6px] shadow-glow">
-          <div className="grid grid-cols-2 overflow-hidden rounded-[22px] bg-[#fbf8f1] text-[#2a2540] max-mobile-lg:grid-cols-1 dark:bg-[#2b2f3d] dark:text-[#ece9f5]">
-            {/* Identity page */}
-            <div className="relative flex flex-col gap-[14px] border-r border-dashed border-[#d8cfe8] border-y-0 border-l-0 p-[20px] text-left max-mobile-lg:border-r-0 max-mobile-lg:border-b dark:border-[#454b5e]">
-              <div className="flex items-center justify-between">
-                <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-holo">Passport</span>
-                <span className="text-[11px] font-semibold tracking-[0.14em] opacity-70">BON VOYAGE</span>
-              </div>
-              <div className="flex gap-[12px]">
-                <img src={photo} alt="" className="h-[96px] w-[78px] shrink-0 rounded-[10px] object-cover ring-2 ring-[#d8cfe8] dark:ring-[#454b5e]" />
-                <div className="min-w-0 text-[12px] leading-[1.5]">
-                  <p className="m-0 text-[10px] uppercase tracking-[0.12em] opacity-60">{t('passport.holder')}</p>
-                  <p className="m-0 truncate font-display text-[17px] font-bold">{name}</p>
-                  <p className="m-0 mt-[6px] text-[10px] uppercase tracking-[0.12em] opacity-60">Nationality</p>
-                  <p className="m-0 font-semibold">{t('passport.nationality')}</p>
-                </div>
-              </div>
-              <div className="grid grid-cols-4 gap-[6px] text-center">
-                {stats.map(({ value, label }) => (
-                  <div key={label} className="rounded-[12px] bg-white/70 px-[4px] py-[8px] dark:bg-white/5">
-                    <p className="m-0 font-display text-[20px] font-bold text-brand">{value}</p>
-                    <p className="m-0 text-[10px] leading-tight opacity-70">{label}</p>
-                  </div>
-                ))}
-              </div>
-              <p className="m-0 mt-auto overflow-hidden whitespace-nowrap font-mono text-[11px] tracking-[0.12em] opacity-60">
-                {`P<BNV${mrzName}<<<<<<<<<<<<<<<<<<<<<<<<`}
-                <br />
-                {`${String(entries.length).padStart(3, '0')}<WORLD<${format(new Date(), 'yyMMdd')}<<<<<<<<<<<<<<`}
-              </p>
-            </div>
-
-            {/* Stamp pages */}
-            <div className="relative flex min-h-[340px] flex-col p-[18px]">
-              <p className="m-0 mb-[10px] text-left text-[11px] font-bold uppercase tracking-[0.2em] opacity-60">
-                {t('passport.stamps')}
-              </p>
-              <div className="relative flex-1 [perspective:1200px]">
-                <AnimatePresence mode="wait" custom={direction}>
-                  <motion.div
-                    key={currentPage}
-                    custom={direction}
-                    initial={{ rotateY: direction > 0 ? -70 : 70, opacity: 0 }}
-                    animate={{ rotateY: 0, opacity: 1 }}
-                    exit={{ rotateY: direction > 0 ? 70 : -70, opacity: 0 }}
-                    transition={{ duration: 0.35 }}
-                    style={{ transformOrigin: direction > 0 ? 'left center' : 'right center' }}
-                    className="grid h-full grid-cols-3 content-start gap-[12px] max-tablet:grid-cols-2"
-                  >
-                    {pageEntries.map((entry) => (
-                      <Stamp key={entry.code} entry={entry} locale={locale} />
-                    ))}
-                    {entries.length === 0 && (
-                      <p className="col-span-3 m-auto max-w-[240px] py-[40px] text-center text-[14px] leading-[1.7] opacity-70">
-                        {t('passport.empty')}
-                      </p>
-                    )}
-                  </motion.div>
-                </AnimatePresence>
-              </div>
-              {pages > 1 && (
-                <div className="mt-[10px] flex items-center justify-between text-[12px] font-semibold opacity-80">
-                  <button type="button" aria-label={t('passport.prevPage')} disabled={currentPage === 0} onClick={() => turn(-1)} className="inline-flex h-[30px] w-[30px] items-center justify-center rounded-full border-0 bg-black/5 text-current cursor-pointer disabled:opacity-30 dark:bg-white/10">
-                    <ChevronLeft className="size-[16px]" />
-                  </button>
-                  {t('passport.page', { page: currentPage + 1, total: pages })}
-                  <button type="button" aria-label={t('passport.nextPage')} disabled={currentPage >= pages - 1} onClick={() => turn(1)} className="inline-flex h-[30px] w-[30px] items-center justify-center rounded-full border-0 bg-black/5 text-current cursor-pointer disabled:opacity-30 dark:bg-white/10">
-                    <ChevronRight className="size-[16px]" />
-                  </button>
-                </div>
-              )}
-            </div>
-          </div>
-        </div>
+        <PassportBook
+          entries={entries}
+          name={name}
+          photo={photo}
+          email={profile?.email}
+          stats={stats}
+          onAdd={() => openAdd()}
+          onStampClick={focusCountry}
+        />
       </div>
 
       {/* Visited list */}
@@ -354,10 +236,7 @@ export default function Passport() {
                   <span>{info?.flag}</span>
                   <button
                     type="button"
-                    onClick={() => {
-                      const shape = countries.find((c) => c.info?.code === entry.code);
-                      if (shape) globeRef.current?.focus(shape.feature);
-                    }}
+                    onClick={() => focusCountry(entry.code)}
                     className="border-0 bg-transparent p-0 font-semibold text-foreground cursor-pointer hover:text-brand"
                   >
                     {info?.name ?? entry.code}
