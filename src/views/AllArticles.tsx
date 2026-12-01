@@ -5,6 +5,7 @@ import {
 import { CalendarDays, MapPin, Search } from 'lucide-react';
 import { Link } from '@/lib/router';
 import { useI18n } from '@/lib/i18n';
+import Avatar from '@/components/ui/avatar';
 import SiteHeader from '../components/Headers/SiteHeader';
 import Footer from '../components/Footer';
 import db from '../utils/firebase-init';
@@ -25,10 +26,11 @@ const cardClass = `group block overflow-hidden bg-card text-left [text-decoratio
 function Byline({ article, author }: { article: Article; author?: UserProfile }) {
   return (
     <div className="flex items-center gap-[8px] text-[13px] text-muted-foreground">
-      <img
-        src={author?.photo_url || '/images/seal.webp'}
-        alt=""
-        className="h-[26px] w-[26px] rounded-full object-cover"
+      <Avatar
+        src={author?.photo_url}
+        name={author?.name || article.author}
+        decorative
+        className="h-[26px] w-[26px]"
       />
       <span className="font-semibold text-foreground">{author?.name || article.author || '—'}</span>
       <span>·</span>

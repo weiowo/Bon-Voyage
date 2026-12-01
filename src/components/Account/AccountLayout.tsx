@@ -8,6 +8,7 @@ import {
 import { Link, useLocation } from '@/lib/router';
 import { cn } from '@/lib/utils';
 import { useI18n, type MessageKey } from '@/lib/i18n';
+import Avatar from '@/components/ui/avatar';
 import SiteHeader from '../Headers/SiteHeader';
 import SignInGate from '../Auth/SignInGate';
 import UserContext from '../UserContextComponent';
@@ -40,7 +41,8 @@ function AccountNav() {
   const { t } = useI18n();
   const user = useContext(UserContext);
   const profile = useUserProfile();
-  const photo = profile?.photo_url || user.photoURL || '/images/seal.webp';
+  const photo = profile?.photo_url || user.photoURL;
+  const displayName = profile?.name || user.displayName || user.email;
 
   return (
     <>
@@ -55,7 +57,7 @@ function AccountNav() {
             Passport
           </p>
           <div className="relative mt-[10px] flex items-center gap-[12px]">
-            <img src={photo} alt="" className="h-[48px] w-[48px] shrink-0 rounded-full object-cover ring-2 ring-primary/30" />
+            <Avatar src={photo} name={displayName} decorative className="h-[48px] w-[48px] ring-2 ring-primary/30" />
             <div className="min-w-0">
               <p className="m-0 truncate font-semibold">{profile?.name || user.displayName || t('account.traveler')}</p>
               <p className="m-0 truncate text-[12px] text-muted-foreground">{profile?.email || user.email}</p>

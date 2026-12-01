@@ -12,6 +12,7 @@ import { cn } from '@/lib/utils';
 import { LOCALES, useI18n } from '@/lib/i18n';
 import { MESSAGES } from '@/lib/i18n/messages';
 import { Button } from '@/components/ui/button';
+import Avatar from '@/components/ui/avatar';
 import AccountLayout, { useUserProfile } from '../components/Account/AccountLayout';
 import UserContext from '../components/UserContextComponent';
 import db, { auth, storage } from '../utils/firebase-init';
@@ -79,7 +80,7 @@ function Profile() {
     await updateProfile(auth.currentUser, { displayName: trimmed });
   }
 
-  const photo = profile?.photo_url || user.photoURL || '/images/seal.webp';
+  const photo = profile?.photo_url || user.photoURL;
   const stats = [
     { icon: Plane, label: t('profile.stats.schedules'), value: profile?.owned_schedule_ids?.length ?? 0 },
     { icon: NotebookPen, label: t('profile.stats.articles'), value: profile?.owned_article_ids?.length ?? 0 },
@@ -106,7 +107,7 @@ function Profile() {
               className="group relative h-[112px] w-[112px] shrink-0 cursor-pointer rounded-full bg-holo p-[3px]"
               title={t('profile.changePhoto')}
             >
-              <img src={photo} alt="" className="h-full w-full rounded-full bg-card object-cover" />
+              <Avatar src={photo} name={profile?.name || user.displayName || user.email} decorative className="h-full w-full" />
               <span className="absolute inset-[3px] flex items-center justify-center rounded-full bg-black/45 text-white opacity-0 transition-opacity group-hover:opacity-100">
                 {uploading ? <Loader2 className="size-[22px] animate-spin" /> : <Camera className="size-[22px]" />}
               </span>

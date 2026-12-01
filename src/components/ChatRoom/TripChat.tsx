@@ -10,6 +10,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { MessageCircle, SendHorizontal, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useI18n } from '@/lib/i18n';
+import Avatar from '@/components/ui/avatar';
 import UserContext from '../UserContextComponent';
 import { useMembers } from '../../lib/account-data';
 import db from '../../utils/firebase-init';
@@ -37,7 +38,7 @@ export default function TripChat({ scheduleId }: { scheduleId: string }) {
   const people = new Map(members.map((m) => [m.user_id, m]));
   const nameOf = (id: string, saved?: string) => people.get(id)?.name
     || saved || people.get(id)?.email?.split('@')[0] || t('account.traveler');
-  const photoOf = (id: string, saved?: string) => people.get(id)?.photo_url || saved || '/images/seal.webp';
+  const photoOf = (id: string, saved?: string) => people.get(id)?.photo_url || saved || '';
 
   useEffect(() => {
     try { setSeen(Number(localStorage.getItem(seenKey)) || 0); } catch { /* storage unavailable */ }
@@ -105,13 +106,13 @@ export default function TripChat({ scheduleId }: { scheduleId: string }) {
               {members.length > 0 && (
                 <span className="flex shrink-0 -space-x-[8px]">
                   {members.slice(0, 4).map((m) => (
-                    <img
-                      key={m.user_id}
-                      src={photoOf(m.user_id)}
-                      alt={nameOf(m.user_id)}
-                      title={nameOf(m.user_id)}
-                      className="h-[26px] w-[26px] rounded-full object-cover ring-2 ring-white/70"
-                    />
+                    <span key={m.user_id} title={nameOf(m.user_id)} className="inline-flex">
+                      <Avatar
+                        src={photoOf(m.user_id)}
+                        name={nameOf(m.user_id)}
+                        className="h-[26px] w-[26px] ring-2 ring-white/70"
+                      />
+                    </span>
                   ))}
                 </span>
               )}
@@ -141,10 +142,11 @@ export default function TripChat({ scheduleId }: { scheduleId: string }) {
                     className={cn('flex items-end gap-[8px]', mine && 'flex-row-reverse', grouped && '-mt-[6px]')}
                   >
                     {!mine && (
-                      <img
+                      <Avatar
                         src={photoOf(msg.user_id, msg.photo_url)}
-                        alt={nameOf(msg.user_id, msg.user_name)}
-                        className={cn('h-[28px] w-[28px] shrink-0 rounded-full object-cover', grouped && 'invisible')}
+                        name={nameOf(msg.user_id, msg.user_name)}
+                        decorative
+                        className={cn('h-[28px] w-[28px]', grouped && 'invisible')}
                       />
                     )}
                     <div className={cn('flex max-w-[75%] flex-col', mine ? 'items-end' : 'items-start')}>

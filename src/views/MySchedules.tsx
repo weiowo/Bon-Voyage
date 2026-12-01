@@ -11,6 +11,7 @@ import { Link, useNavigate } from '@/lib/router';
 import { cn } from '@/lib/utils';
 import { useI18n } from '@/lib/i18n';
 import { Button, buttonVariants } from '@/components/ui/button';
+import Avatar from '@/components/ui/avatar';
 import {
   Dialog, DialogContent, DialogDescription, DialogTitle,
 } from '@/components/ui/dialog';
@@ -79,7 +80,7 @@ function InviteDialog({ schedule, open, onOpenChange }: {
         </form>
         {result && (
           <div className="mt-[16px] flex items-center gap-[12px] rounded-[16px] bg-muted p-[12px]">
-            <img src={result.profile.photo_url || '/images/seal.webp'} alt="" className="h-[44px] w-[44px] rounded-full object-cover" />
+            <Avatar src={result.profile.photo_url} name={result.profile.name || result.profile.email} decorative className="h-[44px] w-[44px]" />
             <p className="m-0 flex-1 text-[14px]">{t('schedules.found', { name: result.profile.name || result.profile.email })}</p>
             <Button variant="holo" size="sm" onClick={() => add()}>{t('schedules.addMember')}</Button>
           </div>
@@ -140,13 +141,13 @@ function ScheduleDetail({ schedule }: { schedule: Schedule }) {
           </p>
           <div className="flex flex-wrap items-center gap-[8px]">
             {members.map((member) => (
-              <img
-                key={member.user_id || member.email}
-                src={member.photo_url || '/images/seal.webp'}
-                alt={member.name}
-                title={member.name || member.email}
-                className="h-[40px] w-[40px] rounded-full object-cover ring-2 ring-card shadow-card"
-              />
+              <span key={member.user_id || member.email} title={member.name || member.email} className="inline-flex">
+                <Avatar
+                  src={member.photo_url}
+                  name={member.name || member.email}
+                  className="h-[40px] w-[40px] ring-2 ring-card shadow-card"
+                />
+              </span>
             ))}
             <button
               type="button"

@@ -9,6 +9,7 @@ import { cn } from '@/lib/utils';
 import { useI18n } from '@/lib/i18n';
 import { continentOf, countryByCode } from '@/lib/geo/countries';
 import type { PassportEntry } from '@/lib/passport';
+import Avatar from '@/components/ui/avatar';
 
 // The book is laid out at a fixed size and scaled to fit, so every page keeps
 // a passport's proportions (88 × 125 mm) on any screen.
@@ -109,7 +110,7 @@ function Stamp({
 interface PassportBookProps {
   entries: PassportEntry[];
   name: string;
-  photo: string;
+  photo?: string;
   email?: string;
   stats: { value: ReactNode; label: string }[];
   onAdd: () => void;
@@ -256,7 +257,7 @@ export default function PassportBook({
       </div>
       <div className="mt-[16px] flex gap-[16px]">
         <div className="relative shrink-0">
-          <img src={photo} alt="" className="h-[150px] w-[118px] rounded-[6px] object-cover grayscale-[15%] ring-1 ring-[#2b2740]/20" />
+          <Avatar src={photo} name={name} decorative className="h-[150px] w-[118px] rounded-[6px] grayscale-[15%] ring-1 ring-[#2b2740]/20" />
           <span className="absolute -bottom-[10px] -right-[12px] text-[#5f3dc4]/40"><Emblem size={54} foil={false} /></span>
         </div>
         <dl className="m-0 grid min-w-0 flex-1 content-start gap-y-[8px] text-[13px]">

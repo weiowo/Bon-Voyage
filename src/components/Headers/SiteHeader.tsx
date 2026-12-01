@@ -10,6 +10,7 @@ import { cn } from '@/lib/utils';
 import { LOCALES, useI18n, type MessageKey } from '@/lib/i18n';
 import { MESSAGES } from '@/lib/i18n/messages';
 import ThemeToggle from '@/components/ui/theme-toggle';
+import Avatar from '@/components/ui/avatar';
 import {
   DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuRadioGroup,
   DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuTrigger,
@@ -87,7 +88,8 @@ function SiteHeader() {
     });
   }
 
-  const avatar = user.photoURL || '/images/seal.webp';
+  const avatar = user.photoURL;
+  const avatarName = user.displayName || user.email;
 
   return (
     <>
@@ -132,11 +134,11 @@ function SiteHeader() {
                 aria-label={t('nav.accountMenu')}
                 className="max-tablet:hidden h-[38px] w-[38px] rounded-full border-0 p-[2px] bg-holo cursor-pointer outline-none transition-shadow hover:shadow-glow focus-visible:ring-2 focus-visible:ring-ring"
               >
-                <img src={avatar} alt="" className="h-full w-full rounded-full object-cover bg-card" />
+                <Avatar src={avatar} name={avatarName} decorative className="h-full w-full" />
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-[240px]">
                 <div className="flex items-center gap-[10px] px-[10px] py-[8px]">
-                  <img src={avatar} alt="" className="h-[40px] w-[40px] rounded-full object-cover" />
+                  <Avatar src={avatar} name={avatarName} decorative className="h-[40px] w-[40px]" />
                   <div className="min-w-0">
                     <p className="m-0 truncate text-[14px] font-semibold">{user.displayName || t('account.traveler')}</p>
                     <p className="m-0 truncate text-[12px] text-muted-foreground">{user.email}</p>
@@ -187,7 +189,7 @@ function SiteHeader() {
           />
           <aside className="relative flex h-full w-[300px] max-w-[85vw] flex-col overflow-y-auto bg-card text-card-foreground shadow-card">
             <div className="relative flex items-center gap-[12px] bg-holo px-[20px] py-[24px] text-white">
-              <img src={avatar} alt="" className="h-[46px] w-[46px] rounded-full object-cover ring-2 ring-white/70" />
+              <Avatar src={avatar} name={avatarName} decorative className="h-[46px] w-[46px] ring-2 ring-white/70" />
               <Link to="/profile" className="font-semibold [text-decoration:none] text-white">
                 {user.displayName || t('nav.guest')}
               </Link>

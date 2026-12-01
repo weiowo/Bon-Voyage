@@ -141,7 +141,7 @@ export default function Passport() {
   const visitedCodes = useMemo(() => entries.map((e) => e.code), [entries]);
   const continents = new Set(visitedCodes.map(continentOf).filter(Boolean)).size;
   const name = profile?.name || user.displayName || t('account.traveler');
-  const photo = profile?.photo_url || user.photoURL || '/images/seal.webp';
+  const photo = profile?.photo_url || user.photoURL || undefined;
 
   const focusCountry = (code: string) => {
     const shape = countries.find((c) => c.info?.code === code);
