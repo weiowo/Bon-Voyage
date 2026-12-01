@@ -88,7 +88,7 @@ function BoardingPass({ passenger }: { passenger: string }) {
             <animate attributeName="opacity" values="1;0.2;1" dur="2.4s" repeatCount="indefinite" />
           </circle>
           <g>
-            <path d="M-9 -2 L4 -2 L10 -7 L13 -7 L9 -2 L13 -2 L15 -5 L17 -5 L16 0 L17 5 L15 5 L13 2 L9 2 L13 7 L10 7 L4 2 L-9 2 Q-12 0 -9 -2 Z" fill="white" />
+            <path d="M-9 -2 L4 -2 L10 -7 L13 -7 L9 -2 L13 -2 L15 -5 L17 -5 L16 0 L17 5 L15 5 L13 2 L9 2 L13 7 L10 7 L4 2 L-9 2 Q-12 0 -9 -2 Z" fill="white" transform="scale(-1 1)" />
             <animateMotion dur="4.5s" repeatCount="indefinite" rotate="auto" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines="0.45 0 0.55 1">
               <mpath href="#bv-route" />
             </animateMotion>
