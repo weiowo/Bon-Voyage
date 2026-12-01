@@ -6,7 +6,7 @@ import { useTheme } from 'next-themes';
 import {
   Camera, Check, Heart, Loader2, LogOut, Monitor, Moon, NotebookPen, Pencil, Plane, Sun,
 } from 'lucide-react';
-import Swal from 'sweetalert2';
+import { toast } from '@/components/ui/sonner';
 import { useNavigate } from '@/lib/router';
 import { cn } from '@/lib/utils';
 import { LOCALES, useI18n } from '@/lib/i18n';
@@ -65,7 +65,7 @@ function Profile() {
       await updateDoc(doc(db, 'users', user.uid), { photo_url: url });
       await updateProfile(auth.currentUser, { photoURL: url });
     } catch (error) {
-      Swal.fire({ title: t('common.error'), text: String(error), icon: 'warning' });
+      toast.error(t('common.error'), { description: String(error) });
     } finally {
       setUploading(false);
     }

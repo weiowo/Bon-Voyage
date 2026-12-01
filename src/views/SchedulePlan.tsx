@@ -5,7 +5,7 @@ import React, {
   useEffect, useState, useRef, useCallback,
 } from 'react';
 import { ArrowLeft, Check, Plus } from 'lucide-react';
-import Swal from 'sweetalert2';
+import { toast } from '@/components/ui/sonner';
 import {
   doc, getDoc, updateDoc, onSnapshot,
 } from 'firebase/firestore';
@@ -245,9 +245,7 @@ function SchedulePlan() {
       const scheduleRef = doc(db, 'schedules', existScheduleId);
       await updateDoc(scheduleRef, { ...withoutLocalKeys(scheduleData) });
       setIsEditing(false);
-      Swal.fire({
-        toast: true, position: 'top', timer: 1600, showConfirmButton: false, icon: 'success', title: t('planner.saved'),
-      });
+      toast.success(t('planner.saved'));
     }
   }
 

@@ -6,7 +6,7 @@ import {
   ArrowUpRight, CalendarDays, Loader2, MapPin, NotebookPen, Plane, Plus, Search, Trash2,
   UserPlus,
 } from 'lucide-react';
-import Swal from 'sweetalert2';
+import { toast } from '@/components/ui/sonner';
 import { Link, useNavigate } from '@/lib/router';
 import { cn } from '@/lib/utils';
 import { useI18n } from '@/lib/i18n';
@@ -69,7 +69,7 @@ function InviteDialog({ schedule, open, onOpenChange }: {
     await updateDoc(doc(db, 'users', result.id), { owned_schedule_ids: arrayUnion(schedule.schedule_id) });
     await updateDoc(doc(db, 'schedules', schedule.schedule_id), { members: arrayUnion(result.id) });
     onOpenChange(false);
-    Swal.fire({ text: t('schedules.added'), icon: 'success' });
+    toast.success(t('schedules.added'));
   }
 
   return (

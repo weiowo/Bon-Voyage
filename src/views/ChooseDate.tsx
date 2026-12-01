@@ -4,7 +4,7 @@ import {
   collection, doc,
   setDoc, arrayUnion, updateDoc,
 } from 'firebase/firestore';
-import Swal from 'sweetalert2';
+import { toast } from '@/components/ui/sonner';
 import { useLoadScript } from '@react-google-maps/api';
 import type { DateRange } from 'react-day-picker';
 import { differenceInCalendarDays, format } from 'date-fns';
@@ -187,11 +187,11 @@ function ChooseDate() {
       return false;
     }
     if (newScheduleTitle.trim() === '') {
-      Swal.fire({ text: t('newTrip.needName'), icon: 'warning' });
+      toast.warning(t('newTrip.needName'));
       return false;
     }
     if (!tripLength) {
-      Swal.fire({ text: t('newTrip.needDates'), icon: 'warning' });
+      toast.warning(t('newTrip.needDates'));
       return false;
     }
     return true;
@@ -222,15 +222,15 @@ function ChooseDate() {
   async function generateScheduleWithAi() {
     if (!validateBasics() || !startDate) return;
     if (destination.trim() === '') {
-      Swal.fire({ text: t('newTrip.needDestination'), icon: 'warning' });
+      toast.warning(t('newTrip.needDestination'));
       return;
     }
     if (tripLength > MAX_AI_TRIP_DAYS) {
-      Swal.fire({ text: t('newTrip.tooLong', { max: MAX_AI_TRIP_DAYS }), icon: 'warning' });
+      toast.warning(t('newTrip.tooLong', { max: MAX_AI_TRIP_DAYS }));
       return;
     }
     if (!mapsLoaded) {
-      Swal.fire({ text: t('newTrip.mapsLoading'), icon: 'info' });
+      toast.info(t('newTrip.mapsLoading'));
       return;
     }
     try {
@@ -247,10 +247,10 @@ function ChooseDate() {
       const tripDays = await resolveItinerary(itinerary);
       await saveSchedule(tripDays);
       if (itinerary.tips) {
-        Swal.fire({ title: t('newTrip.ready'), text: itinerary.tips, icon: 'success' });
+        toast.success(t('newTrip.ready'), { description: itinerary.tips, duration: 12000 });
       }
     } catch (error) {
-      Swal.fire({ text: error instanceof Error ? error.message : t('newTrip.failed'), icon: 'error' });
+      toast.error(error instanceof Error ? error.message : t('newTrip.failed'));
     } finally {
       setGenerating('');
     }

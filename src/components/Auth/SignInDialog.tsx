@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import {
   ArrowRight, Eye, EyeOff, Loader2, Lock, Mail, Plane, Sparkles, UserRound,
 } from 'lucide-react';
-import Swal from 'sweetalert2';
+import { toast } from '@/components/ui/sonner';
 import { cn } from '@/lib/utils';
 import { useI18n, type MessageKey } from '@/lib/i18n';
 import {
@@ -162,14 +162,7 @@ function SignInDialog({
   function done(displayName: string | null | undefined) {
     onSignedIn();
     onOpenChange(false);
-    Swal.fire({
-      toast: true,
-      position: 'top-end',
-      icon: 'success',
-      title: t('auth.welcome', { name: displayName || t('account.traveler') }),
-      showConfirmButton: false,
-      timer: 2400,
-    });
+    toast.success(t('auth.welcome', { name: displayName || t('account.traveler') }));
   }
 
   async function google() {

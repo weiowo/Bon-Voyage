@@ -5,7 +5,7 @@ import usePlacesAutocomplete, { getGeocode, getLatLng } from 'use-places-autocom
 import {
   Landmark, Loader2, MapPin, Search, Sparkles, X,
 } from 'lucide-react';
-import Swal from 'sweetalert2';
+import { toast } from '@/components/ui/sonner';
 import { useNavigate } from '@/lib/router';
 import { useI18n } from '@/lib/i18n';
 import { Button } from '@/components/ui/button';
@@ -40,7 +40,7 @@ function CitySearch({ country }: { country: CountryInfo }) {
       const { lat, lng } = getLatLng((await getGeocode({ address: prediction.description }))[0]);
       navigate(cityPageUrl({ name: prediction.structured_formatting.main_text, lat, lng }));
     } catch {
-      Swal.fire({ text: t('country.cityNotFound'), icon: 'warning' });
+      toast.warning(t('country.cityNotFound'));
     }
   }
 
@@ -99,7 +99,7 @@ function CountryPanel({ country, onClose }: CountryPanelProps) {
         name: country.capitalLocal, lat: location.lat(), lng: location.lng(),
       }));
     } catch {
-      Swal.fire({ text: t('country.capitalNotFound'), icon: 'warning' });
+      toast.warning(t('country.capitalNotFound'));
     } finally {
       setLocatingCapital(false);
     }

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import Swal from 'sweetalert2';
+import { toast } from '@/components/ui/sonner';
 import tw from '@/lib/tw';
 import { postAi } from '../../lib/ai-client';
 import { useI18n } from '../../lib/i18n';
@@ -106,7 +106,7 @@ function AiRecommend({
     const anchor = findAnchor(scheduleData, dayIndex);
     const mapInstance = map();
     if (!anchor) {
-      Swal.fire({ text: '先加入至少一個景點，AI 才知道要在哪附近推薦喔！', icon: 'info' });
+      toast.info('先加入至少一個景點，AI 才知道要在哪附近推薦喔！');
       return;
     }
     if (!mapInstance) return;
@@ -152,7 +152,7 @@ function AiRecommend({
       if (resolved.length === 0) throw new Error('AI 這次沒有挑出合適的景點，再試一次看看');
       setPicks(resolved);
     } catch (error) {
-      Swal.fire({ text: error instanceof Error ? error.message : 'AI 推薦失敗', icon: 'error' });
+      toast.error(error instanceof Error ? error.message : 'AI 推薦失敗');
     } finally {
       setLoading(false);
     }

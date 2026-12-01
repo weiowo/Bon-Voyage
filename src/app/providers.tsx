@@ -8,6 +8,7 @@ import { ThemeProvider } from 'next-themes';
 import { I18nProvider } from '@/lib/i18n';
 import UserContext, { type UserContextValue } from '@/components/UserContextComponent';
 import { SignInProvider } from '@/components/Auth/SignInProvider';
+import { Toaster } from '@/components/ui/sonner';
 
 export type LatLng = { lat: number; lng: number };
 
@@ -66,6 +67,7 @@ export default function Providers({ children }: { children: ReactNode }) {
             </CurrentLatLngContext.Provider>
           </SignInProvider>
         </UserContext.Provider>
+        <Toaster />
       </I18nProvider>
     </ThemeProvider>
   );

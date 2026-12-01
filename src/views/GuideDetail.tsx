@@ -4,7 +4,7 @@ import {
   ArrowLeft, ArrowRight, CalendarDays, Clock, Gauge, Lightbulb, Loader2, MapPin, Sparkles, Sun,
   Wallet,
 } from 'lucide-react';
-import Swal from 'sweetalert2';
+import { toast } from '@/components/ui/sonner';
 import { Link, useLocation, useNavigate } from '@/lib/router';
 import { cn } from '@/lib/utils';
 import { useI18n } from '@/lib/i18n';
@@ -46,7 +46,7 @@ function ApplyDialog({ guide, open, onOpenChange }: {
         })),
       })),
     });
-    Swal.fire({ text: t('guides.created'), icon: 'success' });
+    toast.success(t('guides.created'));
     navigate({ pathname: '/schedule', search: `?id=${id}` });
   }
 

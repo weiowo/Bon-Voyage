@@ -1,5 +1,5 @@
 import React, { useContext, useEffect, useState } from 'react';
-import Swal from 'sweetalert2';
+import { toast } from '@/components/ui/sonner';
 import { signOut } from 'firebase/auth';
 import {
   BookOpen, CalendarRange, Compass, Glasses, Heart, Languages, LogIn, LogOut, Menu, NotebookPen,
@@ -83,7 +83,7 @@ function SiteHeader() {
 
   function signOutFunction() {
     signOut(auth).then(() => navigate({ pathname: '/' })).catch((error) => {
-      Swal.fire({ title: t('common.error'), text: String(error), icon: 'warning' });
+      toast.error(t('common.error'), { description: String(error) });
     });
   }
 

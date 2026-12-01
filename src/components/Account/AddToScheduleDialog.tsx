@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import { doc, updateDoc } from 'firebase/firestore';
 import { Check } from 'lucide-react';
-import Swal from 'sweetalert2';
+import { toast } from '@/components/ui/sonner';
 import { cn } from '@/lib/utils';
 import { useI18n } from '@/lib/i18n';
 import { Button } from '@/components/ui/button';
@@ -43,7 +43,7 @@ export default function AddToScheduleDialog({ place, open, onOpenChange }: {
     ));
     await updateDoc(doc(db, 'schedules', schedule.schedule_id), { trip_days: tripDays });
     onOpenChange(false);
-    Swal.fire({ text: t('schedules.added'), icon: 'success' });
+    toast.success(t('schedules.added'));
   }
 
   const option = (active: boolean) => cn(

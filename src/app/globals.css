@@ -204,36 +204,6 @@ code {
   text-align: center;
 }
 
-/* SweetAlert2 dialogs follow the theme. */
-.swal2-popup {
-  background: var(--card) !important;
-  color: var(--card-foreground) !important;
-  border: 1px solid var(--border);
-  border-radius: 20px !important;
-}
-
-.swal2-title,
-.swal2-html-container {
-  color: var(--card-foreground) !important;
-}
-
-.swal2-styled.swal2-confirm {
-  background: linear-gradient(115deg, var(--holo-a), var(--holo-b) 50%, var(--holo-c)) !important;
-  border-radius: 12px !important;
-  box-shadow: none !important;
-}
-
-.swal2-styled.swal2-cancel {
-  background: var(--muted) !important;
-  color: var(--foreground) !important;
-  border-radius: 12px !important;
-}
-
-.swal2-container.swal2-backdrop-show {
-  background: var(--overlay) !important;
-  backdrop-filter: blur(4px);
-}
-
 /* Pastel version of the holo gradient for title bars and panels. */
 @utility bg-holo-soft {
   background-image: linear-gradient(
