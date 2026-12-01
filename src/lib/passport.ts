@@ -1,7 +1,7 @@
 // Data for the "My travel passport" page: countries inferred from finished
 // trips plus countries the user added by hand.
 import {
-  useContext, useEffect, useMemo, useRef,
+  useContext, useEffect, useMemo, useRef, useState,
 } from 'react';
 import {
   arrayRemove, arrayUnion, doc, updateDoc,
@@ -53,10 +53,14 @@ export function usePassport(mapsLoaded: boolean) {
   const profile = useUserProfile();
   const [schedules] = useMySchedules();
   const inFlight = useRef(new Set<string>());
+  // Countries found this visit; the loaded schedules are not live, so merge them in.
+  const [inferred, setInferred] = useState<Record<string, string[]>>({});
 
   const finished = useMemo(
-    () => (schedules ?? []).filter((s) => s.end_date && s.end_date < today()),
-    [schedules],
+    () => (schedules ?? [])
+      .filter((s) => s.end_date && s.end_date < today())
+      .map((s) => (inferred[s.schedule_id] ? { ...s, country_codes: inferred[s.schedule_id] } : s)),
+    [schedules, inferred],
   );
 
   useEffect(() => {
@@ -68,6 +72,7 @@ export function usePassport(mapsLoaded: boolean) {
         inFlight.current.add(schedule.schedule_id);
         const codes = await Promise.all(sampleStops(schedule).map((p) => countryOf(geocoder, p)));
         const unique = [...new Set(codes.filter((c): c is string => Boolean(c)))];
+        setInferred((prev) => ({ ...prev, [schedule.schedule_id]: unique }));
         // Saved even when empty so the trip is not geocoded again.
         await updateDoc(doc(db, 'schedules', schedule.schedule_id), { country_codes: unique })
           .catch(() => {});
