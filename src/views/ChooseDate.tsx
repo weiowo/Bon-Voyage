@@ -6,50 +6,24 @@ import {
 } from 'firebase/firestore';
 import { toast } from '@/components/ui/sonner';
 import { useLoadScript } from '@react-google-maps/api';
-import type { DateRange } from 'react-day-picker';
 import { differenceInCalendarDays, format } from 'date-fns';
-import { zhTW } from 'date-fns/locale/zh-TW';
-import { enUS } from 'date-fns/locale/en-US';
-import { ja } from 'date-fns/locale/ja';
-import { enUS as dayPickerEn } from 'react-day-picker/locale/en-US';
-import { ja as dayPickerJa } from 'react-day-picker/locale/ja';
-import { zhTW as dayPickerZh } from 'react-day-picker/locale/zh-TW';
 import {
-  CalendarDays, MapPin, Sparkles, X,
+  ArrowLeft, CalendarDays, MapPin, NotebookPen, Sparkles,
 } from 'lucide-react';
 import tw from '@/lib/tw';
-import { cn } from '@/lib/utils';
 import { useI18n, type Locale } from '@/lib/i18n';
 import { Button } from '@/components/ui/button';
-import { Calendar } from '@/components/ui/calendar';
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
-import useMediaQuery from '@/lib/useMediaQuery';
 import { useSignIn } from '@/components/Auth/SignInProvider';
 import db from '../utils/firebase-init';
 import UserContext from '../components/UserContextComponent';
+import SiteHeader from '../components/Headers/SiteHeader';
+import TripDatePicker, { type TripDates } from '../components/Schedule/TripDatePicker';
 import Loading from '../components/Loading';
 import { findPlace, postAi, useAiAccess } from '../lib/ai-client';
 import {
   MAX_AI_TRIP_DAYS, TRIP_PACES, TRIP_PREFERENCES, type Itinerary,
 } from '../lib/ai-schemas';
 import type { SchedulePlace, TripDay } from '../types';
-
-const PageBackground = tw.div`
-  min-h-[100vh] w-full flex justify-center items-center bg-holo-wash px-[16px] py-[40px]
-`;
-
-const Card = tw.div`
-  relative w-[560px] max-w-full rounded-[24px] border-holo shadow-card px-[36px] py-[36px]
-  flex flex-col gap-[22px] text-left max-tablet:px-[20px] max-tablet:py-[28px]
-`;
-
-const Eyebrow = tw.div`
-  text-[12px] font-semibold tracking-[0.18em] uppercase text-holo w-fit
-`;
-
-const Title = tw.h1`
-  m-0 font-display text-[26px] font-bold text-foreground
-`;
 
 const FieldLabel = tw.label`
   block mb-[8px] text-[13px] font-semibold text-muted-foreground
@@ -61,12 +35,22 @@ const TextInput = tw.input`
   focus:border-primary focus:shadow-glow
 `;
 
+const Panel = tw.section`
+  rounded-[24px] bg-card p-[24px] text-left shadow-card outline outline-border
+  max-tablet:p-[18px]
+`;
+
+const PanelTitle = tw.h2`
+  m-0 mb-[16px] flex items-center gap-[8px] font-display text-[17px] font-bold text-foreground
+  [&_svg]:size-[18px] [&_svg]:text-brand
+`;
+
 const ModeTabs = tw.div`
   grid grid-cols-2 gap-[4px] rounded-[14px] bg-muted p-[4px]
 `;
 
 const ModeTab = tw.button<{ active?: boolean }>`
-  h-[36px] rounded-[10px] border-0 text-[14px] font-semibold cursor-pointer transition-all
+  h-[38px] rounded-[10px] border-0 text-[14px] font-semibold cursor-pointer transition-all
   inline-flex items-center justify-center gap-[6px]
   ${(p) => (p.active ? 'bg-card text-foreground shadow-card' : 'bg-transparent text-muted-foreground')}
 `;
@@ -83,18 +67,10 @@ const Chip = tw.button<{ active?: boolean }>`
     : 'border-border bg-background text-foreground hover:border-primary')}
 `;
 
-const CloseLink = tw.span`
-  absolute right-[18px] top-[18px] inline-flex h-[34px] w-[34px] items-center justify-center
-  rounded-full text-muted-foreground hover:bg-muted hover:text-foreground transition-colors
-`;
-
 const GeneratingOverlay = tw.div`
-  absolute inset-[0] z-[20] rounded-[24px] bg-glass backdrop-blur-md flex flex-col
+  fixed inset-[0] z-[3000] bg-glass backdrop-blur-md flex flex-col
   items-center justify-center gap-[12px] text-foreground font-semibold text-center px-[24px]
 `;
-
-const DATE_LOCALES = { 'zh-TW': zhTW, en: enUS, ja } as const;
-const DAY_PICKER_LOCALES = { 'zh-TW': dayPickerZh, en: dayPickerEn, ja: dayPickerJa } as const;
 
 // The AI API takes the Chinese values; these are only display labels.
 const PREFERENCE_LABELS: Record<string, Partial<Record<Locale, string>>> = {
@@ -121,7 +97,6 @@ function ChooseDate() {
   const { t, locale } = useI18n();
   const optionLabel = (value: string) => PREFERENCE_LABELS[value]?.[locale] ?? value;
   const aiAllowed = useAiAccess();
-  const isSmallScreen = useMediaQuery('(max-width: 800px)');
   const { isLoaded: mapsLoaded } = useLoadScript({
     googleMapsApiKey: process.env.NEXT_PUBLIC_GOOGLE_API_KEY,
     libraries: ['places'],
@@ -132,10 +107,7 @@ function ChooseDate() {
   const [newScheduleTitle, setNewScheduleTitle] = useState(
     presetDestination ? t('newTrip.nameDefault', { destination: presetDestination }) : '',
   );
-  const [range, setRange] = useState<DateRange | undefined>(
-    () => ({ from: new Date(), to: new Date() }),
-  );
-  const [calendarOpen, setCalendarOpen] = useState(false);
+  const [dates, setDates] = useState<TripDates>({});
   const [aiMode, setAiMode] = useState(Boolean(presetDestination));
   const [destination, setDestination] = useState(presetDestination);
   const [preferences, setPreferences] = useState<string[]>([]);
@@ -143,17 +115,12 @@ function ChooseDate() {
   const [aiNotes, setAiNotes] = useState('');
   const [generating, setGenerating] = useState('');
 
-  const startDate = range?.from;
-  const finishDate = range?.to ?? range?.from;
+  const startDate = dates.start;
+  // Only a departure picked counts as a day trip.
+  const finishDate = dates.end ?? dates.start;
   const tripLength = startDate && finishDate
     ? differenceInCalendarDays(finishDate, startDate) + 1
     : 0;
-
-  const dateLabel = startDate && finishDate
-    ? [startDate, finishDate]
-      .map((date) => format(date, 'M/d (EEE)', { locale: DATE_LOCALES[locale] }))
-      .join(' – ')
-    : t('newTrip.pickDates');
 
   async function saveSchedule(tripDays: TripDay[]) {
     if (!user.uid || !startDate || !finishDate) return;
@@ -264,149 +231,138 @@ function ChooseDate() {
 
   const showAi = aiAllowed && aiMode;
 
+  const submit = showAi ? (
+    <Button variant="holo" size="lg" className="w-full" disabled={Boolean(generating)} onClick={() => generateScheduleWithAi()}>
+      <Sparkles />
+      {t('newTrip.generate')}
+    </Button>
+  ) : (
+    <Button variant="holo" size="lg" className="w-full" onClick={() => setNewScheduleToDb()}>
+      <CalendarDays />
+      {t('newTrip.create')}
+    </Button>
+  );
+
   return (
-    <PageBackground>
-      <Card>
-        {generating && (
-          <GeneratingOverlay>
-            <Loading className="m-0 mt-0" />
-            {generating}
-          </GeneratingOverlay>
-        )}
-        <Link to="/my-schedules" aria-label={t('common.close')}>
-          <CloseLink><X className="size-[18px]" /></CloseLink>
-        </Link>
+    <>
+      <SiteHeader />
+      {generating && (
+        <GeneratingOverlay>
+          <Loading className="m-0 mt-0" />
+          {generating}
+        </GeneratingOverlay>
+      )}
+      <main className="min-h-[100vh] bg-holo-wash pb-[48px] pt-[84px] max-tablet:pt-[76px]">
+        <div className="mx-auto w-[min(1120px,calc(100%-32px))] text-left">
+          <Link
+            to="/my-schedules"
+            className="inline-flex items-center gap-[6px] text-[14px] font-semibold text-muted-foreground [text-decoration:none] hover:text-foreground"
+          >
+            <ArrowLeft className="size-[16px]" />
+            {t('nav.mySchedules')}
+          </Link>
+          <p className="m-0 mt-[14px] w-fit text-[12px] font-semibold uppercase tracking-[0.2em] text-holo">{t('newTrip.eyebrow')}</p>
+          <h1 className="m-0 mt-[4px] font-display text-[34px] font-bold tracking-[-0.02em] text-foreground max-tablet:text-[26px]">
+            {t('newTrip.title')}
+          </h1>
 
-        <div>
-          <Eyebrow>{t('newTrip.eyebrow')}</Eyebrow>
-          <Title>{t('newTrip.title')}</Title>
-        </div>
-
-        {aiAllowed && (
-          <ModeTabs>
-            <ModeTab type="button" active={!aiMode} onClick={() => setAiMode(false)}>{t('newTrip.manual')}</ModeTab>
-            <ModeTab type="button" active={aiMode} onClick={() => setAiMode(true)}>
-              <Sparkles className="size-[15px]" />
-              {t('newTrip.ai')}
-            </ModeTab>
-          </ModeTabs>
-        )}
-
-        <div>
-          <FieldLabel htmlFor="trip-title">{t('newTrip.name')}</FieldLabel>
-          <TextInput
-            id="trip-title"
-            type="text"
-            placeholder={t('newTrip.namePlaceholder')}
-            value={newScheduleTitle}
-            onChange={(e) => setNewScheduleTitle(e.target.value)}
-          />
-        </div>
-
-        <div>
-          <FieldLabel>{t('newTrip.dates')}</FieldLabel>
-          <Popover open={calendarOpen} onOpenChange={setCalendarOpen}>
-            <PopoverTrigger asChild>
-              <button
-                type="button"
-                className={cn(
-                  `w-full h-[46px] rounded-[12px] border border-solid border-input bg-background
-                  px-[14px] flex items-center gap-[10px] text-[15px] text-foreground cursor-pointer
-                  transition-shadow hover:border-primary`,
-                  calendarOpen && 'border-primary shadow-glow',
+          {/* Desktop: form on the left, dates on the right. Phones: one column. */}
+          <div className="mt-[22px] grid grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] items-start gap-[20px] max-laptop:grid-cols-1">
+            <div className="flex flex-col gap-[20px]">
+              <Panel>
+                <PanelTitle>
+                  <NotebookPen />
+                  {t('newTrip.basics')}
+                </PanelTitle>
+                {aiAllowed && (
+                  <ModeTabs className="mb-[18px]">
+                    <ModeTab type="button" active={!aiMode} onClick={() => setAiMode(false)}>{t('newTrip.manual')}</ModeTab>
+                    <ModeTab type="button" active={aiMode} onClick={() => setAiMode(true)}>
+                      <Sparkles className="size-[15px]" />
+                      {t('newTrip.ai')}
+                    </ModeTab>
+                  </ModeTabs>
                 )}
-              >
-                <CalendarDays className="size-[18px] text-brand" />
-                <span className="flex-1 text-left">{dateLabel}</span>
-                {tripLength > 0 && (
-                  <span className="rounded-full bg-holo px-[10px] py-[2px] text-[12px] font-semibold text-white">
-                    {t('common.days', { count: tripLength })}
-                  </span>
-                )}
-              </button>
-            </PopoverTrigger>
-            <PopoverContent align="start" className="w-auto">
-              <Calendar
-                mode="range"
-                locale={DAY_PICKER_LOCALES[locale]}
-                numberOfMonths={isSmallScreen ? 1 : 2}
-                selected={range}
-                onSelect={setRange}
-                defaultMonth={startDate}
-                disabled={{ before: new Date() }}
-                autoFocus
-              />
-              <div className="flex justify-end pt-[8px]">
-                <Button size="sm" onClick={() => setCalendarOpen(false)}>{t('newTrip.done')}</Button>
-              </div>
-            </PopoverContent>
-          </Popover>
-        </div>
-
-        {showAi && (
-          <>
-            <div>
-              <FieldLabel htmlFor="trip-destination">{t('newTrip.destination')}</FieldLabel>
-              <div className="relative">
-                <MapPin className="absolute left-[14px] top-[14px] size-[18px] text-accent" />
+                <FieldLabel htmlFor="trip-title">{t('newTrip.name')}</FieldLabel>
                 <TextInput
-                  id="trip-destination"
-                  className="pl-[40px]"
-                  placeholder={t('newTrip.destinationPlaceholder')}
-                  value={destination}
-                  maxLength={60}
-                  onChange={(e) => setDestination(e.target.value)}
+                  id="trip-title"
+                  type="text"
+                  placeholder={t('newTrip.namePlaceholder')}
+                  value={newScheduleTitle}
+                  onChange={(e) => setNewScheduleTitle(e.target.value)}
                 />
-              </div>
-            </div>
-            <div>
-              <FieldLabel>{t('newTrip.preferences')}</FieldLabel>
-              <ChipRow>
-                {TRIP_PREFERENCES.map((preference) => (
-                  <Chip
-                    key={preference}
-                    type="button"
-                    active={preferences.includes(preference)}
-                    onClick={() => togglePreference(preference)}
-                  >
-                    {optionLabel(preference)}
-                  </Chip>
-                ))}
-              </ChipRow>
-            </div>
-            <div>
-              <FieldLabel>{t('newTrip.pace')}</FieldLabel>
-              <ChipRow>
-                {TRIP_PACES.map((option) => (
-                  <Chip key={option} type="button" active={pace === option} onClick={() => setPace(option)}>
-                    {optionLabel(option)}
-                  </Chip>
-                ))}
-              </ChipRow>
-            </div>
-            <div>
-              <FieldLabel htmlFor="trip-notes">{t('newTrip.notes')}</FieldLabel>
-              <TextInput
-                id="trip-notes"
-                placeholder={t('newTrip.notesPlaceholder')}
-                value={aiNotes}
-                maxLength={300}
-                onChange={(e) => setAiNotes(e.target.value)}
-              />
-            </div>
-          </>
-        )}
 
-        {showAi ? (
-          <Button variant="holo" size="lg" disabled={Boolean(generating)} onClick={() => generateScheduleWithAi()}>
-            <Sparkles />
-            {t('newTrip.generate')}
-          </Button>
-        ) : (
-          <Button size="lg" onClick={() => setNewScheduleToDb()}>{t('newTrip.create')}</Button>
-        )}
-      </Card>
-    </PageBackground>
+                {showAi && (
+                  <div className="mt-[18px] flex flex-col gap-[18px]">
+                    <div>
+                      <FieldLabel htmlFor="trip-destination">{t('newTrip.destination')}</FieldLabel>
+                      <div className="relative">
+                        <MapPin className="absolute left-[14px] top-[14px] size-[18px] text-accent" />
+                        <TextInput
+                          id="trip-destination"
+                          className="pl-[40px]"
+                          placeholder={t('newTrip.destinationPlaceholder')}
+                          value={destination}
+                          maxLength={60}
+                          onChange={(e) => setDestination(e.target.value)}
+                        />
+                      </div>
+                    </div>
+                    <div>
+                      <FieldLabel>{t('newTrip.preferences')}</FieldLabel>
+                      <ChipRow>
+                        {TRIP_PREFERENCES.map((preference) => (
+                          <Chip
+                            key={preference}
+                            type="button"
+                            active={preferences.includes(preference)}
+                            onClick={() => togglePreference(preference)}
+                          >
+                            {optionLabel(preference)}
+                          </Chip>
+                        ))}
+                      </ChipRow>
+                    </div>
+                    <div>
+                      <FieldLabel>{t('newTrip.pace')}</FieldLabel>
+                      <ChipRow>
+                        {TRIP_PACES.map((option) => (
+                          <Chip key={option} type="button" active={pace === option} onClick={() => setPace(option)}>
+                            {optionLabel(option)}
+                          </Chip>
+                        ))}
+                      </ChipRow>
+                    </div>
+                    <div>
+                      <FieldLabel htmlFor="trip-notes">{t('newTrip.notes')}</FieldLabel>
+                      <TextInput
+                        id="trip-notes"
+                        placeholder={t('newTrip.notesPlaceholder')}
+                        value={aiNotes}
+                        maxLength={300}
+                        onChange={(e) => setAiNotes(e.target.value)}
+                      />
+                    </div>
+                  </div>
+                )}
+              </Panel>
+              <div className="max-laptop:hidden">{submit}</div>
+            </div>
+
+            <Panel>
+              <PanelTitle>
+                <CalendarDays />
+                {t('newTrip.dates')}
+              </PanelTitle>
+              <TripDatePicker value={dates} onChange={setDates} />
+            </Panel>
+
+            {/* On phones the button follows the calendar and stays in reach. */}
+            <div className="sticky bottom-[16px] z-[5] hidden max-laptop:block">{submit}</div>
+          </div>
+        </div>
+      </main>
+    </>
   );
 }
 

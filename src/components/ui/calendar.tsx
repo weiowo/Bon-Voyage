@@ -38,7 +38,8 @@ export function Calendar({ className, classNames, ...props }: CalendarProps) {
         weekdays: 'flex',
         weekday: 'w-[38px] text-[12px] font-medium text-muted-foreground',
         week: 'mt-[4px] flex',
-        day: 'relative p-0 text-center',
+        // Fixed width so empty cells before the 1st keep their column.
+        day: 'relative h-[38px] w-[38px] p-0 text-center',
         day_button: dayButton,
         today: '[&>button]:text-accent [&>button]:font-bold',
         outside: 'opacity-40',

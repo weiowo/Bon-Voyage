@@ -132,8 +132,6 @@ const zhTW = {
   'newTrip.namePlaceholder': '例如：京都賞楓三日遊',
   'newTrip.nameDefault': '{destination}之旅',
   'newTrip.dates': '日期',
-  'newTrip.pickDates': '選擇日期',
-  'newTrip.done': '完成',
   'newTrip.destination': '目的地',
   'newTrip.destinationPlaceholder': '例如：京都、巴黎、台南',
   'newTrip.preferences': '偏好',
@@ -361,6 +359,16 @@ const zhTW = {
   'pwa.install': '安裝 App',
   'pwa.updateReady': '有新版本可以更新了',
   'pwa.reload': '重新整理',
+  'newTrip.basics': '旅程資訊',
+  'newTrip.depart': '出發',
+  'newTrip.return': '回程',
+  'newTrip.pickStart': '先點日曆選出發日',
+  'newTrip.pickEnd': '再點一下選回程日（同一天就是當日來回）',
+  'newTrip.dayTrip': '當日來回',
+  'newTrip.nights': '{days} 天 {nights} 夜',
+  'newTrip.thisWeekend': '這個週末',
+  'newTrip.nextWeekend': '下個週末',
+  'newTrip.clear': '重選',
 };
 
 export type MessageKey = keyof typeof zhTW;
@@ -497,8 +505,6 @@ const en: Messages = {
   'newTrip.namePlaceholder': 'e.g. Autumn leaves in Kyoto',
   'newTrip.nameDefault': 'Trip to {destination}',
   'newTrip.dates': 'Dates',
-  'newTrip.pickDates': 'Pick dates',
-  'newTrip.done': 'Done',
   'newTrip.destination': 'Destination',
   'newTrip.destinationPlaceholder': 'e.g. Kyoto, Paris, Tainan',
   'newTrip.preferences': 'Interests',
@@ -726,6 +732,16 @@ const en: Messages = {
   'pwa.install': 'Install app',
   'pwa.updateReady': 'A new version is ready',
   'pwa.reload': 'Reload',
+  'newTrip.basics': 'Trip details',
+  'newTrip.depart': 'Depart',
+  'newTrip.return': 'Return',
+  'newTrip.pickStart': 'Tap a day to set your departure',
+  'newTrip.pickEnd': 'Now tap your return day (same day for a day trip)',
+  'newTrip.dayTrip': 'Day trip',
+  'newTrip.nights': '{days} days, {nights} nights',
+  'newTrip.thisWeekend': 'This weekend',
+  'newTrip.nextWeekend': 'Next weekend',
+  'newTrip.clear': 'Clear',
 };
 
 const ja: Messages = {
@@ -859,8 +875,6 @@ const ja: Messages = {
   'newTrip.namePlaceholder': '例：京都紅葉の旅 3 日間',
   'newTrip.nameDefault': '{destination}の旅',
   'newTrip.dates': '日程',
-  'newTrip.pickDates': '日程を選択',
-  'newTrip.done': '完了',
   'newTrip.destination': '目的地',
   'newTrip.destinationPlaceholder': '例：京都、パリ、台南',
   'newTrip.preferences': '好み',
@@ -1088,6 +1102,16 @@ const ja: Messages = {
   'pwa.install': 'アプリをインストール',
   'pwa.updateReady': '新しいバージョンがあります',
   'pwa.reload': '再読み込み',
+  'newTrip.basics': '旅の情報',
+  'newTrip.depart': '出発',
+  'newTrip.return': '帰着',
+  'newTrip.pickStart': 'カレンダーで出発日を選んでください',
+  'newTrip.pickEnd': '次に帰着日を選んでください（同じ日なら日帰り）',
+  'newTrip.dayTrip': '日帰り',
+  'newTrip.nights': '{nights}泊{days}日',
+  'newTrip.thisWeekend': '今週末',
+  'newTrip.nextWeekend': '来週末',
+  'newTrip.clear': 'クリア',
 };
 
 export const LOCALES = ['zh-TW', 'en', 'ja'] as const;
