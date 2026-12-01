@@ -369,6 +369,17 @@ const zhTW = {
   'newTrip.thisWeekend': '這個週末',
   'newTrip.nextWeekend': '下個週末',
   'newTrip.clear': '重選',
+  'planner.addPlaceBody': '搜尋地點，或從附近推薦和收藏裡挑，可以一次加好幾個。',
+  'planner.add': '加入',
+  'planner.added': '已加入',
+  'planner.addedCount': '已加入 {count} 個景點',
+  'planner.searchPlaceholder': '搜尋景點、餐廳、地址…',
+  'planner.noResults': '找不到符合的地點',
+  'planner.nearby': '{place} 附近',
+  'planner.nearbyEmpty': '附近推薦',
+  'planner.nearbyHint': '先搜尋並加入第一個景點，這裡就會推薦附近的好去處。',
+  'planner.done': '完成',
+  'planner.clearSearch': '清除搜尋',
 };
 
 export type MessageKey = keyof typeof zhTW;
@@ -742,6 +753,17 @@ const en: Messages = {
   'newTrip.thisWeekend': 'This weekend',
   'newTrip.nextWeekend': 'Next weekend',
   'newTrip.clear': 'Clear',
+  'planner.addPlaceBody': 'Search for a place, or pick from nearby ideas and your favourites. Add as many as you like.',
+  'planner.add': 'Add',
+  'planner.added': 'Added',
+  'planner.addedCount': '{count} added',
+  'planner.searchPlaceholder': 'Search places, restaurants, addresses…',
+  'planner.noResults': 'No matching places',
+  'planner.nearby': 'Near {place}',
+  'planner.nearbyEmpty': 'Nearby ideas',
+  'planner.nearbyHint': 'Add your first stop and nearby ideas will show up here.',
+  'planner.done': 'Done',
+  'planner.clearSearch': 'Clear search',
 };
 
 const ja: Messages = {
@@ -1112,6 +1134,17 @@ const ja: Messages = {
   'newTrip.thisWeekend': '今週末',
   'newTrip.nextWeekend': '来週末',
   'newTrip.clear': 'クリア',
+  'planner.addPlaceBody': '場所を検索するか、近くのおすすめやお気に入りから選べます。いくつでも追加できます。',
+  'planner.add': '追加',
+  'planner.added': '追加済み',
+  'planner.addedCount': '{count} 件追加しました',
+  'planner.searchPlaceholder': 'スポット・レストラン・住所を検索…',
+  'planner.noResults': '該当する場所がありません',
+  'planner.nearby': '{place} の近く',
+  'planner.nearbyEmpty': '近くのおすすめ',
+  'planner.nearbyHint': '最初のスポットを追加すると、近くのおすすめが表示されます。',
+  'planner.done': '完了',
+  'planner.clearSearch': '検索をクリア',
 };
 
 export const LOCALES = ['zh-TW', 'en', 'ja'] as const;
