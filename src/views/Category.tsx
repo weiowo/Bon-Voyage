@@ -11,6 +11,8 @@ import produce from 'immer';
 import { GoogleMap, useLoadScript, type LoadScriptProps } from '@react-google-maps/api';
 import { useLocation, useNavigate } from '@/lib/router';
 import tw from '@/lib/tw';
+import { useI18n } from '@/lib/i18n';
+import { loadPlaceDetails, type PlaceDetails } from '@/lib/place-details';
 import db from '../utils/firebase-init';
 import BlackHeaderComponent
   from '../components/Headers/BlackHeader';
@@ -76,6 +78,7 @@ interface CategoryProps {
 function Category({ currentLatLng = DEFAULT_LAT_LNG }: CategoryProps) {
   const { search } = useLocation();
   const user = useContext(UserContext);
+  const { locale } = useI18n();
   const categoryFromUrl = new URLSearchParams(search).get('category');
   const [categoryPageScheduleData, setCategoryPageScheduleData] = useImmer<Schedule[]>([]);
   const [clickedScheduleIndex, setClickedScheduleIndex] = useState<number>();
@@ -84,7 +87,7 @@ function Category({ currentLatLng = DEFAULT_LAT_LNG }: CategoryProps) {
   const [modalIsActive, setModalIsActive] = useState(false);
   const [chooseScheduleModalIsActive, setChooseScheduleModalIsActive] = useState(false);
   const [chooseDayModalIsActive, setChooseDayModalIsActive] = useState(false);
-  const [modalDetail, setModalDetail] = useState<google.maps.places.PlaceResult>({});
+  const [modalDetail, setModalDetail] = useState<PlaceDetails>();
   const navigate = useNavigate();
   const [liked, setLiked] = useState(false);
   const [clickedPlaceUrl, setClickedPlaceUrl] = useState('');
@@ -345,20 +348,14 @@ function Category({ currentLatLng = DEFAULT_LAT_LNG }: CategoryProps) {
     } else {
       setLiked(false);
     }
+    setModalDetail(undefined);
     setModalIsActive(true);
-    const placeRequest = {
-      placeId: clickedPlaceId,
-    };
     if (!mapRef.current) return;
-    const service = new google.maps.places.PlacesService(mapRef.current);
-    service.getDetails(
-      placeRequest,
-      (place, status) => {
-        if (status === google.maps.places.PlacesServiceStatus.OK && place) {
-          setModalDetail(place);
-        }
-      },
-    );
+    // The card's own photo is reused when the details come from our cache.
+    const card = categoryNearbyData.find((p) => p.place_id === clickedPlaceId);
+    const cardPhoto = card?.photos?.[0]?.getUrl({ maxWidth: 900 });
+    loadPlaceDetails(mapRef.current, clickedPlaceId, locale, cardPhoto)
+      .then((details) => { if (details) setModalDetail(details); });
   }
 
   if (!isLoaded) {

@@ -320,6 +320,9 @@ const zhTW = {
   'passport.hint': '點地球上的國家也能直接新增',
   'passport.visited': '去過的國家',
   'passport.page': '第 {page} / {total} 頁',
+  'place.about': '關於這裡',
+  'place.wikiSource': '來源：維基百科「{title}」',
+  'place.reviews': '旅客評論',
 };
 
 export type MessageKey = keyof typeof zhTW;
@@ -644,6 +647,9 @@ const en: Messages = {
   'passport.hint': 'You can also click a country on the globe',
   'passport.visited': 'Countries visited',
   'passport.page': 'Page {page} of {total}',
+  'place.about': 'About',
+  'place.wikiSource': 'From Wikipedia: “{title}”',
+  'place.reviews': 'Reviews',
 };
 
 const ja: Messages = {
@@ -965,6 +971,9 @@ const ja: Messages = {
   'passport.hint': '地球儀の国をクリックしても追加できます',
   'passport.visited': '行った国',
   'passport.page': '{page} / {total} ページ',
+  'place.about': 'このスポットについて',
+  'place.wikiSource': '出典：Wikipedia「{title}」',
+  'place.reviews': '口コミ',
 };
 
 export const LOCALES = ['zh-TW', 'en', 'ja'] as const;

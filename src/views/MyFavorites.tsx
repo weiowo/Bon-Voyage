@@ -16,6 +16,7 @@ import PageTabs from '../components/Account/PageTabs';
 import StoryCard from '../components/Account/StoryCard';
 import PlaceDetailModal from '../components/Modal/PlaceDetailModal';
 import AddToScheduleDialog from '../components/Account/AddToScheduleDialog';
+import { loadPlaceDetails, type PlaceDetails } from '../lib/place-details';
 import UserContext from '../components/UserContextComponent';
 import ARTICLE_COVER from '../constants/article.cover';
 import db from '../utils/firebase-init';
@@ -28,12 +29,12 @@ const libraries: LoadScriptProps['libraries'] = ['places'];
 const hiddenMapStyle = { height: '0px', width: '0px' };
 
 function MyFavorites() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const user = useContext(UserContext);
   const [articles, setArticles] = useState<Article[]>();
   const [places, setPlaces] = useState<Attraction[]>();
   const [tab, setTab] = useState<Tab>('articles');
-  const [detail, setDetail] = useState<google.maps.places.PlaceResult>();
+  const [detail, setDetail] = useState<PlaceDetails>();
   const [detailOpen, setDetailOpen] = useState(false);
   const [liked, setLiked] = useState(true);
   const [addOpen, setAddOpen] = useState(false);
@@ -68,12 +69,8 @@ function MyFavorites() {
     });
     setDetailOpen(true);
     if (!mapRef.current) return;
-    new google.maps.places.PlacesService(mapRef.current).getDetails(
-      { placeId: place.place_id },
-      (result, status) => {
-        if (status === google.maps.places.PlacesServiceStatus.OK && result) setDetail(result);
-      },
-    );
+    loadPlaceDetails(mapRef.current, place.place_id, locale, place.place_url || undefined)
+      .then((details) => { if (details) setDetail(details); });
   }
 
   async function toggleFavorite(placeId?: string) {

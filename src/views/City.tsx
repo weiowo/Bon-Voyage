@@ -10,6 +10,8 @@ import {
 import { useImmer } from 'use-immer';
 import produce from 'immer';
 import tw from '@/lib/tw';
+import { useI18n } from '@/lib/i18n';
+import { loadPlaceDetails, type PlaceDetails } from '@/lib/place-details';
 import db from '../utils/firebase-init';
 import BlackHeaderComponent from '../components/Headers/BlackHeader';
 import UserContext from '../components/UserContextComponent';
@@ -88,6 +90,7 @@ const center = {
 function City() {
   const { search } = useLocation();
   const user = useContext(UserContext);
+  const { locale } = useI18n();
   const [nearbyData, setNearbyData] = useState<NearbyPlaces>();
   const [cityPageScheduleData, setCityPageScheduleData] = useImmer<Schedule[]>([]);
   const [clickedScheduleIndex, setClickedScheduleIndex] = useState<number>();
@@ -96,7 +99,7 @@ function City() {
   const [modalIsActive, setModalIsActive] = useState(false);
   const [chooseScheduleModalIsActive, setChooseScheduleModalIsActive] = useState(false);
   const [chooseDayModalIsActive, setChooseDayModalIsActive] = useState(false);
-  const [modalDetail, setModalDetail] = useState<google.maps.places.PlaceResult>();
+  const [modalDetail, setModalDetail] = useState<PlaceDetails>();
   const navigate = useNavigate();
   const [liked, setLiked] = useState(false);
   const [clickedPlaceUrl, setClickedPlaceUrl] = useState('');
@@ -236,17 +239,14 @@ function City() {
     } else {
       setLiked(false);
     }
+    setModalDetail(undefined);
     setModalIsActive(true);
-    const placeRequest = {
-      placeId: clickedPlaceId,
-    };
     if (!mapRef.current) return;
-    const service = new google.maps.places.PlacesService(mapRef.current);
-    service.getDetails(placeRequest, (place, status) => {
-      if (status === google.maps.places.PlacesServiceStatus.OK && place) {
-        setModalDetail(place);
-      }
-    });
+    // The card's own photo is reused when the details come from our cache.
+    const card = Object.values(nearbyData ?? {}).flat().find((p) => p?.place_id === clickedPlaceId);
+    const cardPhoto = card?.photos?.[0]?.getUrl({ maxWidth: 900 });
+    loadPlaceDetails(mapRef.current, clickedPlaceId, locale, cardPhoto)
+      .then((details) => { if (details) setModalDetail(details); });
   }
 
   // 按下星星時更改狀態與user資料
