@@ -2,126 +2,31 @@ import
 {
   doc, getDoc, updateDoc, arrayRemove, arrayUnion,
 } from 'firebase/firestore';
-import { HashLink, useLocation, useNavigate } from '@/lib/router';
-import React, {
-  useEffect, useState, useContext, Fragment,
-} from 'react';
+import { useLocation, useNavigate } from '@/lib/router';
+import React, { useEffect, useState, useContext } from 'react';
+import {
+  CalendarDays, Heart, MapPin, UserRound,
+} from 'lucide-react';
 import Swal from 'sweetalert2';
 import { useImmer } from 'use-immer';
-import tw from '@/lib/tw';
+import { cn } from '@/lib/utils';
+import { useI18n } from '@/lib/i18n';
 import HeaderComponent from '../components/Headers/Header';
 import db from '../utils/firebase-init';
 import UserContext from '../components/UserContextComponent';
-import STAR from '../constants/stars';
 import type { Article, UserProfile } from '../types';
 
 const defaultCover = '/images/schedule_cover_rec3.webp';
 
-const PageWrapper = tw.div`
-  w-full h-[100vh]
-`;
-
-const ArticleCoverImage = tw.div`
-  w-full h-[500px] items-center justify-center bg-[url(/images/share_banner2.webp)]
-  bg-cover bg-no-repeat bg-[rgb(0,0,0,0.2)] [background-blend-mode:multiply] relative
-  bg-center object-cover max-tablet:h-[300px]
-`;
-
-const ArticlePageBelowPart = tw.div`
-  w-full h-[500px] flex-col items-center flex
-`;
-
-const ArticleAuthorDate = tw.div`
-  [color:grey] font-semibold
-`;
-
-const ArticleEditPart = tw.div`
-  w-[75vw] h-auto flex justify-between max-tablet:w-[85vw]
-`;
-
-const AddFavoriteIcon = tw.img`
-  w-[30px] h-[30px] cursor-pointer
-`;
-
-const ArticleCoverPhotoWrapper = tw.img`
-  w-[50vw] h-[380px] ml-[5px] mt-[2px] rounded-[3px] [outline:none] [border:none] bg-cover
-  bg-no-repeat [background-blend-mode:multiply] bg-center shrink-0
-  [box-shadow:0_4px_8px_0_rgba(0,0,0,0.2)] object-cover max-phablet:w-full
-  max-phablet:h-auto
-`;
-
-const Description = tw.div`
-  text-left pl-[10px] pt-[10px] w-[calc(50vw_-_3px)] ml-[3px] mb-[10px] h-auto text-[16px]
-  mt-[20px] [outline:none] shrink-0 rounded-[5px] [border:none] max-phablet:w-full
-`;
-
-const ArticleTitleButtonArea = tw.div`
-  w-[75vw] h-auto flex max-tablet:w-[85vw]
-`;
-
-const ArticleTitle = tw.div`
-  w-[50vw] h-auto text-[35px] font-semibold text-left mt-[20px] mb-[20px] [outline:none]
-  [border:none] flex items-center justify-between max-tablet:w-[55vw] max-phablet:w-full
-`;
-
-const EditingPart = tw.div`
-  w-[51vw] h-[600px] flex flex-col items-start gap-[5px] overflow-y-auto overflow-x-hidden
-  [&::-webkit-scrollbar-track]:[-webkit-box-shadow:transparent]
-  [&::-webkit-scrollbar-track]:rounded-[10px] [&::-webkit-scrollbar-track]:bg-transparent
-  [&::-webkit-scrollbar]:w-[6px] [&::-webkit-scrollbar]:bg-transparent
-  [&::-webkit-scrollbar-thumb]:rounded-[10px]
-  [&::-webkit-scrollbar-thumb]:[-webkit-box-shadow:transparent]
-  [&::-webkit-scrollbar-thumb]:bg-[#D3D3D3] max-tablet:w-[56vw] max-phablet:w-full
-`;
-
-const PlaceArea = tw.div`
-  w-full flex flex-col items-start
-`;
-
-const ScheduleSummaryPart = tw.div`
-  w-[20vw] h-auto flex flex-col gap-[15px] ml-[20px] pl-[10px] max-tablet:w-[25vw]
-  max-tablet:pl-[0px] max-tablet:ml-[0px] max-phablet:hidden
-`;
-
-const ScheduleSummaryDayAndPlacePart = tw.div`
-  flex w-[20vw] h-auto gap-[10px] items-start pl-[15px] max-tablet:w-[25vw]
-`;
-
-const ScheduleSummaryDayPart = tw.div`
-  w-[5vw] h-auto rounded-[2px] bg-[#729DC8] text-white [font-weight:550] gap-[10px]
-  cursor-pointer max-tablet:w-[7vw]
-`;
-
-const ScheduleSummaryPlacePart = tw.div`
-  w-[15vw] h-auto flex flex-col gap-[8px] cursor-pointer
-`;
-
-const SummaryPlaceTitle = tw.div`
-  font-medium text-[15px] text-left
-`;
-
-const DayTitle = tw.div`
-  flex items-center justify-center w-[70px] h-[30px] bg-[#296D98] rounded-[3px]
-  tracking-[2px] [font-weight:550] text-white
-`;
-
-const PlaceTitle = tw.div`
-  flex items-center [justify-content:left] w-auto h-[30px] pl-[10px] mb-[10px] font-semibold
-  text-[18px] tracking-[2px]
-`;
-
-const PlaceImg = tw.img`
-  w-full h-auto relative [box-shadow:0_4px_8px_0_rgba(0,0,0,0.2)] object-cover
-  max-phablet:w-[80vw] max-phablet:h-auto
-`;
-
-const ImgDisplayArea = tw.div`
-  flex w-[50vw] h-auto gap-[10px] ml-[10px] relative flex-wrap max-phablet:w-[80vw]
-`;
+/** Scrolls an article section into view below the fixed header. */
+function scrollToSection(id: string) {
+  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
 
 function ShowArticle() {
   const [shownArticle, updateShownArticle] = useImmer<Article | undefined>(undefined);
   const [liked, setLiked] = useState(false);
+  const { t } = useI18n();
   const user = useContext(UserContext);
   const navigate = useNavigate();
   const { search } = useLocation();
@@ -179,104 +84,144 @@ function ShowArticle() {
     }
   }
 
+  const published = shownArticle?.time
+    ? shownArticle.time.toDate().toISOString().split('T')[0]
+    : '';
+
   return (
     <>
       <HeaderComponent />
-      <PageWrapper>
-        <ArticleCoverImage />
-        <ArticlePageBelowPart>
-          <ArticleTitleButtonArea>
-            <ArticleTitle>
+      <article className="min-h-[100vh] bg-background pb-[80px]">
+        {/* Cover with the title over it */}
+        <header
+          className="relative flex h-[min(62vh,560px)] min-h-[360px] items-end bg-holo-wash bg-cover bg-center"
+          style={{ backgroundImage: `url(${shownArticle?.cover_img || defaultCover})` }}
+        >
+          <div className="absolute inset-[0] bg-gradient-to-t from-[var(--background)] via-black/30 to-black/40" />
+          <div className="relative mx-auto w-[min(1100px,calc(100%-32px))] pb-[36px] text-left">
+            <h1 className="m-0 max-w-[820px] font-display text-[clamp(30px,4.6vw,52px)] font-bold leading-[1.15] tracking-[-0.02em] text-foreground [text-shadow:0_2px_24px_var(--background)]">
               {shownArticle?.article_title}
-              <AddFavoriteIcon
+            </h1>
+            <div className="mt-[14px] flex flex-wrap items-center gap-[10px] text-[14px] font-medium text-foreground">
+              {shownArticle?.author && (
+                <span className="inline-flex items-center gap-[6px] rounded-full bg-glass px-[12px] py-[5px] backdrop-blur-md">
+                  <UserRound className="size-[15px] text-brand" />
+                  {shownArticle.author}
+                </span>
+              )}
+              {published && (
+                <span className="inline-flex items-center gap-[6px] rounded-full bg-glass px-[12px] py-[5px] backdrop-blur-md">
+                  <CalendarDays className="size-[15px] text-brand" />
+                  {published}
+                </span>
+              )}
+              <button
+                type="button"
                 onClick={() => handleFavorite()}
-                src={liked ? STAR?.FULL_STAR : STAR?.EMPTY_STAR}
-              />
-            </ArticleTitle>
-          </ArticleTitleButtonArea>
-          <ArticleEditPart>
-            <EditingPart>
-              <ArticleAuthorDate>
-                {shownArticle?.author}
-                {' '}
-                |
-                {' '}
-                {shownArticle?.time ? (new Date(shownArticle?.time?.toDate()))?.toISOString().split('T')[0] : ''}
-              </ArticleAuthorDate>
-              <ArticleCoverPhotoWrapper src={shownArticle?.cover_img
-                ? shownArticle?.cover_img : defaultCover}
-              />
-              <Description>{shownArticle?.summary}</Description>
-              {shownArticle ? shownArticle?.trip_days?.map((dayItem, dayIndex) => (
-                <Fragment key={`day-${dayIndex + 1}`}>
-                  <DayTitle
-                    key={`day-${dayIndex + 1}`}
-                    id={`day-${dayIndex + 1}`}
-                  >
-                    第
-                    {dayIndex + 1}
-                    天
-                  </DayTitle>
-                  <div key={`day-${dayIndex + 5}`}>
-                    {dayItem?.places?.map((placeItem, placeIndex) => (
-                      <PlaceArea key={`place-${dayIndex + 1}-${placeItem?.place_title}`} id={`place-${dayIndex + 1}-${placeIndex + 1}`}>
-                        <div style={{ display: 'flex' }}>
-                          <PlaceTitle>
-                            {placeItem?.place_title}
-                          </PlaceTitle>
+                aria-pressed={liked}
+                className={cn(
+                  'inline-flex items-center gap-[6px] rounded-full border-0 px-[14px] py-[6px] text-[14px] font-semibold cursor-pointer transition-all',
+                  liked ? 'bg-holo text-white shadow-glow' : 'bg-glass text-foreground backdrop-blur-md hover:shadow-glow',
+                )}
+              >
+                <Heart className={cn('size-[15px]', liked && 'fill-current')} />
+                {liked ? t('article.saved') : t('article.save')}
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <div className="mx-auto mt-[28px] grid w-[min(1100px,calc(100%-32px))] grid-cols-[minmax(0,1fr)_260px] gap-[48px] max-laptop:grid-cols-1">
+          <div className="min-w-0 text-left">
+            {shownArticle?.summary && (
+              <p className="m-0 mb-[32px] border-l-[3px] border-solid border-y-0 border-r-0 border-primary pl-[18px] text-[18px] leading-[1.8] text-foreground">
+                {shownArticle.summary}
+              </p>
+            )}
+            {shownArticle?.trip_days?.map((dayItem, dayIndex) => (
+              <section
+                key={`day-${dayIndex + 1}`}
+                id={`day-${dayIndex + 1}`}
+                className="mb-[40px] scroll-mt-[90px]"
+              >
+                <h2 className="m-0 mb-[18px] inline-flex items-center gap-[10px] font-display text-[24px] font-bold text-foreground">
+                  <span className="inline-flex h-[34px] min-w-[52px] items-center justify-center rounded-full bg-holo px-[12px] text-[14px] text-white">
+                    {`Day ${dayIndex + 1}`}
+                  </span>
+                </h2>
+                <div className="flex flex-col gap-[28px]">
+                  {dayItem?.places?.map((placeItem, placeIndex) => (
+                    <div
+                      key={`place-${dayIndex + 1}-${placeIndex + 1}`}
+                      id={`place-${dayIndex + 1}-${placeIndex + 1}`}
+                      className="scroll-mt-[90px]"
+                    >
+                      <h3 className="m-0 flex items-center gap-[8px] text-[20px] font-bold text-foreground">
+                        <MapPin className="size-[18px] shrink-0 text-accent" />
+                        {placeItem?.place_title}
+                      </h3>
+                      {placeItem?.place_imgs?.length > 0 && (
+                        <div
+                          className={cn(
+                            'mt-[14px] grid gap-[10px]',
+                            placeItem.place_imgs.length === 1 ? 'grid-cols-1' : 'grid-cols-2',
+                          )}
+                        >
+                          {placeItem.place_imgs.map((img) => (
+                            <img
+                              key={img}
+                              src={img}
+                              alt={placeItem.place_title}
+                              loading="lazy"
+                              className="aspect-[4/3] w-full rounded-[18px] object-cover shadow-card"
+                            />
+                          ))}
                         </div>
-                        <ImgDisplayArea>
-                          {shownArticle?.trip_days?.[dayIndex]
-                            ?.places?.[placeIndex]?.place_imgs?.map((item) => (
-                              <div key={`day${dayIndex + 1}place${placeIndex + 1}+${item}`} style={{ position: 'relative' }}>
-                                <PlaceImg src={item} alt="place-img" />
-                              </div>
-                            ))}
-                        </ImgDisplayArea>
-                        <Description>
-                          {placeItem?.place_description}
-                        </Description>
-                      </PlaceArea>
-                    ))}
-                  </div>
-                </Fragment>
-              )) : ''}
-            </EditingPart>
-            <ScheduleSummaryPart>
-              {shownArticle ? shownArticle?.trip_days?.map((dayItem, dayIndex) => (
-                <ScheduleSummaryDayAndPlacePart key={`${dayIndex + 10}place`}>
-                  <HashLink style={{ textDecoration: 'none' }} smooth to={{ pathname: '/article', search, hash: `day-${dayIndex + 1}` }}>
-                    <ScheduleSummaryDayPart>
-                      第
-                      {dayIndex + 1}
-                      天
-                    </ScheduleSummaryDayPart>
-                  </HashLink>
-                  <div
-                    style={{
-                      height: '20px', width: '2px', backgroundColor: 'black', marginTop: '2px',
-                    }}
-                  />
-                  <ScheduleSummaryPlacePart>
-                    {dayItem?.places ? dayItem?.places.map((placeItem, placeIndex) => (
-                      <HashLink
-                        key={`${placeItem?.place_title}`}
-                        style={{ textDecoration: 'none', color: 'black' }}
-                        smooth
-                        to={{ pathname: '/article', search, hash: `place-${dayIndex + 1}-${placeIndex + 1}` }}
+                      )}
+                      {placeItem?.place_description && (
+                        <p className="m-0 mt-[12px] whitespace-pre-line text-[16px] leading-[1.85] text-foreground">
+                          {placeItem.place_description}
+                        </p>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </section>
+            ))}
+          </div>
+
+          {/* Itinerary table of contents; stays in view while the page scrolls. */}
+          <nav className="sticky top-[84px] h-fit max-h-[calc(100vh-110px)] overflow-y-auto rounded-[20px] bg-card p-[18px] text-left shadow-card outline outline-border max-laptop:hidden">
+            <p className="m-0 mb-[12px] text-[12px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+              Itinerary
+            </p>
+            {shownArticle?.trip_days?.map((dayItem, dayIndex) => (
+              <div key={`toc-${dayIndex + 1}`} className="mb-[14px]">
+                <button
+                  type="button"
+                  onClick={() => scrollToSection(`day-${dayIndex + 1}`)}
+                  className="border-0 bg-transparent p-0 text-[14px] font-bold text-brand cursor-pointer"
+                >
+                  {`Day ${dayIndex + 1}`}
+                </button>
+                <ol className="m-0 mt-[6px] list-none border-l-[2px] border-solid border-y-0 border-r-0 border-border p-0 pl-[12px]">
+                  {dayItem?.places?.map((placeItem, placeIndex) => (
+                    <li key={`toc-${dayIndex + 1}-${placeIndex + 1}`}>
+                      <button
+                        type="button"
+                        onClick={() => scrollToSection(`place-${dayIndex + 1}-${placeIndex + 1}`)}
+                        className="w-full truncate border-0 bg-transparent py-[4px] text-left text-[14px] text-muted-foreground cursor-pointer hover:text-foreground"
                       >
-                        <SummaryPlaceTitle>
-                          {placeItem.place_title ? placeItem.place_title : '沒有景點唷'}
-                        </SummaryPlaceTitle>
-                      </HashLink>
-                    )) : ''}
-                  </ScheduleSummaryPlacePart>
-                </ScheduleSummaryDayAndPlacePart>
-              )) : ''}
-            </ScheduleSummaryPart>
-          </ArticleEditPart>
-        </ArticlePageBelowPart>
-      </PageWrapper>
+                        {placeItem.place_title || '—'}
+                      </button>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            ))}
+          </nav>
+        </div>
+      </article>
     </>
   );
 }
