@@ -380,6 +380,10 @@ const zhTW = {
   'planner.nearbyHint': '先搜尋並加入第一個景點，這裡就會推薦附近的好去處。',
   'planner.done': '完成',
   'planner.clearSearch': '清除搜尋',
+  'guides.cities': '{count} 個城市',
+  'guides.travelledBy': '{name} 親身走過',
+  'guides.travelled': '親身走過的路線',
+  'guides.travelledOn': '{date} 親身走過',
 };
 
 export type MessageKey = keyof typeof zhTW;
@@ -764,6 +768,10 @@ const en: Messages = {
   'planner.nearbyHint': 'Add your first stop and nearby ideas will show up here.',
   'planner.done': 'Done',
   'planner.clearSearch': 'Clear search',
+  'guides.cities': '{count} cities',
+  'guides.travelledBy': 'Travelled by {name}',
+  'guides.travelled': 'A route the author travelled',
+  'guides.travelledOn': 'Travelled {date}',
 };
 
 const ja: Messages = {
@@ -1145,6 +1153,10 @@ const ja: Messages = {
   'planner.nearbyHint': '最初のスポットを追加すると、近くのおすすめが表示されます。',
   'planner.done': '完了',
   'planner.clearSearch': '検索をクリア',
+  'guides.cities': '{count} 都市',
+  'guides.travelledBy': '{name} が実際に旅したルート',
+  'guides.travelled': '作者が実際に旅したルート',
+  'guides.travelledOn': '{date} に実際に旅しました',
 };
 
 export const LOCALES = ['zh-TW', 'en', 'ja'] as const;

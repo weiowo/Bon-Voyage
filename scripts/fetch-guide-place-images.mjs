@@ -8,7 +8,8 @@ import { readFileSync, writeFileSync } from 'node:fs';
 const DATA = new URL('../src/data/', import.meta.url);
 const OUT = new URL('guide-place-images.json', DATA);
 const text = readFileSync(new URL('guides.ts', DATA), 'utf8');
-const queries = [...new Set([...text.matchAll(/query: '([^']+)'/g)].map((m) => m[1]))];
+// Queries are single-quoted, or double-quoted when they contain an apostrophe.
+const queries = [...new Set([...text.matchAll(/query: (['"])(.+?)\1/g)].map((m) => m[2]))];
 
 // Admin-area articles and logos tend to lead with a map, flag or coat of arms.
 const BAD_IMAGE = /coat|arms|flag|map|locator|location|logo|seal|emblem|wappen|\.svg|\.png/i;
@@ -29,12 +30,34 @@ const OVERRIDES = {
   'Voss Norway': 'Vossevangen',
   'Vatnajökull ice cave': 'Vatnajökull',
   'Göreme Open Air Museum': 'commons:Göreme Open Air Museum',
-  'Paşabağ': 'commons:Paşabağ Cappadocia',
+  Paşabağ: 'commons:Paşabağ Cappadocia',
   'Bygdøy Oslo': 'commons:Bygdøy Oslo',
   'Oslo Opera House': 'Oslo Opera House',
   Reynisfjara: 'Reynisfjara',
   'Sannenzaka Kyoto': 'commons:Sannenzaka Kyoto',
   'Porto Airport': 'commons:Porto Airport terminal',
+  // Nordic 13-day guide
+  'Hans Christian Andersen statue City Hall Square Copenhagen': 'Copenhagen City Hall',
+  'Hart Bageri Gammel Mønt Copenhagen': 'commons:kanelsnegl',
+  'DØP Amagertorv Copenhagen': 'commons:pølsevogn Copenhagen',
+  'Barcode Street Food Oslo': 'commons:Barcode Bjørvika Oslo',
+  'WayNor Lille Grensen 7 Oslo': 'commons:Karl Johans gate Oslo',
+  'Holeveien utsikt Krokkleiva': 'commons:Tyrifjorden view Krokkleiva',
+  'Bergen Fish Market': 'commons:Fisketorget Bergen',
+  'Kappeli Helsinki': 'commons:Kappeli Esplanadi Helsinki',
+  'Helsinki Cathedral': 'commons:Helsinki Cathedral Senate Square',
+  'Santa Claus Office Rovaniemi': 'commons:Santa Claus Village Rovaniemi',
+  'Santa Claus Reindeer Rovaniemi': 'Reindeer',
+  'Glass Resort Rovaniemi': 'commons:aurora borealis Rovaniemi',
+  "Santa's Salmon Place Rovaniemi": 'commons:loimulohi',
+  'Meatballs for the People Stockholm': 'commons:Swedish meatballs lingonberry',
+  'IKEA City Gallerian Stockholm': 'commons:Gallerian Hamngatan Stockholm',
+  'Fish and chips Paddington London': 'commons:fish and chips plate',
+  'Tower Bridge': 'Tower Bridge',
+  'Shake Shack Argyll Street London': 'commons:Oxford Circus',
+  "Platform 9¾ King's Cross": 'commons:Platform 9 3/4 trolley',
+  "King's Cross St Pancras London": "commons:King's Cross station concourse",
+  "Maiden's Tower": "commons:Maiden's Tower Istanbul",
 };
 
 let result = {};
@@ -50,9 +73,11 @@ const sleep = (ms) => new Promise((r) => { setTimeout(r, ms); });
 /** GET JSON from a Wikimedia API, backing off while rate limited. */
 async function getJson(url) {
   for (let attempt = 0; attempt < 5; attempt += 1) {
-    const res = await fetch(url, { headers: { 'User-Agent': 'bon-voyage-dev/1.0 (image lookup script)' } });
-    const body = await res.text();
-    if (res.ok && body.startsWith('{')) return JSON.parse(body);
+    try {
+      const res = await fetch(url, { headers: { 'User-Agent': 'bon-voyage-dev/1.0 (image lookup script)' } });
+      const body = await res.text();
+      if (res.ok && body.startsWith('{')) return JSON.parse(body);
+    } catch { /* network hiccup: back off and retry */ }
     await sleep(3000 * (attempt + 1));
   }
   return {};
@@ -60,8 +85,15 @@ async function getJson(url) {
 
 async function commons(search) {
   const params = new URLSearchParams({
-    action: 'query', generator: 'search', gsrsearch: `${search} filetype:bitmap`, gsrnamespace: '6',
-    gsrlimit: '8', prop: 'imageinfo', iiprop: 'url', iiurlwidth: '640', format: 'json',
+    action: 'query',
+    generator: 'search',
+    gsrsearch: `${search} filetype:bitmap`,
+    gsrnamespace: '6',
+    gsrlimit: '8',
+    prop: 'imageinfo',
+    iiprop: 'url',
+    iiurlwidth: '640',
+    format: 'json',
   });
   const data = await getJson(`https://commons.wikimedia.org/w/api.php?${params}`);
   const pages = Object.values(data.query?.pages ?? {})
@@ -74,11 +106,22 @@ async function lookup(query) {
   if (OVERRIDES[query]?.startsWith('commons:')) return commons(OVERRIDES[query].slice(8));
   const exact = OVERRIDES[query];
   const params = new URLSearchParams(exact ? {
-    action: 'query', titles: exact, redirects: '1',
-    prop: 'pageimages', piprop: 'thumbnail', pithumbsize: '640', format: 'json',
+    action: 'query',
+    titles: exact,
+    redirects: '1',
+    prop: 'pageimages',
+    piprop: 'thumbnail',
+    pithumbsize: '640',
+    format: 'json',
   } : {
-    action: 'query', generator: 'search', gsrsearch: query, gsrlimit: '5',
-    prop: 'pageimages', piprop: 'thumbnail', pithumbsize: '640', format: 'json',
+    action: 'query',
+    generator: 'search',
+    gsrsearch: query,
+    gsrlimit: '5',
+    prop: 'pageimages',
+    piprop: 'thumbnail',
+    pithumbsize: '640',
+    format: 'json',
   });
   const data = await getJson(`https://en.wikipedia.org/w/api.php?${params}`);
   const pages = Object.values(data.query?.pages ?? {})

@@ -1,5 +1,5 @@
 import React from 'react';
-import { CalendarDays, Sun } from 'lucide-react';
+import { CalendarDays, Footprints, Sun } from 'lucide-react';
 import { Link } from '@/lib/router';
 import { useI18n } from '@/lib/i18n';
 import wikiImage from '@/data/wiki';
@@ -37,10 +37,14 @@ export default function GuideCard({ guide }: { guide: Guide }) {
           </span>
           <span className="inline-flex items-center gap-[4px] rounded-full bg-white/15 px-[10px] py-[4px] backdrop-blur-md">
             <CalendarDays className="size-[13px]" />
-            {guide.route.length}
-            {' '}
-            cities
+            {t('guides.cities', { count: guide.route.length })}
           </span>
+          {guide.author && (
+            <span className="inline-flex items-center gap-[4px] rounded-full bg-holo px-[10px] py-[4px] font-semibold">
+              <Footprints className="size-[13px]" />
+              {t('guides.travelledBy', { name: guide.author })}
+            </span>
+          )}
         </div>
       </div>
     </Link>

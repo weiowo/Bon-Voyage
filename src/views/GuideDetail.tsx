@@ -1,8 +1,8 @@
 import React, { useContext, useState } from 'react';
 import { addDays, format } from 'date-fns';
 import {
-  ArrowLeft, ArrowRight, CalendarDays, Clock, Gauge, Lightbulb, Loader2, MapPin, Sparkles, Sun,
-  Wallet,
+  ArrowLeft, ArrowRight, CalendarDays, Clock, Footprints, Gauge, Lightbulb, Loader2, MapPin,
+  Sparkles, Sun, Wallet,
 } from 'lucide-react';
 import { toast } from '@/components/ui/sonner';
 import { Link, useLocation, useNavigate } from '@/lib/router';
@@ -10,6 +10,7 @@ import { cn } from '@/lib/utils';
 import { useI18n } from '@/lib/i18n';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { Calendar } from '@/components/ui/calendar';
+import Avatar from '@/components/ui/avatar';
 import {
   Dialog, DialogContent, DialogDescription, DialogTitle,
 } from '@/components/ui/dialog';
@@ -175,6 +176,20 @@ export default function GuideDetail() {
               {guide.title}
             </h1>
             <p className="m-0 mt-[10px] text-[18px] font-medium text-foreground">{guide.subtitle}</p>
+            {guide.author && (
+              <div className="mt-[14px] flex items-center gap-[10px] text-foreground">
+                <Avatar name={guide.author} decorative className="h-[36px] w-[36px] ring-2 ring-white/70" />
+                <div className="text-left leading-tight">
+                  <p className="m-0 text-[14px] font-bold">{guide.author}</p>
+                  <p className="m-0 mt-[2px] inline-flex items-center gap-[4px] text-[12px] font-semibold text-brand">
+                    <Footprints className="size-[13px]" />
+                    {guide.travelledOn
+                      ? t('guides.travelledOn', { date: guide.travelledOn })
+                      : t('guides.travelled')}
+                  </p>
+                </div>
+              </div>
+            )}
             <div className="mt-[16px] flex flex-wrap gap-[8px]">
               {guide.tags.map((tag) => (
                 <span key={tag} className="rounded-full bg-glass px-[12px] py-[5px] text-[13px] font-semibold text-foreground backdrop-blur-md">{`#${tag}`}</span>

@@ -12,7 +12,9 @@ const TAGS = [...new Set(GUIDES.flatMap((guide) => guide.tags))];
 export default function Guides() {
   const { t } = useI18n();
   const [tag, setTag] = useState<string>();
-  const shown = tag ? GUIDES.filter((guide) => guide.tags.includes(tag)) : GUIDES;
+  const filtered = tag ? GUIDES.filter((guide) => guide.tags.includes(tag)) : GUIDES;
+  // Guides from a trip the author actually took come first.
+  const shown = [...filtered].sort((a, b) => Number(Boolean(b.author)) - Number(Boolean(a.author)));
 
   const chip = (active: boolean) => cn(
     'h-[36px] rounded-full border border-solid px-[16px] text-[14px] font-semibold cursor-pointer transition-all',
