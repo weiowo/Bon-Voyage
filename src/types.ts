@@ -7,6 +7,8 @@ export interface SchedulePlace {
   place_address: string;
   stay_time: number | string;
   place_id?: string;
+  /** Local-only key for drag and drop; stripped before saving. */
+  localKey?: string;
 }
 
 export interface TripDay<P = SchedulePlace> {

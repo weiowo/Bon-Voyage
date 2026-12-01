@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import Swal from 'sweetalert2';
 import tw from '@/lib/tw';
 import { postAi } from '../../lib/ai-client';
+import { useI18n } from '../../lib/i18n';
 import type { Recommendation, RecommendCandidate } from '../../lib/ai-schemas';
 import type { Schedule, SchedulePlace } from '../../types';
 import PLACE_PHOTO from '../../constants/place.photo';
@@ -11,12 +12,12 @@ const Wrapper = tw.div`
 `;
 
 const RecommendButton = tw.button`
-  h-[34px] px-[16px] rounded-[17px] [border:2px_solid_#226788] bg-white text-[#226788]
+  h-[34px] px-[16px] rounded-[17px] [border:2px_solid_var(--brand)] bg-card text-brand
   font-semibold text-[14px] cursor-pointer disabled:opacity-60 disabled:cursor-wait
 `;
 
 const PickCard = tw.div`
-  w-full flex gap-[12px] items-center rounded-[12px] [border:1.5px_solid_#63B5DC] bg-[#F4FAFE]
+  w-full flex gap-[12px] items-center rounded-[12px] [border:1.5px_solid_var(--brand)] bg-muted
   p-[10px]
 `;
 
@@ -29,15 +30,15 @@ const PickBody = tw.div`
 `;
 
 const PickTitle = tw.div`
-  font-semibold text-[15px] text-[#226788]
+  font-semibold text-[15px] text-brand
 `;
 
 const PickReason = tw.div`
-  text-[13px] text-[#555]
+  text-[13px] text-muted-foreground
 `;
 
 const AddButton = tw.button`
-  h-[30px] px-[12px] bg-[#63B5DC] rounded-[8px] [border:none] font-semibold text-white
+  h-[30px] px-[12px] bg-primary rounded-[8px] [border:none] font-semibold text-white
   text-[13px] cursor-pointer shrink-0
 `;
 
@@ -96,6 +97,7 @@ function AiRecommend({
 }: AiRecommendProps) {
   const [loading, setLoading] = useState(false);
   const [picks, setPicks] = useState<Pick[]>([]);
+  const { t } = useI18n();
 
   // Suggestions are for one day; drop them when the user switches days.
   useEffect(() => { setPicks([]); }, [dayIndex]);
@@ -169,7 +171,7 @@ function AiRecommend({
   return (
     <Wrapper>
       <RecommendButton type="button" disabled={loading} onClick={() => recommend()}>
-        {loading ? 'AI 思考中…' : '✨ AI 推薦下一站'}
+        {loading ? t('ai.thinking') : `✨ ${t('ai.recommend')}`}
       </RecommendButton>
       {picks.map((pick, index) => (
         <PickCard key={pick.place.place_id}>
@@ -183,13 +185,13 @@ function AiRecommend({
               {pick.place.rating ? ` ★${pick.place.rating}` : ''}
             </PickTitle>
             <PickReason>{pick.reason}</PickReason>
-            <PickReason>{`建議停留 ${pick.stayTime} 分鐘`}</PickReason>
+            <PickReason>{t('ai.stay', { minutes: pick.stayTime })}</PickReason>
           </PickBody>
-          <AddButton type="button" onClick={() => add(pick)}>加入</AddButton>
+          <AddButton type="button" onClick={() => add(pick)}>{t('ai.add')}</AddButton>
         </PickCard>
       ))}
       {picks.length > 0 && (
-        <DismissButton type="button" onClick={() => setPicks([])}>收起推薦</DismissButton>
+        <DismissButton type="button" onClick={() => setPicks([])}>{t('ai.dismiss')}</DismissButton>
       )}
     </Wrapper>
   );
