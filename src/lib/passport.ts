@@ -23,13 +23,25 @@ export interface PassportEntry {
 
 const today = () => format(new Date(), 'yyyy-MM-dd');
 
-/** Up to three stops spread across the trip, so multi-country trips are caught. */
+/** Bump when the sampling changes, so trips classified the old way are checked again. */
+const INFERENCE_VERSION = 2;
+const MAX_LOOKUPS = 20;
+
+/**
+ * One stop from each day (the middle one), so a trip through several
+ * countries gets all of them; at most MAX_LOOKUPS geocodes per trip.
+ */
 function sampleStops(schedule: Schedule): SchedulePlace[] {
-  const stops = schedule.trip_days.flatMap((day) => day.places)
-    .filter((p) => p.place_id || p.place_address);
-  if (stops.length <= 3) return stops;
-  return [stops[0], stops[Math.floor(stops.length / 2)], stops[stops.length - 1]];
+  const perDay = schedule.trip_days
+    .map((day) => day.places.filter((p) => p.place_id || p.place_address))
+    .filter((stops) => stops.length > 0)
+    .map((stops) => stops[Math.floor(stops.length / 2)]);
+  if (perDay.length <= MAX_LOOKUPS) return perDay;
+  const step = perDay.length / MAX_LOOKUPS;
+  return Array.from({ length: MAX_LOOKUPS }, (_, i) => perDay[Math.floor(i * step)]);
 }
+
+const needsInference = (s: Schedule) => !s.country_codes || s.country_codes_v !== INFERENCE_VERSION;
 
 async function countryOf(geocoder: google.maps.Geocoder, place: SchedulePlace) {
   try {
@@ -59,7 +71,9 @@ export function usePassport(mapsLoaded: boolean) {
   const finished = useMemo(
     () => (schedules ?? [])
       .filter((s) => s.end_date && s.end_date < today())
-      .map((s) => (inferred[s.schedule_id] ? { ...s, country_codes: inferred[s.schedule_id] } : s)),
+      .map((s) => (inferred[s.schedule_id]
+        ? { ...s, country_codes: inferred[s.schedule_id], country_codes_v: INFERENCE_VERSION }
+        : s)),
     [schedules, inferred],
   );
 
@@ -67,14 +81,16 @@ export function usePassport(mapsLoaded: boolean) {
     if (!mapsLoaded || typeof google === 'undefined') return;
     const geocoder = new google.maps.Geocoder();
     finished
-      .filter((s) => !s.country_codes && !inFlight.current.has(s.schedule_id))
+      .filter((s) => needsInference(s) && !inFlight.current.has(s.schedule_id))
       .forEach(async (schedule) => {
         inFlight.current.add(schedule.schedule_id);
         const codes = await Promise.all(sampleStops(schedule).map((p) => countryOf(geocoder, p)));
         const unique = [...new Set(codes.filter((c): c is string => Boolean(c)))];
         setInferred((prev) => ({ ...prev, [schedule.schedule_id]: unique }));
         // Saved even when empty so the trip is not geocoded again.
-        await updateDoc(doc(db, 'schedules', schedule.schedule_id), { country_codes: unique })
+        await updateDoc(doc(db, 'schedules', schedule.schedule_id), {
+          country_codes: unique, country_codes_v: INFERENCE_VERSION,
+        })
           .catch(() => {});
       });
   }, [finished, mapsLoaded]);
@@ -113,7 +129,7 @@ export function usePassport(mapsLoaded: boolean) {
     await updateDoc(doc(db, 'users', user.uid), { passport_stamps: arrayRemove(stamp) });
   }
 
-  const pendingTrips = finished.filter((s) => !s.country_codes).length;
+  const pendingTrips = finished.filter((s) => needsInference(s)).length;
 
   return {
     entries, finishedTrips: finished.length, pendingTrips, profile, addStamp, removeStamp,

@@ -187,6 +187,22 @@ function Profile() {
               ]}
             />
           </div>
+          <label htmlFor="show-on-guides" className="flex cursor-pointer items-start gap-[12px]">
+            <input
+              id="show-on-guides"
+              type="checkbox"
+              checked={Boolean(profile?.show_on_guides)}
+              onChange={(e) => {
+                if (!user.uid) return;
+                updateDoc(doc(db, 'users', user.uid), { show_on_guides: e.target.checked });
+              }}
+              className="mt-[3px] size-[18px] shrink-0 cursor-pointer accent-[var(--primary)]"
+            />
+            <span>
+              <span className="block text-[14px] font-semibold text-foreground">{t('profile.showOnGuides')}</span>
+              <span className="mt-[2px] block text-[13px] leading-[1.6] text-muted-foreground">{t('profile.showOnGuidesHint')}</span>
+            </span>
+          </label>
           <Button
             variant="outline"
             className="mt-auto w-fit"

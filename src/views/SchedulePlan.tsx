@@ -4,7 +4,9 @@ import {
 import React, {
   useEffect, useState, useRef, useCallback,
 } from 'react';
-import { ArrowLeft, Check, Plus } from 'lucide-react';
+import {
+  ArrowLeft, ArrowRight, BookOpen, Check, Plus,
+} from 'lucide-react';
 import { toast } from '@/components/ui/sonner';
 import {
   doc, getDoc, updateDoc, onSnapshot,
@@ -21,6 +23,7 @@ import ItineraryEditor from '../components/Schedule/ItineraryEditor';
 import AiRecommend from '../components/Schedule/AiRecommend';
 import AddPlaceDialog from '../components/Schedule/AddPlaceDialog';
 import { useAiAccess } from '../lib/ai-client';
+import { findGuide } from '../data/guides';
 import { useI18n } from '../lib/i18n';
 import type {
   RouteInfo, Schedule, SchedulePlace, TripDay,
@@ -259,6 +262,18 @@ function SchedulePlan() {
                 {t('planner.save')}
               </button>
             </div>
+            {scheduleData?.guide_id && findGuide(scheduleData.guide_id) && (
+              <Link
+                to={`/guide?id=${scheduleData.guide_id}`}
+                className="mt-[10px] flex items-center gap-[8px] rounded-[12px] bg-primary/10 px-[12px] py-[8px] text-[13px] font-semibold text-brand [text-decoration:none] hover:bg-primary/15"
+              >
+                <BookOpen className="size-[15px] shrink-0" />
+                <span className="min-w-0 flex-1 truncate text-left">
+                  {t('planner.fromGuide', { title: findGuide(scheduleData.guide_id)!.title })}
+                </span>
+                <ArrowRight className="size-[14px] shrink-0" />
+              </Link>
+            )}
           </div>
           {scheduleData && (
             <div className="w-full">

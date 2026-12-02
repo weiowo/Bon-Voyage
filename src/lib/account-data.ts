@@ -40,9 +40,11 @@ export function useMySchedules() {
  * list. Returns the new schedule ID.
  */
 export async function createSchedule({
-  uid, title, embarkDate, endDate, tripDays,
+  uid, title, embarkDate, endDate, tripDays, guideId,
 }: {
   uid: string; title: string; embarkDate: string; endDate: string; tripDays: TripDay[];
+  /** Set when the trip records a guide's route the user already travelled. */
+  guideId?: string;
 }): Promise<string> {
   const scheduleRef = doc(collection(db, 'schedules'));
   await setDoc(scheduleRef, {
@@ -54,6 +56,7 @@ export async function createSchedule({
     trip_days: tripDays,
     members: [uid],
     deleted: false,
+    ...(guideId ? { guide_id: guideId } : {}),
   });
   const chatRef = doc(collection(db, 'chat_rooms'));
   await setDoc(chatRef, {

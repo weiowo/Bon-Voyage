@@ -42,6 +42,8 @@ export interface Guide {
   author?: string;
   /** When the author travelled this route, e.g. "2026 年 10 月". */
   travelledOn?: string;
+  /** The real trip (schedule id) this guide was written from; its members travelled it. */
+  tripId?: string;
   /** Wikipedia article titles for the cover and gallery photos. */
   cover: string;
   gallery: string[];

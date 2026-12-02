@@ -385,6 +385,17 @@ const zhTW = {
   'guides.openMaps': 'Google 地圖',
   'guides.stayHotel': '今晚住宿',
   'guides.stayOnboard': '今晚在車船上過夜',
+  'guides.modePlan': '規劃新旅程',
+  'guides.modeRecord': '我走過這趟',
+  'guides.recordTitle': '記錄你走過的「{title}」',
+  'guides.recordBody': '選擇出發日期，會在「我的行程」建立一趟已完成的旅程，旅行護照也會自動蓋章。',
+  'guides.recordCreate': '記錄這趟旅程',
+  'guides.recorded': '已記錄到你的行程！',
+  'guides.companions': '{count} 位旅伴一起走過',
+  'guides.openMyTrip': '打開我的這趟行程',
+  'planner.fromGuide': '這趟已整理成攻略：{title}',
+  'profile.showOnGuides': '在攻略上顯示我',
+  'profile.showOnGuidesHint': '如果你參加的行程被整理成攻略，攻略頁會顯示你的頭像和名字。沒打開時只算進人數。',
 };
 
 export type MessageKey = keyof typeof zhTW;
@@ -774,6 +785,17 @@ const en: Messages = {
   'guides.openMaps': 'Google Maps',
   'guides.stayHotel': 'Tonight’s stay',
   'guides.stayOnboard': 'Overnight on board',
+  'guides.modePlan': 'Plan a new trip',
+  'guides.modeRecord': 'I took this trip',
+  'guides.recordTitle': 'Record your trip: {title}',
+  'guides.recordBody': 'Pick the day you left. A finished trip is added to My trips and your passport gets stamped.',
+  'guides.recordCreate': 'Record this trip',
+  'guides.recorded': 'Added to your trips!',
+  'guides.companions': 'Travelled by {count} people',
+  'guides.openMyTrip': 'Open my trip',
+  'planner.fromGuide': 'Written up as a guide: {title}',
+  'profile.showOnGuides': 'Show me on guides',
+  'profile.showOnGuidesHint': 'When a trip you were on becomes a guide, show your photo and name on it. Otherwise you only count towards the number of travellers.',
 };
 
 const ja: Messages = {
@@ -1160,6 +1182,17 @@ const ja: Messages = {
   'guides.openMaps': 'Google マップ',
   'guides.stayHotel': '今夜の宿',
   'guides.stayOnboard': '今夜は車中・船中泊',
+  'guides.modePlan': '新しく計画',
+  'guides.modeRecord': 'この旅に行った',
+  'guides.recordTitle': '「{title}」の旅を記録',
+  'guides.recordBody': '出発日を選ぶと、完了した旅が「マイ旅程」に追加され、パスポートにスタンプが押されます。',
+  'guides.recordCreate': 'この旅を記録',
+  'guides.recorded': '旅程に記録しました！',
+  'guides.companions': '{count} 人で旅しました',
+  'guides.openMyTrip': '自分の旅程を開く',
+  'planner.fromGuide': 'ガイドになりました：{title}',
+  'profile.showOnGuides': 'ガイドに自分を表示',
+  'profile.showOnGuidesHint': '参加した旅がガイドになったとき、写真と名前を表示します。オフの場合は人数にだけ含まれます。',
 };
 
 export const LOCALES = ['zh-TW', 'en', 'ja'] as const;

@@ -29,6 +29,10 @@ export interface Schedule {
   deleted: boolean;
   /** ISO alpha-2 codes of countries the trip visits; filled in once by the passport page. */
   country_codes?: string[];
+  /** Which version of the country inference filled country_codes. */
+  country_codes_v?: number;
+  /** The guide this trip was written up as, or recorded from. */
+  guide_id?: string;
 }
 
 export interface ArticlePlace {
@@ -65,6 +69,8 @@ export interface UserProfile {
   loved_article_ids: string[];
   /** Countries the user added to their passport by hand. */
   passport_stamps?: PassportStamp[];
+  /** Whether guides from trips they were on may show their photo and name. */
+  show_on_guides?: boolean;
 }
 
 export interface PassportStamp {
