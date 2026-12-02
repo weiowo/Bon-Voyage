@@ -1,5 +1,16 @@
 import type { NextConfig } from 'next';
 
+// NEXT_PUBLIC_* values are baked into the client bundle at build time. If the
+// Maps key is missing, the site still builds but every map loads without a key
+// ("For development purposes only", REQUEST_DENIED). Fail production builds
+// on Vercel instead of shipping that.
+if (process.env.VERCEL_ENV === 'production' && !process.env.NEXT_PUBLIC_GOOGLE_API_KEY) {
+  throw new Error(
+    'NEXT_PUBLIC_GOOGLE_API_KEY is not set for this Vercel production build. '
+    + 'Add it under Project Settings → Environment Variables (Production), then redeploy.',
+  );
+}
+
 const nextConfig: NextConfig = {
   async headers() {
     return [
