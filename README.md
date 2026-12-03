@@ -1,137 +1,152 @@
-# Bon Voyage <img align="center" width="35px" src="./public/suitcase-2.png"/>
+# Bon Voyage <img align="center" width="35px" src="./public/icons/icon-192.png"/>
 
-
-> #### A World Exploring and Trip Planning Website           
+> #### Explore the world, plan trips together, and collect stamps in your travel passport.
 >
-> <img align="center" width="25px" src="./public/images/travel.webp"/>  Fun fact: `"Bon Voyage!"` means "Have a nice trip!" in French.
+> 探索世界、和旅伴一起規劃行程、把去過的國家蓋進旅行護照。
+> <br/>Fun fact: `"Bon Voyage!"` means "Have a nice trip!" in French.
 
-  - [Motivation](#motivation)
-  - [Embark Now!](#embark-now)
-  - [Development skills and utilized tools](#developed-with--and)
-  - [Features](#features)
-      - [`Create your travel schedules`<br/>](#create-your-travel-schedules)
-      - [`Add friends to schedules and chat with them.`](#add-friends-to-schedules-and-chat-with-them)
-      - [`Adjust schedule detail`](#adjust-schedule-detail)
-      - [`Search travel destinations`](#search-travel-destinations)
-      - [`Search places by different categories`](#search-places-by-different-categories)
-      - [`Edit & publish travel blogs`](#edit--publish-travel-blogs)
-      - [`Discover travel blogs written by others`](#discover-travel-blogs-written-by-others)
-      - [`Virtual Reality`](#virtual-reality)
-      - [`Add to favorite`](#add-to-favorite)
-  - [Contact](#contact)
+<p align="center">
+  <img src="./readme_assets/v2/hero.gif" alt="A plane flies across the screen and the globe hero appears" width="720"/>
+</p>
+
+**Try it: [bon-voyage-virid.vercel.app](https://bon-voyage-virid.vercel.app/)**
+
+- Demo account: `traveler@gmail.com` / `travelergogo123` (or "Use the demo account" in the sign-in dialog). AI features are enabled for this account.
+- Works in 繁體中文, English and 日本語, in light and dark mode, and can be installed as an app.
+
+## Contents
+
+- [Motivation](#motivation)
+- [Features](#features)
+  - [Explore an interactive globe](#explore-an-interactive-globe)
+  - [Curated trip guides](#curated-trip-guides)
+  - [Plan a trip](#plan-a-trip)
+  - [Travel together](#travel-together)
+  - [My travel passport](#my-travel-passport)
+  - [Travel stories](#travel-stories)
+  - [360° VR](#360-vr)
+  - [Sign in, languages, themes and PWA](#sign-in-languages-themes-and-pwa)
+  - [On your phone](#on-your-phone)
+- [Built with](#built-with)
+- [Run locally](#run-locally)
+- [Project structure](#project-structure)
+- [Contact](#contact)
 
 ## Motivation
 
-"Life is a journey, not a destination", so goes the saying. Scheduling a new trip from tourist-attraction searching to arrange travel itineary is always pretty time-consuming. Not to mention writing travel blogs on recalling places been to. "Bon Voyage" aims to integrate all these features and give users a wonderful user experiences before and after a trip!
+"Life is a journey, not a destination", so goes the saying. Planning a trip, from finding places to arranging each day, takes time, and so does writing about it afterwards. Bon Voyage puts it all in one place: ideas before the trip, a shared plan during it, and a passport and stories after it.
 
-## Embark Now!
+## Features
 
-Let's unfold a wonderful trip : **[Bon Voyage](https://bonvoyage-f5e7d.web.app/)**
-<br/>
+### Explore an interactive globe
 
-##### <em>- Account for experiencing: traveler@gmail.com ; Password: travelergogo123  </em>
+Drag to spin, scroll or pinch to zoom. Click a country to see its capital, search its cities, or start planning a trip there.
 
-##### <em>- Reminder: For a more thorough user experience, please allow location access and sign in / up.</em>
+![Country panel on the globe](./readme_assets/v2/country.webp)
 
-## Developed with <img align="center" width="24px" src="./readme_assets/heart.png"/> and
+### Curated trip guides
 
-- Front-End Fundamentals
-  - Next.js (App Router) / React 19 / React Hooks
-  - TypeScript
-  - Tailwind CSS v4 / CSS Keyframes
-  - Google Maps API Services: Places API (Place Detail, Nearby Search), Direction, Distance, Geocoding API.
-  - Web onDrag / onDrop API
-- Firebase Services
-  - Authentication
-  - Firestore Database
-  - Cloud Storage
-- Hosting: Vercel
-- Packages
-  - immer
-  - useImmer
-  - @react-google-maps/api
-  - use-places-autocomplete
-  - swiper.js
-  - react-datepicker
-- Other
-  - Tool: ESLint
-  - Version Control: Git / GitHub
-  - CI: GitHub Actions (type check, lint, build)
+Hand-written, day-by-day routes with a photo for every stop, how long to stay, practical notes, where each night is spent and a Google Maps link for every place. Apply a guide to your own trips in one click, or record it as a trip you already took.
 
-### Run locally
+![Guide list](./readme_assets/v2/guides.webp)
+
+![A guide day with stops and tonight's stay](./readme_assets/v2/guide-day.webp)
+
+### Plan a trip
+
+- **New trip**: pick dates on a calendar (departure, then return) with quick picks for weekends and 3/5/7 days, or let **AI plan the whole itinerary** from a destination, interests and pace.
+- **Planner**: drag stops between days, see the route, distance and drive time for each day on the map, and ask **AI for the next stop** nearby.
+- **Add stops** from Google Places search, attractions near the day's last stop, or your favourites.
+
+![New trip page](./readme_assets/v2/new-trip.webp)
+
+![Planner with route map](./readme_assets/v2/planner.webp)
+
+<p align="center">
+  <img src="./readme_assets/v2/add-place.gif" alt="Searching for a place and adding it to day 1" width="420"/>
+</p>
+
+### Travel together
+
+Invite travel buddies to a trip by email. Everyone edits the same plan in real time and talks in the trip chat, which shows who said what.
+
+### My travel passport
+
+Finished trips stamp the countries they visited automatically, and you can add places by hand. The globe lights up where you have been, next to a passport you can leaf through.
+
+![Travel passport](./readme_assets/v2/passport.webp)
+
+<p align="center">
+  <img src="./readme_assets/v2/passport.gif" alt="Turning the pages of the passport" width="520"/>
+</p>
+
+### Travel stories
+
+Write a story from one of your trips, add photos, and publish it. Browse stories from other travellers and save the ones you like.
+
+![Travel stories](./readme_assets/v2/stories.webp)
+
+### 360° VR
+
+Walk around famous places in 360° Street View before you go, and add them to a trip or your favourites.
+
+![360° VR](./readme_assets/v2/vr.webp)
+
+### Sign in, languages, themes and PWA
+
+- Sign in with **Google** or email, from a boarding-pass styled dialog.
+- 繁體中文 / English / 日本語, light and dark mode.
+- **Installable PWA**: add it to your home screen; pages and trips you have opened still load offline.
+
+![Sign-in dialog](./readme_assets/v2/sign-in.webp)
+
+![Light mode](./readme_assets/v2/light-guides.webp)
+
+### On your phone
+
+<p align="center">
+  <img src="./readme_assets/v2/mobile-home.webp" alt="Home on a phone" width="260"/>
+  <img src="./readme_assets/v2/mobile-guide.webp" alt="Guide on a phone" width="260"/>
+  <img src="./readme_assets/v2/mobile-passport.webp" alt="Passport on a phone" width="260"/>
+</p>
+
+## Built with <img align="center" width="24px" src="./readme_assets/heart.png"/> and
+
+- **Front end**: Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4
+- **UI**: Radix UI primitives in the shadcn/ui style, Motion, lucide-react, Sonner, next-themes, react-day-picker, dnd-kit
+- **Maps**: Google Maps JavaScript API (Places, Directions, Geocoding), `@react-google-maps/api`, `use-places-autocomplete`; the globe is drawn with d3-geo and TopoJSON (world-atlas)
+- **Backend**: Firebase Authentication (Google, email), Cloud Firestore (with offline persistence), Cloud Storage
+- **AI**: Claude API (Anthropic SDK) behind server routes for trip planning and next-stop ideas
+- **Content**: Wikipedia and Wikimedia Commons for place photos and introductions, cached in Firestore
+- **Platform**: PWA (web app manifest and service worker), Vercel hosting, GitHub Actions CI (type check, lint, build)
+
+## Run locally
 
 ```bash
-cp .env.example .env   # fill in the NEXT_PUBLIC_* values
+cp .env.example .env   # fill in the values (see below)
 pnpm install
 pnpm dev               # http://localhost:3000
 ```
 
-## Features
+`.env` needs the Google Maps key and the Firebase web config (`NEXT_PUBLIC_*`). The AI routes also need `ANTHROPIC_API_KEY` and `AI_ALLOWED_UIDS` (server-only, never prefixed with `NEXT_PUBLIC_`).
 
-#### `Create your travel schedules`<br/>
-Create new schedules and add places by searching.
-<br/>
+Other scripts: `pnpm build`, `pnpm start`, `pnpm typecheck`, `pnpm eslint`. The service worker only registers in production builds.
 
-![Create your travel schedules](./readme_assets/create_schedule.gif)
+## Project structure
 
-#### `Add friends to schedules and chat with them.`
-- Invite friends to join schedules.
-- Chat with friends and get instant messages from them.
-<br/>
-
-![Add friends to schedules](./readme_assets/add_friend_chat.gif)
-#### `Adjust schedule detail`
-- Real-time update when other members edit.
-- Drag and drop function to to change order.
-- Get direction, distance and driving time right after adding new places.
-- Mark routes and place in different days with different colors.
-<br/>
-
-![Adjust schedule detail](./readme_assets/drag.gif)
-
-#### `Search travel destinations`
-Search tourist-attractions / restaurants / hotels and add to existed schedules.
-<br/>
-
-![Search travel destinations](./readme_assets/paris.gif)
-
-
-#### `Search places by different categories`
-Search places by categories such as Food / Camping / Nightlife / Family /Couple / Shopping / Religion / Artistic.
-<br/>
-
-![Search places by different categories](./readme_assets/category_search.gif)
-
-
-#### `Edit & publish travel blogs`
-Based on existed schedules, write contents and add images to share with others.
-<br/>
-
-![Edit & publish travel blogs](./readme_assets/export_write_article.gif)
-
-
-
-#### `Discover travel blogs written by others`
-Read travel blogs written by other users and scroll to specified area on clicking titles.
-<br/>
-
-![Discover travel blogs](./readme_assets/read_article.gif)
-
-#### `Virtual Reality`
-Experience VR in 360 degree photo, get closer to the monuments, just like being at the place in person.
-<br/>
-
-![Virtual Reality](./readme_assets/vr.gif)
-
-#### `Add to favorite`
-Click star and add favorite places and articles to my-favorite area.
-<br/>
-
-![Add to favorite](./readme_assets/add_favo.gif)
+```
+src/
+  app/          App Router routes, API routes (/api/ai/*), manifest, layout
+  views/        Page components
+  components/   UI by area (Hero, Guides, Schedule, Passport, Auth, ui/…)
+  data/         Trip guides and generated photo/capital lookups
+  lib/          Firebase data hooks, i18n, passport, AI client, helpers
+scripts/        One-off data scripts (photos, capitals, demo content)
+public/         Icons, service worker, offline page
+```
 
 ## Contact
 
-Feel free to contact if you have any suggestions!
+Feel free to contact me if you have any suggestions!
 <br/>
 Weiwei WANG / wutamy77@gmail.com
-
