@@ -81,10 +81,17 @@ function Row({
   candidate, added, onAdd, icon,
 }: { candidate: Candidate; added: boolean; onAdd: () => void; icon?: React.ReactNode }) {
   const { t } = useI18n();
+  // Saved favourites keep old Google photo URLs, which expire; fall back to the icon.
+  const [photoFailed, setPhotoFailed] = useState(false);
   return (
     <li className="flex items-center gap-[12px] rounded-[14px] px-[10px] py-[8px] transition-colors hover:bg-muted">
-      {candidate.photo ? (
-        <img src={candidate.photo} alt="" className="size-[48px] shrink-0 rounded-[12px] object-cover" />
+      {candidate.photo && !photoFailed ? (
+        <img
+          src={candidate.photo}
+          alt=""
+          onError={() => setPhotoFailed(true)}
+          className="size-[48px] shrink-0 rounded-[12px] object-cover"
+        />
       ) : (
         <span className="flex size-[48px] shrink-0 items-center justify-center rounded-[12px] bg-holo-soft text-brand">
           {icon ?? <MapPin className="size-[20px]" />}
