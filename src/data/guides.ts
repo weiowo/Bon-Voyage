@@ -11,10 +11,20 @@ export interface GuidePlace {
   note: string;
 }
 
+export interface GuideStay {
+  kind: 'hotel' | 'train' | 'ship';
+  name: string;
+  note?: string;
+  /** Google Maps link; when missing, the name is searched. */
+  mapsUrl?: string;
+}
+
 export interface GuideDay {
   title: string;
   city: string;
   places: GuidePlace[];
+  /** Where the night is spent. */
+  stay?: GuideStay;
 }
 
 export interface Guide {
@@ -28,6 +38,12 @@ export interface Guide {
   budget: string;
   pace: '輕鬆' | '適中' | '緊湊';
   tags: string[];
+  /** Who wrote it, for guides written from a trip the author actually took. */
+  author?: string;
+  /** When the author travelled this route, e.g. "2026 年 10 月". */
+  travelledOn?: string;
+  /** The real trip (schedule id) this guide was written from; its members travelled it. */
+  tripId?: string;
   /** Wikipedia article titles for the cover and gallery photos. */
   cover: string;
   gallery: string[];
@@ -39,189 +55,339 @@ export interface Guide {
 
 const GUIDES: Guide[] = [
   {
-    id: 'nordic-12',
-    title: '北歐 12 天攻略',
-    subtitle: '丹麥、瑞典、挪威峽灣一次走完',
-    country: '丹麥 · 瑞典 · 挪威',
-    flag: '🇩🇰🇸🇪🇳🇴',
-    days: 12,
-    bestSeason: '6 – 8 月（午夜陽光）',
-    budget: '約 NT$ 12–16 萬 / 人',
-    pace: '適中',
-    tags: ['設計', '峽灣', '火車', '夏季'],
-    cover: 'Geirangerfjord',
-    gallery: ['Nyhavn', 'Gamla stan', 'Flåm Line', 'Bryggen'],
-    intro: '從哥本哈根的彩色港口出發，搭火車穿越瑞典到斯德哥爾摩老城，再進入挪威，用「挪威縮影」路線把峽灣、高山鐵道和卑爾根一次串起來。北歐交通準點、城市好走，很適合第一次自助的人。',
-    route: ['哥本哈根', '斯德哥爾摩', '奧斯陸', '弗洛姆', '卑爾根'],
+    id: 'nordic-13',
+    title: '北歐五國 13 天：自駕峽灣、北極夜車、郵輪跨海',
+    subtitle: '丹麥、挪威、芬蘭、瑞典，最後一路玩到倫敦',
+    country: '丹麥 · 挪威 · 芬蘭 · 瑞典 · 英國',
+    flag: '🇩🇰🇳🇴🇫🇮🇸🇪🇬🇧',
+    days: 13,
+    bestSeason: '9 – 10 月（秋色、極光季開始）',
+    budget: '約 NT$ 15–20 萬 / 人（含機票）',
+    pace: '緊湊',
+    tags: ['自駕', '峽灣', '夜車', '郵輪', '北極圈', '家族旅行'],
+    author: 'Weiwei',
+    travelledOn: '2026 年 10 月',
+    cover: 'Nærøyfjord',
+    gallery: ['Nyhavn', 'Vøringsfossen', 'Bryggen', 'Santa Claus Village'],
+    intro: '這是我們一家人 2026 年 10 月實際走過的路線。從哥本哈根半日散步開始，飛到奧斯陸租九人座，花三天自駕橫越高原、峽灣與瀑布到卑爾根；再飛赫爾辛基，搭夜車一路北上跨進北極圈，回程搭郵輪橫越波羅的海到斯德哥爾摩，最後在倫敦收尾。交通方式很多元，夜車和郵輪各省一晚住宿，行程緊湊但每天都有亮點。',
+    route: ['哥本哈根', '奧斯陸', '艾德峽灣', '弗洛姆', '卑爾根', '赫爾辛基', '羅瓦涅米', '斯德哥爾摩', '倫敦'],
     itinerary: [
       {
-        title: '抵達哥本哈根，運河邊的第一杯咖啡',
+        title: '深夜出發，經布拉格轉機',
+        city: '桃園',
+        places: [
+          {
+            name: '桃園國際機場 第一航廈', query: 'Taoyuan International Airport Terminal 1', stay: 90, note: '深夜航班飛布拉格（約 13 小時），隔天一早轉機到哥本哈根。',
+          },
+        ],
+      },
+      {
+        title: '半日哥本哈根：運河、麵包與購物街',
         city: '哥本哈根',
         places: [
           {
-            name: '新港 Nyhavn', query: 'Nyhavn Copenhagen', stay: 90, note: '彩色房子配運河，傍晚光線最美。',
+            name: '阿馬林堡宮', query: 'Amalienborg Palace', stay: 20, note: '先把行李寄在機場飯店，搭地鐵 M2 到 Kongens Nytorv 約 25 分鐘。皇宮廣場全天免費。',
           },
           {
-            name: '小美人魚像', query: 'The Little Mermaid statue Copenhagen', stay: 30, note: '比想像中小，但沿著海濱散步很舒服。',
+            name: '新港 Nyhavn', query: 'Nyhavn Copenhagen', stay: 30, note: '彩色排屋運河街，拍照必去，旁邊就是國王新廣場。',
           },
           {
-            name: '玫瑰堡', query: 'Rosenborg Castle', stay: 75, note: '看丹麥王室珠寶，旁邊的國王花園適合野餐。',
+            name: 'Hart Bageri 丹麥麵包', query: 'Hart Bageri Gammel Mønt Copenhagen', stay: 30, note: 'Noma 團隊開的麵包坊，肉桂捲和可頌常中午前就賣光。',
+          },
+          {
+            name: 'Strøget 斯楚格購物街', query: 'Strøget Copenhagen', stay: 60, note: '歐洲最長的徒步購物街之一，Flying Tiger 總店也在這條街上。',
+          },
+          {
+            name: 'DØP 丹麥熱狗', query: 'DØP Amagertorv Copenhagen', stay: 30, note: '有機丹麥熱狗當晚餐；想吃漢堡可以改去 Gasoline Grill，賣完就收。',
+          },
+          {
+            name: '市政廳廣場 & 安徒生雕像', query: 'Hans Christian Andersen statue City Hall Square Copenhagen', stay: 15, note: 'Strøget 走到底就是。回機場飯店搭地鐵 M3 轉 M2 約 30 分鐘。',
           },
         ],
+        stay: {
+          kind: 'hotel',
+          name: 'Comfort Hotel Copenhagen Airport',
+          note: '就在機場旁，搭地鐵直達市區。含早餐，凌晨就有外帶早餐盒，適合隔天的早班機。',
+          mapsUrl: 'https://maps.app.goo.gl/KndVULbt93rexZ3x6',
+        },
       },
       {
-        title: '設計之都與自由城',
-        city: '哥本哈根',
-        places: [
-          {
-            name: '丹麥設計博物館', query: 'Designmuseum Danmark', stay: 90, note: '北歐椅子迷必訪，展品動線很美。',
-          },
-          {
-            name: '克里斯蒂安尼亞自由城', query: 'Christiania Copenhagen', stay: 75, note: '塗鴉與手作店林立，部分區域禁止拍照。',
-          },
-          {
-            name: '趣伏里樂園', query: 'Tivoli Gardens', stay: 150, note: '世界第二古老的遊樂園，夜晚燈景很夢幻。',
-          },
-        ],
-      },
-      {
-        title: '跨海搭火車到斯德哥爾摩',
-        city: '斯德哥爾摩',
-        places: [
-          {
-            name: '斯德哥爾摩中央車站', query: 'Stockholm Central Station', stay: 30, note: '從哥本哈根約 5 小時，建議早上出發。',
-          },
-          {
-            name: '老城 Gamla Stan', query: 'Gamla stan Stockholm', stay: 120, note: '鵝卵石巷弄和黃色建築，晚上人少更有氣氛。',
-          },
-        ],
-      },
-      {
-        title: '博物館島與地鐵藝術',
-        city: '斯德哥爾摩',
-        places: [
-          {
-            name: '瓦薩沉船博物館', query: 'Vasa Museum', stay: 120, note: '整艘 17 世紀戰艦幾乎完整保存，非常震撼。',
-          },
-          {
-            name: 'ABBA 博物館', query: 'ABBA The Museum', stay: 90, note: '可以上台和全息投影的 ABBA 一起唱。',
-          },
-          {
-            name: 'T-Centralen 地鐵站', query: 'T-Centralen Stockholm', stay: 30, note: '藍色藤蔓壁畫，被稱為世界最長藝廊。',
-          },
-        ],
-      },
-      {
-        title: '群島一日遊',
-        city: '斯德哥爾摩',
-        places: [
-          {
-            name: '瓦克斯霍姆島', query: 'Vaxholm', stay: 240, note: '搭渡輪一小時，木屋小鎮配海景肉桂捲。',
-          },
-          {
-            name: '市政廳', query: 'Stockholm City Hall', stay: 60, note: '諾貝爾晚宴舉辦地，需參加導覽才能進去。',
-          },
-        ],
-      },
-      {
-        title: '前往奧斯陸，歌劇院屋頂看夕陽',
+        title: '飛奧斯陸、取車，逛峽灣邊的新城區',
         city: '奧斯陸',
         places: [
           {
-            name: '奧斯陸歌劇院', query: 'Oslo Opera House', stay: 60, note: '可以直接走上大理石屋頂，免費。',
+            name: 'Barcode Street Food', query: 'Barcode Street Food Oslo', stay: 50, note: '早班機飛奧斯陸約 1 小時 10 分，在機場取車開進市區約 40 分鐘。午餐選擇很多。',
           },
           {
-            name: '孟克博物館', query: 'Munch Museum Oslo', stay: 120, note: '《吶喊》的多個版本輪流展出。',
+            name: '孟克博物館 MUNCH', query: 'MUNCH Museum Oslo', stay: 90, note: '必看《吶喊》《聖母》《吸血鬼》，門票是預約時段入場。',
+          },
+          {
+            name: '奧斯陸歌劇院', query: 'Oslo Opera House', stay: 45, note: '走上斜坡屋頂看奧斯陸峽灣，免費。',
+          },
+          {
+            name: 'Deichman Bjørvika 圖書館', query: 'Deichman Bjørvika Oslo', stay: 45, note: '挪威最美的公共圖書館之一，有漂亮文具，高樓層能看港灣。',
+          },
+          {
+            name: 'WayNor 紀念品店', query: 'WayNor Lille Grensen 7 Oslo', stay: 45, note: '買挪威伴手禮。之後散步回飯店，路上吃鮭魚湯、逛超市。',
           },
         ],
+        stay: {
+          kind: 'hotel',
+          name: 'Comfort Hotel Xpress Youngstorget',
+          note: '奧斯陸市中心，走路到歌劇院一帶。不含早餐、房內沒有廚房，對面就是 Onepark 停車場。',
+          mapsUrl: 'https://maps.app.goo.gl/3oopkAghGUrjVMnW6',
+        },
       },
       {
-        title: '雕塑公園與海盜船',
-        city: '奧斯陸',
+        title: '自駕橫越高原，看沃靈瀑布',
+        city: '艾德峽灣',
         places: [
           {
-            name: '維格蘭雕塑公園', query: 'Vigeland Park', stay: 90, note: '兩百多座人體雕塑，免費入園。',
+            name: '霍勒維恩觀景台 Holeveien utsikt', query: 'Holeveien utsikt Krokkleiva', stay: 20, note: '出城半小時的第一站，俯瞰 Tyrifjorden 湖區，停車後走幾步就到。',
           },
           {
-            name: '維京船博物館周邊', query: 'Bygdøy Oslo', stay: 150, note: 'Bygdøy 半島有多間博物館，可買聯票。',
+            name: '內斯比恩小鎮 Nesbyen', query: 'Nesbyen', stay: 60, note: '中途午餐、加油、伸展。週日餐廳可能休息，加油站熱食是備案。',
+          },
+          {
+            name: 'Vøringsfossen 沃靈瀑布', query: 'Vøringsfossen', stay: 60, note: '落差約 145 公尺，2020 年啟用的觀景步橋很壯觀，路邊停車走幾步就到。',
+          },
+          {
+            name: '艾德峽灣小鎮 Eidfjord', query: 'Vøringfossen Hotel Eidfjord', stay: 30, note: '住 Vøringfossen Hotel，走 2 分鐘到超市。週日 Coop 可能沒開，Joker 17:00 就關。全天車程約 4 小時 50 分。',
           },
         ],
+        stay: {
+          kind: 'hotel',
+          name: 'Vøringfossen Hotel',
+          note: '艾德峽灣鎮上，含早餐，離沃靈瀑布約 20 分鐘車程，走幾步就到峽灣邊。',
+          mapsUrl: 'https://maps.app.goo.gl/LdijqguDFAtmNyfbA',
+        },
       },
       {
-        title: '挪威縮影：高山鐵道進峽灣',
+        title: 'Nærøyfjord 峽灣遊船',
         city: '弗洛姆',
         places: [
           {
-            name: '米達爾車站', query: 'Myrdal Station', stay: 20, note: '從奧斯陸搭卑爾根線到這裡轉車。',
+            name: 'Flåm 碼頭', query: 'Flåm Port', stay: 20, note: '從 Eidfjord 開約 1 小時 45 分，中午搭船。',
           },
           {
-            name: '弗洛姆鐵道', query: 'Flåm Line', stay: 60, note: '世界最陡的標準軌鐵路之一，會停在瀑布前。',
+            name: 'Nærøyfjord 峽灣遊船', query: 'Nærøyfjord', stay: 120, note: 'UNESCO 世界遺產、全挪威最窄的峽灣之一，約 2 小時開到 Gudvangen。',
           },
           {
-            name: '弗洛姆村', query: 'Flåm', stay: 120, note: '住一晚，峽灣邊的清晨非常安靜。',
+            name: 'Gudvangen', query: 'Gudvangen', stay: 90, note: '小鎮不大，在碼頭附近慢慢逛，再搭接駁巴士 20 分鐘回 Flåm。',
+          },
+          {
+            name: 'Flåm 小鎮', query: 'Flåm', stay: 45, note: '逛紀念品店、超市採買晚餐，開 10 分鐘到艾于蘭的 Wangen Apartments（有廚房）。',
           },
         ],
+        stay: {
+          kind: 'hotel',
+          name: 'Wangen Apartments',
+          note: '艾于蘭峽灣邊的公寓，有廚房可以自己煮，離 Flåm 約 10 分鐘車程。',
+          mapsUrl: 'https://maps.app.goo.gl/jVTzswiMCYMyRw8n6',
+        },
       },
       {
-        title: '峽灣遊船',
-        city: '弗洛姆',
-        places: [
-          {
-            name: '納柔依峽灣遊船', query: 'Nærøyfjord', stay: 120, note: '聯合國世界遺產，最窄處只有 250 公尺。',
-          },
-          {
-            name: '古德凡根', query: 'Gudvangen', stay: 60, note: '下船後轉巴士往沃斯。',
-          },
-          {
-            name: '沃斯', query: 'Voss Norway', stay: 90, note: '戶外活動小鎮，可以搭纜車看湖景。',
-          },
-        ],
-      },
-      {
-        title: '卑爾根木屋與魚市場',
+        title: 'Stegastein 觀景台，開進卑爾根',
         city: '卑爾根',
         places: [
           {
-            name: '布呂根', query: 'Bryggen Bergen', stay: 90, note: '漢薩同盟時期的彩色木屋，巷子裡很好拍。',
+            name: 'Stegastein 觀景台', query: 'Stegastein Viewpoint Aurland', stay: 40, note: '早上開 20 分鐘上山，玻璃盡頭的平台俯瞰 Aurlandsfjord。',
           },
           {
-            name: '卑爾根魚市場', query: 'Fish Market Bergen', stay: 60, note: '鮭魚和帝王蟹現點現煮，價格偏高但新鮮。',
+            name: 'Tvindefossen 瀑布', query: 'Tvindefossen', stay: 20, note: '停車走 2 分鐘就到，是自駕途中最方便的拍照休息點。',
           },
           {
-            name: '弗洛伊恩山', query: 'Fløyen', stay: 90, note: '搭纜車上山俯瞰整座港口城市。',
+            name: '卑爾根魚市場', query: 'Bergen Fish Market', stay: 50, note: '車停 Munkebryggen 露天停車場（無限高，走 7 分鐘），午餐吃海鮮。',
+          },
+          {
+            name: '布呂根 Bryggen', query: 'Bryggen Bergen', stay: 60, note: '漢薩同盟時代的彩色木造商行，UNESCO 世界遺產。',
+          },
+          {
+            name: 'Fløibanen 纜車 & Fløyen 山', query: 'Fløibanen', stay: 90, note: '百年登山纜車幾分鐘到山頂，俯瞰城市與港灣。',
+          },
+          {
+            name: 'Vågen 港邊', query: 'Vågen Bergen', stay: 60, note: '港邊散步、吃晚餐。之後開到機場飯店，加滿油在卑爾根機場還車（22:00 前，先拍油表與車況）。',
+          },
+        ],
+        stay: {
+          kind: 'hotel',
+          name: 'Comfort Hotel Bergen Airport',
+          note: '卑爾根機場旁，含早餐（04:30 起冷食、06:00 起熱食），方便還車和隔天早班機。',
+          mapsUrl: 'https://maps.app.goo.gl/sDfTMcjUHiL5C2u68',
+        },
+      },
+      {
+        title: '飛赫爾辛基，搭北極夜車北上',
+        city: '赫爾辛基',
+        places: [
+          {
+            name: 'Kappeli Café', query: 'Kappeli Helsinki', stay: 55, note: '卑爾根飛赫爾辛基約 2.5 小時（時差 +1）。行李寄中央車站置物櫃，午餐吃鮭魚湯 buffet。',
+          },
+          {
+            name: '老農貿市集 Old Market Hall', query: 'Old Market Hall Helsinki', stay: 25, note: '百年室內市場，小吃、甜點和伴手禮。',
+          },
+          {
+            name: '烏斯佩斯基大教堂', query: 'Uspenski Cathedral', stay: 25, note: '北歐最大的東正教教堂，紅磚配金色洋蔥圓頂。',
+          },
+          {
+            name: '赫爾辛基主教座堂', query: 'Helsinki Cathedral', stay: 25, note: '參議院廣場上的白色教堂。',
+          },
+          {
+            name: 'Esplanadi 公園 & Moomin Shop', query: 'Esplanadi Helsinki', stay: 30, note: '林蔭大道兩旁有 Moomin、Iittala、Arabia 等芬蘭品牌。',
+          },
+          {
+            name: 'Stockmann 百貨', query: 'Stockmann Helsinki', stay: 25, note: 'Marimekko、Fazer 巧克力一次買齊。',
+          },
+          {
+            name: '赫爾辛基中央車站', query: 'Helsinki Central Station', stay: 15, note: '取行李搭 VR 夜車，19:29 出發、隔天 07:20 到羅瓦涅米。先在車站旁超市買零食和早餐。',
+          },
+        ],
+        stay: {
+          kind: 'train',
+          name: 'VR 夜車（北極特快車）',
+          note: '19:29 從赫爾辛基出發、隔天 07:20 到羅瓦涅米，在車上臥舖過夜。',
+        },
+      },
+      {
+        title: '羅瓦涅米：一腳跨進北極圈',
+        city: '羅瓦涅米',
+        places: [
+          {
+            name: '北極圈線 Arctic Circle', query: 'Arctic Circle Santa Claus Village Rovaniemi', stay: 30, note: '下夜車搭飯店接駁 8 分鐘到聖誕老人村，地上就是 66°33′N 緯線，可買跨越證書。',
+          },
+          {
+            name: '聖誕老人辦公室', query: 'Santa Claus Office Rovaniemi', stay: 45, note: '全年都能見到聖誕老人，照片要另外付費，早點去人比較少。',
+          },
+          {
+            name: '聖誕老人主郵局', query: 'Santa Claus Main Post Office', stay: 30, note: '寄一張蓋北極圈郵戳的明信片，還能選聖誕節當天寄達。',
+          },
+          {
+            name: "Santa's Salmon Place", query: "Santa's Salmon Place Rovaniemi", stay: 60, note: '拉普蘭經典的明火炭烤鮭魚（loimulohi）。',
+          },
+          {
+            name: '馴鹿園', query: 'Santa Claus Reindeer Rovaniemi', stay: 45, note: '近距離看馴鹿、餵食拍照。',
+          },
+          {
+            name: 'Glass Resort 玻璃屋', query: 'Glass Resort Rovaniemi', stay: 60, note: '就在村裡，有廚房和私人桑拿。10 月已是極光季，天氣好躺在床上就能等。',
+          },
+        ],
+        stay: {
+          kind: 'hotel',
+          name: 'Glass Resort',
+          note: '聖誕老人村裡的玻璃屋，含早餐、有廚房和私人桑拿，天氣好躺在床上就能等極光。',
+          mapsUrl: 'https://maps.app.goo.gl/1koF82oNxW1g5MkLA',
+        },
+      },
+      {
+        title: '回赫爾辛基，搭郵輪過夜',
+        city: '赫爾辛基',
+        places: [
+          {
+            name: 'Kamppi 購物中心', query: 'Kamppi Shopping Centre Helsinki', stay: 60, note: '早上飛回赫爾辛基（國內線），行李寄中央車站，在 Kamppi 吃午餐或喝咖啡。',
+          },
+          {
+            name: 'Oodi 中央圖書館', query: 'Oodi Helsinki Central Library', stay: 40, note: '三樓「雲朵」閱覽層採光極美，可以看國會大廈，免費。',
+          },
+          {
+            name: 'Olympia 郵輪碼頭', query: 'Olympia Terminal Helsinki', stay: 30, note: '搭 3 號電車約 15 分鐘。Tallink Silja 16:45 開船、隔天 10:00 到斯德哥爾摩，船上看波羅的海日落。',
+          },
+        ],
+        stay: {
+          kind: 'ship',
+          name: 'Tallink Silja Symphony 郵輪',
+          note: '海景艙房，16:45 開船、隔天 10:00 到斯德哥爾摩。不含餐，船上有自助餐可以看波羅的海日落。',
+        },
+      },
+      {
+        title: '斯德哥爾摩老城一日',
+        city: '斯德哥爾摩',
+        places: [
+          {
+            name: '斯德哥爾摩王宮', query: 'Stockholm Palace', stay: 35, note: '下船搭 Silja 接駁巴士進市區，行李寄中央車站。廣場約 12:15 有衛兵交接。',
+          },
+          {
+            name: '大教堂 Storkyrkan', query: 'Storkyrkan Stockholm', stay: 25, note: '斯德哥爾摩最古老的教堂，有名作「聖喬治屠龍」木雕。',
+          },
+          {
+            name: '諾貝爾博物館', query: 'Nobel Prize Museum Stockholm', stay: 45, note: '在老城大廣場 Stortorget 旁。',
+          },
+          {
+            name: 'Meatballs for the People', query: 'Meatballs for the People Stockholm', stay: 60, note: 'Södermalm 的人氣肉丸店，有麋鹿肉丸，週末建議先訂位。',
+          },
+          {
+            name: 'IKEA City @ Gallerian', query: 'IKEA City Gallerian Stockholm', stay: 60, note: '市中心版 IKEA。傍晚搭 Arlanda Express 20 分鐘到機場旁的 Clarion Hotel。',
+          },
+        ],
+        stay: {
+          kind: 'hotel',
+          name: 'Clarion Hotel Arlanda Airport',
+          note: '就在 Arlanda 航廈旁，不含早餐，隔天早班機走過去就能報到。',
+          mapsUrl: 'https://maps.app.goo.gl/UiQWMqTJ6sbPCeyS7',
+        },
+      },
+      {
+        title: '飛倫敦，泰晤士河地標',
+        city: '倫敦',
+        places: [
+          {
+            name: 'Paddington 炸魚薯條', query: 'Fish and chips Paddington London', stay: 60, note: '早班機飛倫敦，英國非申根要排隊入境。Heathrow Express 15 分鐘到 Paddington，住海德公園旁的公寓。',
+          },
+          {
+            name: '倫敦塔橋', query: 'Tower Bridge', stay: 60, note: '走上橋拍照，一旁就是倫敦塔。',
+          },
+          {
+            name: '西敏區 & 大笨鐘', query: 'Big Ben', stay: 60, note: '國會大廈、西敏寺，西敏橋上能一起拍到對岸的倫敦眼。',
+          },
+          {
+            name: 'Selfridges 百貨', query: 'Selfridges Oxford Street', stay: 60, note: 'Jellycat 旗艦店在這，週日約 18:00 打烊。',
+          },
+          {
+            name: 'Shake Shack 牛津街', query: 'Shake Shack Argyll Street London', stay: 60, note: '晚餐吃漢堡和奶昔，吃完回飯店休息。',
+          },
+        ],
+        stay: {
+          kind: 'hotel',
+          name: 'Native Hyde Park',
+          note: '海德公園旁的公寓式飯店，有廚房、空間大，靠近 Paddington 車站。',
+          mapsUrl: 'https://maps.app.goo.gl/mSt6W1VjresVuwg17',
+        },
+      },
+      {
+        title: '衛兵交接、大英博物館、9¾ 月台',
+        city: '倫敦',
+        places: [
+          {
+            name: '白金漢宮衛兵交接', query: 'Buckingham Palace', stay: 90, note: '11:00 開始約 45 分鐘，10:30 前到。2026 年不是每天都有，出發前先查 Household Division 官網。',
+          },
+          {
+            name: '大英博物館', query: 'British Museum', stay: 90, note: '羅塞塔石碑、木乃伊、帕德嫩神廟石雕，免費入場。',
+          },
+          {
+            name: '國王十字車站 9¾ 月台', query: "Platform 9¾ King's Cross", stay: 60, note: '推行李車拍照，旁邊就是哈利波特官方商店。',
+          },
+          {
+            name: "King's Cross 晚餐", query: "King's Cross St Pancras London", stay: 60, note: '車站周邊 Nando’s、Flat Iron 都方便。再搭 Heathrow Express 去機場，晚班機至少提早 3 小時。',
           },
         ],
       },
       {
-        title: '山上健行或峽灣一日遊',
-        city: '卑爾根',
+        title: '回到台灣',
+        city: '桃園',
         places: [
           {
-            name: '烏爾里肯山', query: 'Ulriken', stay: 180, note: '天氣好可以從弗洛伊恩縱走過來，約 5 小時。',
-          },
-          {
-            name: '特羅豪根葛利格故居', query: 'Troldhaugen', stay: 90, note: '作曲家葛利格的湖畔故居，夏天有午間音樂會。',
-          },
-        ],
-      },
-      {
-        title: '帶著鮭魚乾回家',
-        city: '卑爾根',
-        places: [
-          {
-            name: '卑爾根大教堂', query: 'Bergen Cathedral', stay: 30, note: '早上人少，出發機場前最後散步。',
-          },
-          {
-            name: '卑爾根機場', query: 'Bergen Airport Flesland', stay: 120, note: '從市區搭輕軌約 45 分鐘。',
+            name: '桃園國際機場 第一航廈', query: 'Taoyuan International Airport Terminal 1', stay: 30, note: '倫敦直飛約 13 小時 40 分，傍晚回到台灣。',
           },
         ],
       },
     ],
     tips: [
-      '北歐物價高，超市熟食和麵包店是省錢好朋友。',
-      '「挪威縮影」可以自己買各段票，比套票便宜，旺季務必提早訂弗洛姆鐵道。',
-      '夏天日照長達 18 小時以上，記得帶眼罩。',
-      '丹麥、瑞典、挪威各用自己的克朗，幾乎全面刷卡，不太需要換現金。',
+      '挪威段租九人座自駕，奧斯陸機場取車、卑爾根機場還車；進停車場前先看限高，卑爾根的 Munkebryggen 露天停車場沒有限高。',
+      '夜車和郵輪各過一晚，省兩晚住宿也省交通時間；上車上船前先在超市買好零食和早餐。',
+      '大城市都用「中央車站寄行李 → 輕裝逛 → 回來取」的方式，取行李和趕車要多留緩衝。',
+      '退稅：丹麥在哥本哈根機場、挪威在卑爾根機場、芬蘭和瑞典在斯德哥爾摩 Arlanda 機場辦（櫃台在第五航廈）。',
+      '週日很多超市和餐廳提早關或不開，峽灣小鎮尤其要先確認，加油站熱食是好備案。',
+      '連續幾天住機場飯店，隔天搭早班機很從容，也不用擔心塞車。',
+      '卑爾根到赫爾辛基有 1 小時時差；英國不在申根區，入境要排隊。',
     ],
   },
   {
@@ -916,6 +1082,10 @@ const GUIDES: Guide[] = [
 
 export default GUIDES;
 
+// Old ids that still have links pointing at them.
+const RENAMED: Record<string, string> = { 'nordic-12': 'nordic-13' };
+
 export function findGuide(id: string | null | undefined) {
-  return GUIDES.find((guide) => guide.id === id);
+  const current = (id && RENAMED[id]) || id;
+  return GUIDES.find((guide) => guide.id === current);
 }

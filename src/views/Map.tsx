@@ -8,9 +8,8 @@ import type { Updater } from 'use-immer';
 import { useTheme } from 'next-themes';
 import useMediaQuery from '@/lib/useMediaQuery';
 import darkMapStyles from '@/lib/map-styles';
-import Search from './Search';
 import type {
-  LatLng, RouteInfo, Schedule, SchedulePlace,
+  RouteInfo, Schedule, SchedulePlace,
 } from '../types';
 
 const DAY_COLORS = ['#8b6cff', '#22c3e6', '#f0569e', '#f5a524', '#34c38f', '#ff7a59'];
@@ -24,8 +23,6 @@ function numberedPin(n: number, color: string) {
   return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
 }
 
-let service: google.maps.places.PlacesService;
-
 const options = {
   disableDefaultUI: true,
   zoomControl: true,
@@ -37,10 +34,6 @@ const center = {
 };
 
 interface MapProps {
-  setRecommendList?: (places: google.maps.places.PlaceResult[]) => void;
-  onClickClose?: () => void;
-  active?: boolean;
-  setSelected?: (place: google.maps.places.AutocompletePrediction) => void;
   scheduleData?: Schedule;
   setDuration?: Updater<RouteInfo>;
   setDistance?: Updater<RouteInfo>;
@@ -52,8 +45,7 @@ interface MapProps {
 const noop = () => {};
 
 function Map({
-  setRecommendList = noop, onClickClose = noop,
-  active = false, setSelected = noop, scheduleData, setDuration = noop, setDistance = noop,
+  scheduleData, setDuration = noop, setDistance = noop,
   mapDisplay = false, dayIndex = 0,
 }: MapProps) {
   const isSmallScreen = useMediaQuery('(max-width: 800px)');
@@ -84,30 +76,6 @@ function Map({
     mapRef.current = map;
     setMapReady(true);
   }, []);
-
-  const panTo = useCallback(({ lat, lng }: LatLng) => {
-    if (!mapRef.current) return;
-    mapRef.current.panTo({ lat, lng });
-    mapRef.current.setZoom(12);
-
-    const request = {
-      location: { lat, lng },
-      radius: 1500,
-      type: 'tourist_attraction',
-    };
-
-    function callback(
-      results: google.maps.places.PlaceResult[] | null,
-      status: `${google.maps.places.PlacesServiceStatus}`,
-    ) {
-      if (status === google.maps.places.PlacesServiceStatus.OK && results) {
-        setRecommendList(results);
-      }
-    }
-
-    service = new google.maps.places.PlacesService(mapRef.current);
-    service.nearbySearch(request, callback);
-  }, [setRecommendList]);
 
   // Draws the selected day's route: one Directions request with waypoints,
   // numbered markers, and the map fitted to the route. Everything drawn for
@@ -207,14 +175,6 @@ function Map({
 
   return (
     <div>
-      {isLoaded && (
-        <Search
-          panTo={panTo}
-          active={active}
-          setSelected={setSelected}
-          onClickClose={onClickClose}
-        />
-      )}
       <div className="relative">
         {dayTotals && (
           <div className="pointer-events-none absolute left-[16px] top-[16px] z-[5] flex items-center gap-[12px] rounded-[16px] border border-solid border-border bg-glass px-[14px] py-[10px] text-[13px] font-semibold text-foreground shadow-card backdrop-blur-md max-tablet:hidden">

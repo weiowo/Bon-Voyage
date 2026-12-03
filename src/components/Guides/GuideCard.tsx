@@ -37,10 +37,9 @@ export default function GuideCard({ guide }: { guide: Guide }) {
           </span>
           <span className="inline-flex items-center gap-[4px] rounded-full bg-white/15 px-[10px] py-[4px] backdrop-blur-md">
             <CalendarDays className="size-[13px]" />
-            {guide.route.length}
-            {' '}
-            cities
+            {t('guides.cities', { count: guide.route.length })}
           </span>
+
         </div>
       </div>
     </Link>

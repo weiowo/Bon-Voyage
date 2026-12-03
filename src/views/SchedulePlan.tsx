@@ -4,7 +4,9 @@ import {
 import React, {
   useEffect, useState, useRef, useCallback,
 } from 'react';
-import { ArrowLeft, Check, Plus } from 'lucide-react';
+import {
+  ArrowLeft, ArrowRight, BookOpen, Check, Plus,
+} from 'lucide-react';
 import { toast } from '@/components/ui/sonner';
 import {
   doc, getDoc, updateDoc, onSnapshot,
@@ -17,15 +19,12 @@ import db from '../utils/firebase-init';
 import Map from './Map';
 import GreyHeaderComponent from '../components/Headers/GreyHeader';
 import TripChat from '../components/ChatRoom/TripChat';
-import ResultsArea, {
-  SearchedPlace, RecommendPlaces, RecommendPlace, RecommendPlaceLeftArea,
-  RecommendPlaceTitle, SearchedPlaceTitle, RecommendPlcePhoto,
-} from '../components/Schedule/SearchBox';
 import ItineraryEditor from '../components/Schedule/ItineraryEditor';
 import AiRecommend from '../components/Schedule/AiRecommend';
+import AddPlaceDialog from '../components/Schedule/AddPlaceDialog';
 import { useAiAccess } from '../lib/ai-client';
+import { findGuide } from '../data/guides';
 import { useI18n } from '../lib/i18n';
-import PLACE_PHOTO from '../constants/place.photo';
 import type {
   RouteInfo, Schedule, SchedulePlace, TripDay,
 } from '../types';
@@ -34,32 +33,19 @@ const ScheduleWrapper = tw.div`
   flex w-full h-[100vh] gap-[0px] pt-[60px]
 `;
 
-const LeftContainer = tw.div<{ active?: boolean; show?: boolean }>`
+const LeftContainer = tw.div<{ show?: boolean }>`
   flex-col items-center w-[45vw] overflow-y-auto h-[calc(100vh_-_60px)] bg-background
   border-r border-solid border-border border-y-0 border-l-0 z-[10]
   [&::-webkit-scrollbar-track]:[-webkit-box-shadow:transparent]
   [&::-webkit-scrollbar-track]:rounded-[10px] [&::-webkit-scrollbar]:w-[3px]
   [&::-webkit-scrollbar]:hidden [&::-webkit-scrollbar-thumb]:rounded-[10px]
   [&::-webkit-scrollbar-thumb]:[-webkit-box-shadow:transparent]
-  [&::-webkit-scrollbar-thumb]:hidden max-tablet:w-full
-  ${(p) => (p.active ? 'hidden' : 'flex')}
+  [&::-webkit-scrollbar-thumb]:hidden max-tablet:w-full flex
   ${(p) => (p.show ? 'max-tablet:flex' : 'max-tablet:hidden')}
 `;
 
 const RightContainer = tw.div`
   w-[55vw] max-tablet:block max-tablet:w-[0vw] max-tablet:h-[0vh]
-`;
-
-const AddAndSearchBox = tw.div<{ active?: boolean }>`
-  w-[45vw] h-[calc(100vh_-_60px)] relative
-  shadow-card outline outline-border z-[10]
-  max-tablet:w-full
-  ${(p) => (p.active ? 'block' : 'hidden')}
-`;
-
-const AddToPlaceButton = tw.button`
-  h-[32px] px-[16px] bg-holo rounded-full [border:none] font-semibold text-white
-  cursor-pointer shrink-0 transition-all hover:shadow-glow
 `;
 
 const ChooseShowMapOrSchedule = tw.div`
@@ -132,10 +118,7 @@ function SchedulePlan() {
       if (draft) recipe(draft);
     });
   };
-  const [recommendList, setRecommendList] = useState<google.maps.places.PlaceResult[]>([]);
-  const [active, setActive] = useState(false);
-  const [selected, setSelected] = useState<Partial<google.maps.places.AutocompletePrediction>>({});
-  const [clickedDayIndex, setClickedDayIndex] = useState(0);
+  const [addOpen, setAddOpen] = useState(false);
   const [schdeuleDisplay, setScheduleDisplay] = useState(true);
   const [mapDisplay, setMapDisplay] = useState(false);
   const [distance, setDistance] = useImmer<RouteInfo>({});
@@ -172,12 +155,11 @@ function SchedulePlan() {
     setIsEditing(true);
   }
 
-  function addPlaceInDay(dayIndex: number) {
+  function addPlace(dayIndex: number, place: SchedulePlace) {
     updateSchedule((draft) => {
-      draft.trip_days[dayIndex]?.places.push({
-        place_title: '', place_address: '', stay_time: 60, localKey: newPlaceKey(),
-      });
+      draft.trip_days[dayIndex]?.places.push({ ...place, localKey: newPlaceKey() });
     });
+    setChoosedDayIndex(dayIndex);
     setIsEditing(true);
   }
 
@@ -224,22 +206,6 @@ function SchedulePlan() {
     setIsEditing(true);
   }
 
-  function updatePlaceTitleBySearch(placeTitle: string, selectedDayIndex: number) {
-    updateSchedule((draft) => {
-      draft.trip_days[selectedDayIndex]
-        .places[draft.trip_days[clickedDayIndex].places.length - 1].place_title = placeTitle;
-    });
-    setIsEditing(true);
-  }
-
-  function updatePlaceAddressBySearch(placeAddress: string, selectedDayIndex: number) {
-    updateSchedule((draft) => {
-      draft.trip_days[selectedDayIndex]
-        .places[draft.trip_days[choosedDayIndex].places.length - 1].place_address = placeAddress;
-    });
-    setIsEditing(true);
-  }
-
   async function setCompletedScheduleToDb() {
     if (existScheduleId && scheduleData) {
       const scheduleRef = doc(db, 'schedules', existScheduleId);
@@ -266,47 +232,7 @@ function SchedulePlan() {
     <>
       <GreyHeaderComponent />
       <ScheduleWrapper>
-        <AddAndSearchBox active={active}>
-          <ResultsArea>
-            <SearchedPlace>
-              <SearchedPlaceTitle>
-                {selected.structured_formatting ? selected.structured_formatting.main_text : ''}
-              </SearchedPlaceTitle>
-              <AddToPlaceButton
-                onClick={() => {
-                  if (!selected.structured_formatting) return;
-                  updatePlaceTitleBySearch(
-                    selected.structured_formatting.main_text,
-                    clickedDayIndex,
-                  );
-                  updatePlaceAddressBySearch(
-                    selected.structured_formatting.secondary_text,
-                    clickedDayIndex,
-                  ); setActive(false); setScheduleDisplay(true);
-                }}
-              >
-                加入行程
-              </AddToPlaceButton>
-            </SearchedPlace>
-            <RecommendPlaces>
-              周邊推薦景點：
-              {recommendList?.map((place, index) => (
-                <RecommendPlace
-                  key={place?.name}
-                >
-                  <RecommendPlaceLeftArea>
-                    <RecommendPlaceTitle>
-                      {place?.name}
-                    </RecommendPlaceTitle>
-                    <AddToPlaceButton onClick={() => { updatePlaceTitleBySearch(place?.name ?? '', clickedDayIndex); updatePlaceAddressBySearch(place?.vicinity ?? '', clickedDayIndex); setActive(false); setScheduleDisplay(true); }} type="button">加入行程</AddToPlaceButton>
-                  </RecommendPlaceLeftArea>
-                  <RecommendPlcePhoto alt="place" src={place?.photos?.[0]?.getUrl?.() ?? PLACE_PHOTO[index % 5]} />
-                </RecommendPlace>
-              ))}
-            </RecommendPlaces>
-          </ResultsArea>
-        </AddAndSearchBox>
-        <LeftContainer active={active} show={schdeuleDisplay}>
+        <LeftContainer show={schdeuleDisplay}>
           <div className="sticky top-[0] z-[5] w-full border-b border-solid border-border border-x-0 border-t-0 bg-glass px-[20px] py-[14px] backdrop-blur-xl">
             <div className="flex items-center gap-[12px]">
               <Link
@@ -336,6 +262,18 @@ function SchedulePlan() {
                 {t('planner.save')}
               </button>
             </div>
+            {scheduleData?.guide_id && findGuide(scheduleData.guide_id) && (
+              <Link
+                to={`/guide?id=${scheduleData.guide_id}`}
+                className="mt-[10px] flex items-center gap-[8px] rounded-[12px] bg-primary/10 px-[12px] py-[8px] text-[13px] font-semibold text-brand [text-decoration:none] hover:bg-primary/15"
+              >
+                <BookOpen className="size-[15px] shrink-0" />
+                <span className="min-w-0 flex-1 truncate text-left">
+                  {t('planner.fromGuide', { title: findGuide(scheduleData.guide_id)!.title })}
+                </span>
+                <ArrowRight className="size-[14px] shrink-0" />
+              </Link>
+            )}
           </div>
           {scheduleData && (
             <div className="w-full">
@@ -365,12 +303,7 @@ function SchedulePlan() {
           <div className="sticky bottom-[0] mt-auto w-full bg-gradient-to-t from-[var(--background)] via-[var(--background)] to-transparent px-[16px] pb-[16px] pt-[24px] max-tablet:pb-[66px]">
             <button
               type="button"
-              onClick={() => {
-                setActive(true);
-                setScheduleDisplay(false);
-                addPlaceInDay(choosedDayIndex);
-                setClickedDayIndex(choosedDayIndex);
-              }}
+              onClick={() => setAddOpen(true)}
               className="inline-flex h-[48px] w-full items-center justify-center gap-[8px] rounded-[16px] border-0 bg-holo text-[15px] font-semibold text-white cursor-pointer shadow-glow transition-all hover:brightness-105"
             >
               <Plus className="size-[18px]" />
@@ -379,27 +312,30 @@ function SchedulePlan() {
           </div>
         </LeftContainer>
         <ChooseShowMapOrSchedule>
-          <SchdeuleMapButton type="button" onClick={() => { setScheduleDisplay(true); setActive(false); setMapDisplay(false); }}>{t('planner.showSchedule')}</SchdeuleMapButton>
+          <SchdeuleMapButton type="button" onClick={() => { setScheduleDisplay(true); setMapDisplay(false); }}>{t('planner.showSchedule')}</SchdeuleMapButton>
           <SeperateLine />
           <SchdeuleMapButton type="button" onClick={() => { setScheduleDisplay(false); setMapDisplay(true); }}>{t('planner.showMap')}</SchdeuleMapButton>
         </ChooseShowMapOrSchedule>
         <RightContainer>
           <Map
-            setRecommendList={setRecommendList}
-            setSelected={setSelected}
-            active={active}
             scheduleData={scheduleData}
             setDistance={setDistance}
             setDuration={setDuration}
             mapDisplay={mapDisplay}
             dayIndex={choosedDayIndex}
-            onClickClose={() => {
-              setScheduleDisplay(true);
-              setActive(false);
-            }}
           />
         </RightContainer>
         {existScheduleId && <TripChat scheduleId={existScheduleId} />}
+        {scheduleData && (
+          <AddPlaceDialog
+            open={addOpen}
+            onOpenChange={setAddOpen}
+            days={scheduleData.trip_days}
+            embarkDate={scheduleData.embark_date}
+            dayIndex={choosedDayIndex}
+            onAdd={(dayIndex, place) => addPlace(dayIndex, place)}
+          />
+        )}
       </ScheduleWrapper>
       <GoogleMap
         id="map"

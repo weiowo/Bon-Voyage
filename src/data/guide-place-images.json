@@ -7,9 +7,21 @@
   "title": "Alfama",
   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Lisbon_alfalma.jpg/960px-Lisbon_alfalma.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
  },
+ "Amalienborg Palace": {
+  "title": "Amalienborg",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Amalienborg_Palace_%28cropped%29.jpg/960px-Amalienborg_Palace_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
  "Arashiyama Bamboo Grove": {
   "title": "Bamboo Forest (Kyoto)",
   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Bamboo_Park%2C_Kyoto_Japan%3B_by_Don_Ramey_Logan.jpg/960px-Bamboo_Park%2C_Kyoto_Japan%3B_by_Don_Ramey_Logan.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ "Arctic Circle Santa Claus Village Rovaniemi": {
+  "title": "Santa Claus Village",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Santa_Claus_Village.jpg/960px-Santa_Claus_Village.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ "Barcode Street Food Oslo": {
+  "title": "commons:Barcode Bjørvika Oslo",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Heart_symbol_at_Bj%C3%B8rvika_Barcode.jpg/960px-Heart_symbol_at_Bj%C3%B8rvika_Barcode.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
  },
  "Basilica Cistern": {
   "title": "Basilica Cistern",
@@ -27,6 +39,14 @@
   "title": "Bergen Cathedral",
   "image": "https://upload.wikimedia.org/wikipedia/commons/1/11/Bergen_domkirken.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
  },
+ "Bergen Fish Market": {
+  "title": "commons:Fisketorget Bergen",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Norwegen_1998_%28117%29_Bergen-_Fisketorget_%2834160728933%29.jpg/960px-Norwegen_1998_%28117%29_Bergen-_Fisketorget_%2834160728933%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+ },
+ "Big Ben": {
+  "title": "Big Ben",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Elizabeth_Tower_and_the_north_front_of_the_Palace_of_Westminster%2C_London.jpg/960px-Elizabeth_Tower_and_the_north_front_of_the_Palace_of_Westminster%2C_London.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
  "Blue Lagoon Iceland": {
   "title": "Blue Lagoon (geothermal spa)",
   "image": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/00/Blue_Lagoon_Main_Building.JPG/960px-Blue_Lagoon_Main_Building.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
@@ -35,9 +55,17 @@
   "title": "Blue Mosque, Istanbul",
   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Istanbul_%2834223582516%29_%28cropped%29.jpg/960px-Istanbul_%2834223582516%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
  },
+ "British Museum": {
+  "title": "British Museum",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/British_Museum_from_NE_2.JPG/960px-British_Museum_from_NE_2.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
  "Bryggen Bergen": {
   "title": "Bryggen",
   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Bryggen%2C_Bergen%2C_Noruega%2C_2019-09-08%2C_DD_115-117_PAN.jpg/960px-Bryggen%2C_Bergen%2C_Noruega%2C_2019-09-08%2C_DD_115-117_PAN.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ "Buckingham Palace": {
+  "title": "Buckingham Palace",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Buckingham_Palace_London_Morning_2020_01_%28cropped%29.jpg/960px-Buckingham_Palace_London_Morning_2020_01_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
  },
  "Burano": {
   "title": "Burano",
@@ -71,6 +99,10 @@
   "title": "Colosseum",
   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Colosseo_2020.jpg/960px-Colosseo_2020.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
  },
+ "Deichman Bjørvika Oslo": {
+  "title": "Oslo Public Library",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Deichman_water_mirror.jpg/960px-Deichman_water_mirror.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
  "Derinkuyu underground city": {
   "title": "Derinkuyu underground city",
   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Derinkuyu_Underground_City_9910_Nevit.jpg/960px-Derinkuyu_Underground_City_9910_Nevit.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
@@ -83,9 +115,17 @@
   "title": "Jökulsárlón",
   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/J%C3%B6kuls%C3%A1rl%C3%B3n_lagoon_in_southeastern_Iceland.jpg/960px-J%C3%B6kuls%C3%A1rl%C3%B3n_lagoon_in_southeastern_Iceland.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
  },
+ "Doge's Palace": {
+  "title": "Doge's Palace",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/%28Venice%29_Doge%27s_Palace_and_campanile_of_St._Mark%27s_Basilica_facing_the_sea.jpg/960px-%28Venice%29_Doge%27s_Palace_and_campanile_of_St._Mark%27s_Basilica_facing_the_sea.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
  "Dom Luís I Bridge": {
   "title": "Dom Luís I Bridge",
   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Dom_Lu%C3%ADs_I_Bridge_%2836961760686%29.jpg/960px-Dom_Lu%C3%ADs_I_Bridge_%2836961760686%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ "DØP Amagertorv Copenhagen": {
+  "title": "commons:pølsevogn Copenhagen",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/P%C3%B8lsevogn_%28hot_dog_stand%29_in_Copenhagen%2C_1988.jpg/960px-P%C3%B8lsevogn_%28hot_dog_stand%29_in_Copenhagen%2C_1988.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
  },
  "Dōtonbori": {
   "title": "Dōtonbori",
@@ -107,6 +147,14 @@
   "title": "Ephesus",
   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Ephesus_Celsus_Library_Fa%C3%A7ade.jpg/960px-Ephesus_Celsus_Library_Fa%C3%A7ade.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
  },
+ "Esplanadi Helsinki": {
+  "title": "Esplanadi",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Esplanadin_puisto_2020.jpg/960px-Esplanadin_puisto_2020.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ "Fish and chips Paddington London": {
+  "title": "commons:fish and chips plate",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Fish_and_chips_plate_with_peas.jpg/960px-Fish_and_chips_plate_with_peas.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+ },
  "Fish Market Bergen": {
   "title": "commons:Fisketorget Bergen",
   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Norwegen_1998_%28117%29_Bergen-_Fisketorget_%2834160728933%29.jpg/960px-Norwegen_1998_%28117%29_Bergen-_Fisketorget_%2834160728933%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
@@ -118,6 +166,14 @@
  "Flåm Line": {
   "title": "Flåm Line",
   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Fl%C3%A5msbana.jpg/960px-Fl%C3%A5msbana.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ "Flåm Port": {
+  "title": "Flåm",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Aurlandsfjorden_fr%C3%A5_Sn%C3%B8vegen.jpg/960px-Aurlandsfjorden_fr%C3%A5_Sn%C3%B8vegen.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ "Fløibanen": {
+  "title": "Fløibanen",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/%22Die_einzige_Standseilbahn_Norwegens%22._07.jpg/960px-%22Die_einzige_Standseilbahn_Norwegens%22._07.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
  },
  "Florence Cathedral": {
   "title": "Florence Cathedral",
@@ -150,6 +206,10 @@
  "Ginkaku-ji": {
   "title": "Ginkaku-ji",
   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Ginkakuji_Kyoto03-r.jpg/960px-Ginkakuji_Kyoto03-r.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ "Glass Resort Rovaniemi": {
+  "title": "commons:aurora borealis Rovaniemi",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Rovaniemi_-_Aurora_Borealis.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
  },
  "Göreme": {
   "title": "Göreme",
@@ -191,17 +251,41 @@
   "title": "Gion",
   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/150124_Gion_Kyoto_Japan01s3.jpg/960px-150124_Gion_Kyoto_Japan01s3.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
  },
+ "Hans Christian Andersen statue City Hall Square Copenhagen": {
+  "title": "Copenhagen City Hall",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Copenhagen_City_Hall.jpg/960px-Copenhagen_City_Hall.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
  "Harpa Reykjavík": {
   "title": "Harpa (concert hall)",
   "image": "https://thumb.wikimedia.org/wikipedia/en/thumb/d/df/Harpa_Concert_Hall%2C_Reykjavik.jpg/960px-Harpa_Concert_Hall%2C_Reykjavik.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ "Hart Bageri Gammel Mønt Copenhagen": {
+  "title": "commons:kanelsnegl",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Cinnamon_bun_-_Black_Mocha_2024-01-08.jpg/960px-Cinnamon_bun_-_Black_Mocha_2024-01-08.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+ },
+ "Helsinki Cathedral": {
+  "title": "commons:Helsinki Cathedral Senate Square",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Helsinki_Senate_Square_and_Helsinki_Cathedral_in_May_2026.jpg/960px-Helsinki_Senate_Square_and_Helsinki_Cathedral_in_May_2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+ },
+ "Helsinki Central Station": {
+  "title": "Helsinki Central Station",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/HelsinkiStationEntranceAndClockTower.jpg/960px-HelsinkiStationEntranceAndClockTower.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
  },
  "Hierapolis": {
   "title": "Hierapolis",
   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Hierapolis_01.jpg/960px-Hierapolis_01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
  },
+ "Holeveien utsikt Krokkleiva": {
+  "title": "commons:Tyrifjorden view Krokkleiva",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Hole_IMG_5397_krokkleiva_mt_from_west.JPG/960px-Hole_IMG_5397_krokkleiva_mt_from_west.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+ },
  "House of the Virgin Mary": {
   "title": "House of the Virgin Mary",
   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/House_of_the_Virgin_Mary_%2813951299641%29_%28cropped%29.jpg/960px-House_of_the_Virgin_Mary_%2813951299641%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ "IKEA City Gallerian Stockholm": {
+  "title": "commons:Gallerian Hamngatan Stockholm",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Hamngatan_October_2025_01.jpg/960px-Hamngatan_October_2025_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
  },
  "İstiklal Avenue": {
   "title": "İstiklal Avenue",
@@ -219,9 +303,17 @@
   "title": "Kadıköy",
   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Haydarpasa_train_station_%28cropped%29.jpg/960px-Haydarpasa_train_station_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
  },
+ "Kamppi Shopping Centre Helsinki": {
+  "title": "Kamppi Center",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Kamppi_Center_II.jpg/960px-Kamppi_Center_II.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
  "Kansai International Airport": {
   "title": "Kansai International Airport",
   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/%E9%96%A2%E8%A5%BF%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF%E5%85%A8%E4%BD%93%E5%86%99%E7%9C%9F20220811.jpg/960px-%E9%96%A2%E8%A5%BF%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF%E5%85%A8%E4%BD%93%E5%86%99%E7%9C%9F20220811.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ "Kappeli Helsinki": {
+  "title": "commons:Kappeli Esplanadi Helsinki",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Kappeliesplanaadin_soittajalava-2021-10-29_15-04-08.jpg/960px-Kappeliesplanaadin_soittajalava-2021-10-29_15-04-08.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
  },
  "Kasuga-taisha": {
   "title": "Kasuga-taisha",
@@ -230,6 +322,10 @@
  "Keflavík International Airport": {
   "title": "Keflavík International Airport",
   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/SSJ100_Keflavik_runways_%285160518757%29.jpg/960px-SSJ100_Keflavik_runways_%285160518757%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ "King's Cross St Pancras London": {
+  "title": "commons:King's Cross station concourse",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/King%27s_Cross_Western_Concourse.jpg/960px-King%27s_Cross_Western_Concourse.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
  },
  "Kinkaku-ji": {
   "title": "Kinkaku-ji",
@@ -247,9 +343,17 @@
   "title": "Livraria Lello",
   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Livraria_Lello%2C_Porto.jpg/960px-Livraria_Lello%2C_Porto.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
  },
+ "Maiden's Tower": {
+  "title": "commons:Maiden's Tower Istanbul",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Maiden_tower%2C_Istanbul_%28P1100207%29.jpg/960px-Maiden_tower%2C_Istanbul_%28P1100207%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+ },
  "Manarola": {
   "title": "Manarola",
   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Manarola_NW_Cinque_Terre_Sep23_A7C_07233.jpg/960px-Manarola_NW_Cinque_Terre_Sep23_A7C_07233.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ "Meatballs for the People Stockholm": {
+  "title": "commons:Swedish meatballs lingonberry",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Holiday_Swedish_Meatballs_-_39843240661.jpg/960px-Holiday_Swedish_Meatballs_-_39843240661.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
  },
  "Mercado do Bolhão": {
   "title": "commons:Mercado do Bolhão Porto",
@@ -271,6 +375,10 @@
   "title": "Munch Museum",
   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/The_new_Munch_Museum_%28white_color_sign%29.jpg/960px-The_new_Munch_Museum_%28white_color_sign%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
  },
+ "MUNCH Museum Oslo": {
+  "title": "Munch Museum",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/The_new_Munch_Museum_%28white_color_sign%29.jpg/960px-The_new_Munch_Museum_%28white_color_sign%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
  "Murano": {
   "title": "Murano",
   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Murano_sunset.JPG/960px-Murano_sunset.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
@@ -287,9 +395,17 @@
   "title": "Nara Park",
   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Nara_Park_-_panoramio_%282%29.jpg/960px-Nara_Park_-_panoramio_%282%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
  },
+ "Nesbyen": {
+  "title": "Nesbyen",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Nesbyen%2C_Nes.jpg/960px-Nesbyen%2C_Nes.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
  "Nishiki Market": {
   "title": "Nishiki Market",
   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Nishiki_Ichiba_by_matsuyuki.jpg/960px-Nishiki_Ichiba_by_matsuyuki.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ "Nobel Prize Museum Stockholm": {
+  "title": "Nobel Prize Museum",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Nobel_Prize_Museum%2C_Stockholm_2024.jpg/960px-Nobel_Prize_Museum%2C_Stockholm_2024.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
  },
  "Nyhavn Copenhagen": {
   "title": "Nyhavn",
@@ -298,6 +414,18 @@
  "Old Harbour Reykjavík": {
   "title": "Reykjavík",
   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Reykjav%C3%ADk%2C_view_from_Hallgr%C3%ADmskirkja_%282%29.jpg/960px-Reykjav%C3%ADk%2C_view_from_Hallgr%C3%ADmskirkja_%282%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ "Old Market Hall Helsinki": {
+  "title": "Old Market Hall, Helsinki",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Vanha_kauppahalli_%2814092%29.jpg/960px-Vanha_kauppahalli_%2814092%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ "Olympia Terminal Helsinki": {
+  "title": "Olympia Terminal",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Olympiaterminaali_IMG_0746.jpg/960px-Olympiaterminaali_IMG_0746.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ "Oodi Helsinki Central Library": {
+  "title": "Helsinki Central Library Oodi",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Oodi_Library_%28Helsinki%2C_Finland%29.jpg/960px-Oodi_Library_%28Helsinki%2C_Finland%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
  },
  "Osaka Castle": {
   "title": "Osaka Castle",
@@ -327,6 +455,10 @@
   "title": "Pena Palace",
   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Sintra_-_Palacio_da_Pena_%2820332995770%29.jpg/960px-Sintra_-_Palacio_da_Pena_%2820332995770%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
  },
+ "Philosopher's Path": {
+  "title": "Philosopher's Walk",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Japan_Kyoto_philosophers_walk_DSC00297.jpg/960px-Japan_Kyoto_philosophers_walk_DSC00297.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
  "Piazza Navona": {
   "title": "Piazza Navona",
   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Piazza_Navona_%28Rome%29_at_night.jpg/960px-Piazza_Navona_%28Rome%29_at_night.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
@@ -338,6 +470,10 @@
  "Piazzale Michelangelo": {
   "title": "commons:Piazzale Michelangelo view Florence",
   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Vista_de_Florencia_desde_Piazzale_Michelangelo%2C_Italia%2C_2022-09-18%2C_DD_212-214_HDR.jpg/960px-Vista_de_Florencia_desde_Piazzale_Michelangelo%2C_Italia%2C_2022-09-18%2C_DD_212-214_HDR.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+ },
+ "Platform 9¾ King's Cross": {
+  "title": "commons:Platform 9 3/4 trolley",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Platform_9_3-4_%28King%27s_Cross_station%2C_London%2C_2014%29.jpg/960px-Platform_9_3-4_%28King%27s_Cross_station%2C_London%2C_2014%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
  },
  "Ponte Vecchio": {
   "title": "Ponte Vecchio",
@@ -379,9 +515,29 @@
   "title": "commons:Sannenzaka Kyoto",
   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Sannenzaka_street%2C_Kyoto_%283811257874%29.jpg/960px-Sannenzaka_street%2C_Kyoto_%283811257874%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
  },
+ "Santa Claus Main Post Office": {
+  "title": "Santa Claus' Main Post Office",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Rovaniemi_pajakyla_2.jpg/960px-Rovaniemi_pajakyla_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ "Santa Claus Office Rovaniemi": {
+  "title": "commons:Santa Claus Village Rovaniemi",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Santa_Claus_Village_%285306867729%29.jpg/960px-Santa_Claus_Village_%285306867729%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+ },
+ "Santa Claus Reindeer Rovaniemi": {
+  "title": "Reindeer",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Reinbukken_p%C3%A5_frisk_gr%C3%B8nt_beite._-_panoramio.jpg/960px-Reinbukken_p%C3%A5_frisk_gr%C3%B8nt_beite._-_panoramio.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ "Santa's Salmon Place Rovaniemi": {
+  "title": "commons:loimulohi",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Loimulohi_2023.jpg/960px-Loimulohi_2023.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+ },
  "São Bento railway station": {
   "title": "São Bento railway station",
   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Esta%C3%A7%C3%A3o_Ferrovi%C3%A1ria_de_Porto_-_S%C3%A3o_Bento.JPG/960px-Esta%C3%A7%C3%A3o_Ferrovi%C3%A1ria_de_Porto_-_S%C3%A3o_Bento.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ "Selfridges Oxford Street": {
+  "title": "Selfridges flagship store",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Selfridges_on_Oxford_Street_-_geograph.org.uk_-_2190127.jpg/960px-Selfridges_on_Oxford_Street_-_geograph.org.uk_-_2190127.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
  },
  "Seljalandsfoss": {
   "title": "Seljalandsfoss",
@@ -390,6 +546,10 @@
  "Sentiero Azzurro": {
   "title": "Cinque Terre",
   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Cinque_Terre_%28Italy%2C_October_2020%29_-_24_%2850543603956%29.jpg/960px-Cinque_Terre_%28Italy%2C_October_2020%29_-_24_%2850543603956%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ "Shake Shack Argyll Street London": {
+  "title": "commons:Oxford Circus",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/London_-_Oxford_Circus_-_View_West_into_Oxford_Street.jpg/960px-London_-_Oxford_Circus_-_View_West_into_Oxford_Street.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
  },
  "Şirince": {
   "title": "Şirince",
@@ -407,6 +567,14 @@
   "title": "Spice Bazaar",
   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Spice_Bazaar_Istanbul_Feb_2020%2C_img_2.jpg/960px-Spice_Bazaar_Istanbul_Feb_2020%2C_img_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
  },
+ "St. Peter's Basilica": {
+  "title": "St. Peter's Basilica",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Basilica_di_San_Pietro_in_Vaticano_September_2015-1a.jpg/960px-Basilica_di_San_Pietro_in_Vaticano_September_2015-1a.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ "Stegastein Viewpoint Aurland": {
+  "title": "Stegastein",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Stegastein_viewpoint_-_panoramio_%281%29.jpg/960px-Stegastein_viewpoint_-_panoramio_%281%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
  "Stockholm Central Station": {
   "title": "Stockholm Central Station",
   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Stockholm_dworzec_2.jpg/960px-Stockholm_dworzec_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
@@ -415,9 +583,29 @@
   "title": "Stockholm City Hall",
   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Stockholms_stadshus_February_2026_02.jpg/960px-Stockholms_stadshus_February_2026_02.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
  },
+ "Stockholm Palace": {
+  "title": "Stockholm Palace",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/The_Royal_Palace_%2815891592359%29.jpg/960px-The_Royal_Palace_%2815891592359%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ "Stockmann Helsinki": {
+  "title": "Stockmann, Helsinki centre",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Stockmann%2C_Helsinki_2013.jpg/960px-Stockmann%2C_Helsinki_2013.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ "Storkyrkan Stockholm": {
+  "title": "Storkyrkan",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Storkyrkan_2025_01.jpg/960px-Storkyrkan_2025_01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ "Strøget Copenhagen": {
+  "title": "Strøget",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Str%C3%B8get%2C_Copenhagen.jpg/960px-Str%C3%B8get%2C_Copenhagen.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
  "T-Centralen Stockholm": {
   "title": "T-Centralen metro station",
   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/T_Centralen_January_2015.jpg/960px-T_Centralen_January_2015.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ "Taoyuan International Airport Terminal 1": {
+  "title": "Taoyuan International Airport",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Exterior_of_Terminal_1%2C_Taoyuan_Airport_20141230.jpg/960px-Exterior_of_Terminal_1%2C_Taoyuan_Airport_20141230.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
  },
  "Temple of Artemis": {
   "title": "Temple of Artemis",
@@ -447,6 +635,10 @@
   "title": "Topkapı Palace",
   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Topkap%C4%B1_-_01.jpg/960px-Topkap%C4%B1_-_01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
  },
+ "Tower Bridge": {
+  "title": "Tower Bridge",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Tower_Bridge_at_Dawn.jpg/960px-Tower_Bridge_at_Dawn.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
  "Tram 28 Lisbon Martim Moniz": {
   "title": "Trams in Lisbon",
   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Lisbon-Day3-1_%2834184431096%29.jpg/960px-Lisbon-Day3-1_%2834184431096%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
@@ -463,6 +655,10 @@
   "title": "Tsūtenkaku",
   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/New_Tsutenkaku%2C_Osaka.jpg/960px-New_Tsutenkaku%2C_Osaka.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
  },
+ "Tvindefossen": {
+  "title": "Tvindefossen",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Cascada_Tvindefossen.jpg/960px-Cascada_Tvindefossen.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
  "Uçhisar Castle": {
   "title": "Uçhisar",
   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/U%C3%A7hisar%2C_Cappadocia_01.jpg/960px-U%C3%A7hisar%2C_Cappadocia_01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
@@ -474,6 +670,14 @@
  "Ulriken": {
   "title": "Ulriken",
   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Ulriken_-_panoramio.jpg/960px-Ulriken_-_panoramio.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ "Uspenski Cathedral": {
+  "title": "Uspenski Cathedral",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Catedral_Uspenski%2C_Helsinki%2C_Finlandia%2C_2012-08-14%2C_DD_03.JPG/960px-Catedral_Uspenski%2C_Helsinki%2C_Finlandia%2C_2012-08-14%2C_DD_03.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ "Vågen Bergen": {
+  "title": "Vågen, Bergen",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/View_from_Mt_Fl%C3%B8yen_showing_V%C3%A5gen_in_Bergen_Norway_20091013.JPG/960px-View_from_Mt_Fl%C3%B8yen_showing_V%C3%A5gen_in_Bergen_Norway_20091013.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
  },
  "Vasa Museum": {
   "title": "Vasa Museum",
@@ -507,9 +711,21 @@
   "title": "Vila Nova de Gaia",
   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/86922-Porto_%2848640131006%29.jpg/960px-86922-Porto_%2848640131006%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
  },
+ "Vøringfossen Hotel Eidfjord": {
+  "title": "Eidfjord (village)",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/P1000532Eidfjord.JPG/960px-P1000532Eidfjord.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ "Vøringsfossen": {
+  "title": "Vøringsfossen",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Voringsfossen_waterfall_at_Eidfjord%2C_Norway.jpg/960px-Voringsfossen_waterfall_at_Eidfjord%2C_Norway.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
  "Voss Norway": {
   "title": "Vossevangen",
   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Voss_-_Vangskyrkja_sett_fra_vest.jpg/960px-Voss_-_Vangskyrkja_sett_fra_vest.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+ },
+ "WayNor Lille Grensen 7 Oslo": {
+  "title": "commons:Karl Johans gate Oslo",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/00_7731_Oslo_-_Karl_Johans_gate.jpg/960px-00_7731_Oslo_-_Karl_Johans_gate.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
  },
  "Yasaka Shrine": {
   "title": "Yasaka Shrine",

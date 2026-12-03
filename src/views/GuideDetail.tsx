@@ -1,8 +1,9 @@
-import React, { useContext, useState } from 'react';
+import React, { useContext, useEffect, useState } from 'react';
 import { addDays, format } from 'date-fns';
+import { doc, getDoc } from 'firebase/firestore';
 import {
-  ArrowLeft, ArrowRight, CalendarDays, Clock, Gauge, Lightbulb, Loader2, MapPin, Sparkles, Sun,
-  Wallet,
+  ArrowLeft, ArrowRight, BedDouble, CalendarDays, Clock, ExternalLink, Gauge, Lightbulb, Loader2,
+  MapPin, Ship, Sparkles, Sun, TrainFront, Users, Wallet,
 } from 'lucide-react';
 import { toast } from '@/components/ui/sonner';
 import { Link, useLocation, useNavigate } from '@/lib/router';
@@ -10,16 +11,23 @@ import { cn } from '@/lib/utils';
 import { useI18n } from '@/lib/i18n';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { Calendar } from '@/components/ui/calendar';
+import Avatar from '@/components/ui/avatar';
 import {
   Dialog, DialogContent, DialogDescription, DialogTitle,
 } from '@/components/ui/dialog';
-import { findGuide, type Guide, type GuidePlace } from '@/data/guides';
+import {
+  findGuide, type Guide, type GuidePlace, type GuideStay,
+} from '@/data/guides';
 import wikiImage, { guidePlaceImage } from '@/data/wiki';
 import { useSignIn } from '@/components/Auth/SignInProvider';
 import SiteHeader from '../components/Headers/SiteHeader';
 import Footer from '../components/Footer';
 import UserContext from '../components/UserContextComponent';
-import { createSchedule } from '../lib/account-data';
+import { createSchedule, loadDocs } from '../lib/account-data';
+import db from '../utils/firebase-init';
+import type { Schedule, UserProfile } from '../types';
+
+type ApplyMode = 'plan' | 'record';
 
 function ApplyDialog({ guide, open, onOpenChange }: {
   guide: Guide; open: boolean; onOpenChange: (open: boolean) => void;
@@ -27,15 +35,25 @@ function ApplyDialog({ guide, open, onOpenChange }: {
   const { t } = useI18n();
   const user = useContext(UserContext);
   const navigate = useNavigate();
+  const [mode, setMode] = useState<ApplyMode>('plan');
+  const [title, setTitle] = useState(guide.title);
   const [start, setStart] = useState<Date | undefined>(() => addDays(new Date(), 30));
   const [saving, setSaving] = useState(false);
+  const today = new Date();
+  // A recorded trip must already be over.
+  const lastStart = addDays(today, -(guide.days - 1));
+
+  function switchMode(next: ApplyMode) {
+    setMode(next);
+    setStart(next === 'plan' ? addDays(today, 30) : undefined);
+  }
 
   async function create() {
-    if (!start || !user.uid) return;
+    if (!start || !user.uid || !title.trim()) return;
     setSaving(true);
     const id = await createSchedule({
       uid: user.uid,
-      title: guide.title,
+      title: title.trim(),
       embarkDate: format(start, 'yyyy-MM-dd'),
       endDate: format(addDays(start, guide.days - 1), 'yyyy-MM-dd'),
       tripDays: guide.itinerary.map((day) => ({
@@ -45,31 +63,123 @@ function ApplyDialog({ guide, open, onOpenChange }: {
           stay_time: place.stay,
         })),
       })),
+      guideId: mode === 'record' ? guide.id : undefined,
     });
-    toast.success(t('guides.created'));
+    toast.success(t(mode === 'record' ? 'guides.recorded' : 'guides.created'));
     navigate({ pathname: '/schedule', search: `?id=${id}` });
   }
 
+  const tab = (value: ApplyMode, label: string) => (
+    <button
+      type="button"
+      onClick={() => switchMode(value)}
+      aria-pressed={mode === value}
+      className={cn(
+        'h-[36px] rounded-[10px] border-0 text-[14px] font-semibold cursor-pointer transition-all',
+        mode === value ? 'bg-card text-foreground shadow-card' : 'bg-transparent text-muted-foreground',
+      )}
+    >
+      {label}
+    </button>
+  );
+
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="w-[400px]">
-        <DialogTitle>{t('guides.applyTitle', { title: guide.title })}</DialogTitle>
-        <DialogDescription>{t('guides.applyBody', { days: guide.days })}</DialogDescription>
-        <p className="m-0 mt-[16px] text-[13px] font-semibold text-muted-foreground">{t('guides.startDate')}</p>
+      <DialogContent className="w-[420px]">
+        <DialogTitle>{t(mode === 'record' ? 'guides.recordTitle' : 'guides.applyTitle', { title: guide.title })}</DialogTitle>
+        <DialogDescription>
+          {t(mode === 'record' ? 'guides.recordBody' : 'guides.applyBody', { days: guide.days })}
+        </DialogDescription>
+        <div className="mt-[14px] grid grid-cols-2 gap-[4px] rounded-[14px] bg-muted p-[4px]">
+          {tab('plan', t('guides.modePlan'))}
+          {tab('record', t('guides.modeRecord'))}
+        </div>
+        <label htmlFor="apply-title" className="mt-[14px] block text-[13px] font-semibold text-muted-foreground">
+          {t('newTrip.name')}
+        </label>
+        <input
+          id="apply-title"
+          value={title}
+          onChange={(e) => setTitle(e.target.value)}
+          className="mt-[6px] h-[42px] w-full rounded-[12px] border border-solid border-input bg-background px-[12px] text-[15px] text-foreground outline-none focus:border-primary"
+        />
+        <p className="m-0 mt-[14px] text-[13px] font-semibold text-muted-foreground">{t('guides.startDate')}</p>
         <div className="mt-[8px] flex justify-center rounded-[16px] bg-background p-[8px]">
-          <Calendar mode="single" selected={start} onSelect={setStart} disabled={{ before: new Date() }} defaultMonth={start} />
+          <Calendar
+            key={mode}
+            mode="single"
+            selected={start}
+            onSelect={setStart}
+            disabled={mode === 'plan' ? { before: today } : { after: lastStart }}
+            defaultMonth={start ?? (mode === 'plan' ? today : lastStart)}
+          />
         </div>
         {start && (
           <p className="m-0 mt-[10px] text-center text-[14px] font-semibold text-foreground">
             {`${format(start, 'yyyy/MM/dd')} – ${format(addDays(start, guide.days - 1), 'MM/dd')}`}
           </p>
         )}
-        <Button variant="holo" size="lg" className="mt-[16px] w-full" disabled={!start || saving} onClick={() => create()}>
+        <Button variant="holo" size="lg" className="mt-[16px] w-full" disabled={!start || !title.trim() || saving} onClick={() => create()}>
           {saving ? <Loader2 className="animate-spin" /> : <CalendarDays />}
-          {t('guides.create')}
+          {t(mode === 'record' ? 'guides.recordCreate' : 'guides.create')}
         </Button>
       </DialogContent>
     </Dialog>
+  );
+}
+
+/**
+ * The people who travelled the guide's source trip. Everyone counts towards
+ * the number; only those who opted in show their photo and name.
+ */
+function TripCompanions({ tripId }: { tripId: string }) {
+  const { t } = useI18n();
+  const user = useContext(UserContext);
+  const [members, setMembers] = useState<UserProfile[]>();
+  const [memberIds, setMemberIds] = useState<string[]>([]);
+
+  useEffect(() => {
+    let cancelled = false;
+    getDoc(doc(db, 'schedules', tripId)).then(async (snap) => {
+      const ids = (snap.data() as Schedule | undefined)?.members ?? [];
+      const profiles = await loadDocs<UserProfile>('users', ids);
+      if (!cancelled) { setMemberIds(ids); setMembers(profiles); }
+    }).catch(() => { /* the trip is private to its members */ });
+    return () => { cancelled = true; };
+  }, [tripId]);
+
+  if (!members?.length) return null;
+  const shown = members.filter((m) => m.show_on_guides);
+  const isMember = Boolean(user.uid && memberIds.includes(user.uid));
+
+  return (
+    <div className="mt-[18px] rounded-[18px] bg-muted p-[14px]">
+      <p className="m-0 flex items-center gap-[6px] text-[13px] font-semibold text-foreground">
+        <Users className="size-[15px] text-brand" />
+        {t('guides.companions', { count: memberIds.length })}
+      </p>
+      <div className="mt-[10px] flex items-center">
+        {shown.map((m) => (
+          <span key={m.user_id} title={m.name} className="-ml-[8px] first:ml-0 inline-flex">
+            <Avatar src={m.photo_url} name={m.name || m.email} className="h-[34px] w-[34px] ring-2 ring-card" />
+          </span>
+        ))}
+        {memberIds.length > shown.length && (
+          <span className="-ml-[8px] first:ml-0 inline-flex h-[34px] min-w-[34px] items-center justify-center rounded-full bg-card px-[8px] text-[12px] font-bold text-muted-foreground ring-2 ring-card">
+            {`+${memberIds.length - shown.length}`}
+          </span>
+        )}
+      </div>
+      {isMember && (
+        <Link
+          to={`/schedule?id=${tripId}`}
+          className="mt-[12px] inline-flex items-center gap-[4px] text-[13px] font-semibold text-brand [text-decoration:none] hover:underline"
+        >
+          {t('guides.openMyTrip')}
+          <ArrowRight className="size-[14px]" />
+        </Link>
+      )}
+    </div>
   );
 }
 
@@ -118,6 +228,41 @@ function StopPhoto({ place }: { place: GuidePlace }) {
       loading="lazy"
       className="h-[88px] w-[88px] shrink-0 rounded-[12px] bg-muted object-cover max-mobile:h-[72px] max-mobile:w-[72px]"
     />
+  );
+}
+
+const mapsLink = (query: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+
+const STAY_ICONS = { hotel: BedDouble, train: TrainFront, ship: Ship };
+
+/** Where the night is spent: hotel, night train or ferry. */
+function StayCard({ stay }: { stay: GuideStay }) {
+  const { t } = useI18n();
+  const Icon = STAY_ICONS[stay.kind];
+  return (
+    <div className="flex gap-[14px] rounded-[16px] border border-dashed border-primary/40 bg-primary/5 p-[12px] pr-[14px]">
+      <span className="flex size-[44px] shrink-0 items-center justify-center rounded-[12px] bg-holo text-white shadow-glow">
+        <Icon className="size-[20px]" />
+      </span>
+      <div className="min-w-0 flex-1">
+        <p className="m-0 text-[11px] font-bold uppercase tracking-[0.12em] text-brand">
+          {t(stay.kind === 'hotel' ? 'guides.stayHotel' : 'guides.stayOnboard')}
+        </p>
+        <p className="m-0 mt-[2px] text-[15px] font-bold text-foreground">{stay.name}</p>
+        {stay.note && <p className="m-0 mt-[4px] text-[14px] leading-[1.6] text-muted-foreground max-mobile:text-[13px]">{stay.note}</p>}
+        {stay.kind === 'hotel' && (
+          <a
+            href={stay.mapsUrl ?? mapsLink(stay.name)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-[6px] inline-flex items-center gap-[4px] text-[12px] font-semibold text-brand [text-decoration:none] hover:underline"
+          >
+            <ExternalLink className="size-[12px]" />
+            {t('guides.openMaps')}
+          </a>
+        )}
+      </div>
+    </div>
   );
 }
 
@@ -175,6 +320,20 @@ export default function GuideDetail() {
               {guide.title}
             </h1>
             <p className="m-0 mt-[10px] text-[18px] font-medium text-foreground">{guide.subtitle}</p>
+            {guide.author && (
+              <div className="mt-[14px] flex items-center gap-[10px] text-foreground">
+                <Avatar name={guide.author} decorative className="h-[36px] w-[36px] ring-2 ring-white/70" />
+                <div className="text-left leading-tight">
+                  <p className="m-0 text-[14px] font-bold">{guide.author}</p>
+                  {guide.travelledOn && (
+                    <p className="m-0 mt-[2px] inline-flex items-center gap-[4px] text-[12px] font-semibold text-muted-foreground">
+                      <CalendarDays className="size-[13px]" />
+                      {t('guides.travelledOn', { date: guide.travelledOn })}
+                    </p>
+                  )}
+                </div>
+              </div>
+            )}
             <div className="mt-[16px] flex flex-wrap gap-[8px]">
               {guide.tags.map((tag) => (
                 <span key={tag} className="rounded-full bg-glass px-[12px] py-[5px] text-[13px] font-semibold text-foreground backdrop-blur-md">{`#${tag}`}</span>
@@ -263,9 +422,19 @@ export default function GuideDetail() {
                             </span>
                           </div>
                           <p className="m-0 mt-[4px] text-[14px] leading-[1.6] text-muted-foreground max-mobile:text-[13px]">{place.note}</p>
+                          <a
+                            href={mapsLink(place.query)}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="mt-[6px] inline-flex items-center gap-[4px] text-[12px] font-semibold text-brand [text-decoration:none] hover:underline"
+                          >
+                            <MapPin className="size-[12px]" />
+                            {t('guides.openMaps')}
+                          </a>
                         </div>
                       </div>
                     ))}
+                    {day.stay && <StayCard stay={day.stay} />}
                   </div>
                 </li>
               ))}
@@ -300,6 +469,7 @@ export default function GuideDetail() {
               <Sparkles />
               {t('guides.customize')}
             </Link>
+            {guide.tripId && <TripCompanions tripId={guide.tripId} />}
           </aside>
         </div>
       </main>
