@@ -122,15 +122,26 @@ Walk around famous places in 360° Street View before you go, and add them to a 
 
 ## Run locally
 
+### Prerequisites
+
+- Node.js 20.9 or later and pnpm 9.15.4 (the version in `package.json`).
+- A Firebase project with **Authentication** (Google and email/password), **Cloud Firestore**, and **Cloud Storage** enabled. Add `localhost` to Firebase Authentication's authorized domains.
+- A Google Maps Platform API key with billing enabled and the Maps JavaScript, Places, Directions, and Geocoding APIs enabled.
+- An Anthropic API key if you want to use the AI itinerary planner and nearby-stop suggestions.
+
+### Setup
+
 ```bash
-cp .env.example .env   # fill in the values (see below)
+cp .env.example .env.local
 pnpm install
-pnpm dev               # http://localhost:3000
+pnpm dev
 ```
 
-`.env` needs the Google Maps key and the Firebase web config (`NEXT_PUBLIC_*`). The AI routes also need `ANTHROPIC_API_KEY` and `AI_ALLOWED_UIDS` (server-only, never prefixed with `NEXT_PUBLIC_`).
+Fill in `.env.local` with the Firebase web app config and Google Maps key. The variable names and optional AI settings are documented in [`.env.example`](./.env.example). Add your Firebase user ID to `AI_ALLOWED_UIDS` to enable the AI routes for your account; find it in Firebase Authentication after signing in once. Keep `ANTHROPIC_API_KEY` and the allowlist server-only; do not add the `NEXT_PUBLIC_` prefix to them. AI requests also require a valid Firebase sign-in.
 
-Other scripts: `pnpm build`, `pnpm start`, `pnpm typecheck`, `pnpm eslint`. The service worker only registers in production builds.
+Open [http://localhost:3000](http://localhost:3000). Without the Anthropic settings, the rest of the app can still be explored, but the AI features will be unavailable.
+
+Useful scripts: `pnpm typecheck`, `pnpm eslint`, `pnpm build`, and `pnpm start` (serve a production build). The service worker only registers in production builds.
 
 ## Project structure
 
