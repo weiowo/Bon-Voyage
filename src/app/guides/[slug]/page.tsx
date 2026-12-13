@@ -152,7 +152,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
               <AuthorBox className="mt-[32px] laptop:hidden" />
             </div>
             <aside className="max-laptop:hidden">
-              <div className="sticky top-[84px] flex flex-col gap-[16px]">
+              <div className="flex flex-col gap-[16px]">
                 <AuthorBox className="flex-wrap" />
                 {toc.length > 0 && (
                   <nav aria-label="本文目錄" className="rounded-[18px] bg-card p-[16px] shadow-card outline outline-border">
