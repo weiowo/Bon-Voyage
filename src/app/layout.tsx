@@ -20,6 +20,16 @@ export const metadata: Metadata = {
   title: 'Weiwei 的旅遊攻略｜Bon Voyage',
   description: '自助旅行攻略：行程怎麼排、住哪裡、怎麼買票、花多少錢。冰島、北歐、土耳其、清邁，一鍵套用到你的行程。',
   applicationName: 'Bon Voyage',
+  authors: [{ name: 'Weiwei', url: 'https://www.instagram.com/wei.travel.diary/' }],
+  creator: 'Weiwei',
+  alternates: { types: { 'application/rss+xml': '/feed.xml' } },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1,
+    },
+  },
   openGraph: {
     type: 'website',
     siteName: 'Bon Voyage',

@@ -66,10 +66,12 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
 
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'Article',
+    '@type': 'BlogPosting',
     headline: post.title,
     description: post.description,
-    image,
+    image: [image],
+    keywords: post.tags.join(', '),
+    articleSection: POST_TYPES[post.type],
     datePublished: post.date,
     dateModified: post.updated,
     inLanguage: 'zh-TW',
@@ -128,6 +130,8 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
                 <img
                   src={post.coverUrl}
                   alt={post.title}
+                  fetchPriority="high"
+                  decoding="async"
                   className="aspect-[16/9] w-full rounded-[20px] object-cover"
                 />
                 {post.coverCreditHtml && (

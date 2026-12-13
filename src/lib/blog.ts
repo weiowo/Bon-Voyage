@@ -159,7 +159,7 @@ const directive = {
           credit ? `<span class="post-credit-line">${credit}</span>` : '',
         ].join('');
         return `<figure class="post-figure"><img src="${escapeHtml(url)}" `
-          + `alt="${escapeHtml(second || '')}" loading="lazy" />`
+          + `alt="${escapeHtml(second || '旅行照片')}" loading="lazy" decoding="async" />`
           + `${caption ? `<figcaption>${caption}</figcaption>` : ''}</figure>\n`;
       }
       case 'day':
