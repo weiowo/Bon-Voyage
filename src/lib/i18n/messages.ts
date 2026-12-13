@@ -5,7 +5,7 @@ const zhTW = {
   'lang.name': '繁體中文',
 
   'nav.vr': 'VR 專區',
-  'nav.guides': '推薦行程',
+  'nav.guides': '攻略',
   'nav.attractions': '熱門景點',
   'nav.articles': '熱門遊記',
   'nav.food': '美食特搜',
@@ -390,6 +390,13 @@ const zhTW = {
   'profile.showOnGuides': '在攻略上顯示我',
   'profile.showOnGuidesHint': '如果你參加的行程被整理成攻略，攻略頁會顯示你的頭像和名字。沒打開時只算進人數。',
   'nav.blog': '旅遊日記',
+  'planner.edit': '編輯',
+  'guides.writtenTitle': 'Wei 的完整攻略',
+  'guides.curatedTitle': '精選行程',
+  'schedules.removeMember': '移除 {name}',
+  'schedules.removeMemberConfirm': '要把 {name} 移出這趟行程嗎？',
+  'schedules.removeMemberAction': '移除',
+  'schedules.memberRemoved': '已移除 {name}',
 };
 
 export type MessageKey = keyof typeof zhTW;
@@ -784,6 +791,13 @@ const en: Messages = {
   'profile.showOnGuides': 'Show me on guides',
   'profile.showOnGuidesHint': 'When a trip you were on becomes a guide, show your photo and name on it. Otherwise you only count towards the number of travellers.',
   'nav.blog': 'Travel diary',
+  'planner.edit': 'Edit',
+  'guides.writtenTitle': 'Written guides',
+  'guides.curatedTitle': 'Curated trips',
+  'schedules.removeMember': 'Remove {name}',
+  'schedules.removeMemberConfirm': 'Remove {name} from this trip?',
+  'schedules.removeMemberAction': 'Remove',
+  'schedules.memberRemoved': 'Removed {name}',
 };
 
 const ja: Messages = {
@@ -1175,6 +1189,13 @@ const ja: Messages = {
   'profile.showOnGuides': 'ガイドに自分を表示',
   'profile.showOnGuidesHint': '参加した旅がガイドになったとき、写真と名前を表示します。オフの場合は人数にだけ含まれます。',
   'nav.blog': '旅の日記',
+  'planner.edit': '編集',
+  'guides.writtenTitle': '著者の完全ガイド',
+  'guides.curatedTitle': '厳選旅程',
+  'schedules.removeMember': '{name} を外す',
+  'schedules.removeMemberConfirm': '{name} を旅程から外しますか？',
+  'schedules.removeMemberAction': '外す',
+  'schedules.memberRemoved': '{name} を外しました',
 };
 
 export const LOCALES = ['zh-TW', 'en', 'ja'] as const;

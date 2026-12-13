@@ -43,6 +43,8 @@ const collisionDetection: CollisionDetection = (args) => {
 };
 
 interface ItineraryEditorProps {
+  /** Viewing only: no dragging, adding, deleting or editing text and times. */
+  readOnly?: boolean;
   days: TripDay[];
   embarkDate: string;
   selectedDay: number;
@@ -69,14 +71,14 @@ function useDayLabel(embarkDate: string) {
 }
 
 function DayTab({
-  day, index, active, label, onSelect, onDelete, deleteLabel,
+  day, index, active, label, onSelect, onDelete, deleteLabel, readOnly = false,
 }: {
   day: TripDay; index: number; active: boolean; label: { date: string; weekday: string };
-  onSelect: () => void; onDelete: () => void; deleteLabel: string;
+  onSelect: () => void; onDelete: () => void; deleteLabel: string; readOnly?: boolean;
 }) {
   const {
     attributes, listeners, setNodeRef, transform, transition, isDragging, isOver,
-  } = useSortable({ id: dayId(day) });
+  } = useSortable({ id: dayId(day), disabled: readOnly });
   return (
     <div
       ref={setNodeRef}
@@ -90,11 +92,11 @@ function DayTab({
         type="button"
         onClick={onSelect}
         // eslint-disable-next-line react/jsx-props-no-spreading
-        {...attributes}
+        {...(readOnly ? {} : attributes)}
         // eslint-disable-next-line react/jsx-props-no-spreading
-        {...listeners}
+        {...(readOnly ? {} : listeners)}
         className={cn(
-          `flex h-[64px] w-[88px] cursor-grab flex-col items-center justify-center rounded-[16px] border
+          `flex h-[64px] w-[88px] flex-col items-center justify-center rounded-[16px] border
           border-solid text-center transition-all active:cursor-grabbing`,
           active
             ? 'border-transparent bg-holo text-white shadow-glow'
@@ -108,30 +110,32 @@ function DayTab({
         <span className="text-[15px] font-bold leading-tight">{label.date}</span>
         <span className={cn('text-[11px]', active ? 'text-white/80' : 'text-muted-foreground')}>{label.weekday}</span>
       </button>
-      <button
-        type="button"
-        aria-label={deleteLabel}
-        title={deleteLabel}
-        onClick={onDelete}
-        className={`absolute -right-[6px] -top-[6px] hidden h-[22px] w-[22px] items-center justify-center rounded-full
-          border-0 bg-pink text-white cursor-pointer shadow-card group-hover:inline-flex`}
-      >
-        <X className="size-[13px]" />
-      </button>
+      {!readOnly && (
+        <button
+          type="button"
+          aria-label={deleteLabel}
+          title={deleteLabel}
+          onClick={onDelete}
+          className={`absolute -right-[6px] -top-[6px] hidden h-[22px] w-[22px] items-center justify-center rounded-full
+            border-0 bg-pink text-white cursor-pointer shadow-card group-hover:inline-flex`}
+        >
+          <X className="size-[13px]" />
+        </button>
+      )}
     </div>
   );
 }
 
 function PlaceCard({
-  place, index, onUpdate, onDelete, overlay = false,
+  place, index, onUpdate, onDelete, overlay = false, readOnly = false,
 }: {
-  place: SchedulePlace; index: number; overlay?: boolean;
+  place: SchedulePlace; index: number; overlay?: boolean; readOnly?: boolean;
   onUpdate?: (patch: Partial<SchedulePlace>) => void; onDelete?: () => void;
 }) {
   const { t } = useI18n();
   const {
     attributes, listeners, setNodeRef, setActivatorNodeRef, transform, transition, isDragging,
-  } = useSortable({ id: place.localKey ?? `place-${index}`, disabled: overlay });
+  } = useSortable({ id: place.localKey ?? `place-${index}`, disabled: overlay || readOnly });
   const mapsUrl = googleMapsUrl(place);
 
   return (
@@ -144,30 +148,36 @@ function PlaceCard({
         overlay && 'rotate-[1.5deg] shadow-glow outline-primary',
       )}
     >
-      <button
-        type="button"
-        ref={setActivatorNodeRef}
-        aria-label={t('planner.dragHandle')}
-        // eslint-disable-next-line react/jsx-props-no-spreading
-        {...attributes}
-        // eslint-disable-next-line react/jsx-props-no-spreading
-        {...listeners}
-        className="flex w-[22px] shrink-0 cursor-grab touch-none items-center justify-center rounded-[8px] border-0 bg-transparent text-muted-foreground hover:bg-muted hover:text-foreground active:cursor-grabbing"
-      >
-        <GripVertical className="size-[18px]" />
-      </button>
+      {readOnly ? (
+        <span className="w-[10px] shrink-0" aria-hidden="true" />
+      ) : (
+        <button
+          type="button"
+          ref={setActivatorNodeRef}
+          aria-label={t('planner.dragHandle')}
+          // eslint-disable-next-line react/jsx-props-no-spreading
+          {...attributes}
+          // eslint-disable-next-line react/jsx-props-no-spreading
+          {...listeners}
+          className="flex w-[22px] shrink-0 cursor-grab touch-none items-center justify-center rounded-[8px] border-0 bg-transparent text-muted-foreground hover:bg-muted hover:text-foreground active:cursor-grabbing"
+        >
+          <GripVertical className="size-[18px]" />
+        </button>
+      )}
       <span className="mt-[2px] inline-flex h-[30px] w-[30px] shrink-0 items-center justify-center rounded-full bg-holo text-[14px] font-bold text-white">
         {index + 1}
       </span>
       <div className="min-w-0 flex-1">
         <input
           value={place.place_title}
+          readOnly={readOnly}
           placeholder={t('planner.namePlaceholder')}
           onChange={(e) => onUpdate?.({ place_title: e.target.value })}
           className="w-full rounded-[8px] border-0 bg-transparent px-[6px] py-[3px] text-[16px] font-bold text-foreground outline-none hover:bg-muted focus:bg-muted"
         />
         <input
           value={place.place_address}
+          readOnly={readOnly}
           placeholder={t('planner.addressPlaceholder')}
           onChange={(e) => onUpdate?.({ place_address: e.target.value })}
           className="w-full truncate rounded-[8px] border-0 bg-transparent px-[6px] py-[2px] text-[13px] text-muted-foreground outline-none hover:bg-muted focus:bg-muted"
@@ -179,6 +189,7 @@ function PlaceCard({
             min={0}
             max={1440}
             step={15}
+            readOnly={readOnly}
             value={place.stay_time}
             aria-label={t('planner.minUnit')}
             onChange={(e) => onUpdate?.({ stay_time: Math.min(1440, Number(e.target.value) || 0) })}
@@ -200,15 +211,17 @@ function PlaceCard({
             <MapPin className="size-[17px]" />
           </a>
         )}
-        <button
-          type="button"
-          aria-label={t('planner.deletePlace')}
-          title={t('planner.deletePlace')}
-          onClick={onDelete}
-          className="inline-flex h-[32px] w-[32px] items-center justify-center rounded-full border-0 bg-transparent text-muted-foreground cursor-pointer hover:bg-pink hover:text-white"
-        >
-          <Trash2 className="size-[16px]" />
-        </button>
+        {!readOnly && (
+          <button
+            type="button"
+            aria-label={t('planner.deletePlace')}
+            title={t('planner.deletePlace')}
+            onClick={onDelete}
+            className="inline-flex h-[32px] w-[32px] items-center justify-center rounded-full border-0 bg-transparent text-muted-foreground cursor-pointer hover:bg-pink hover:text-white"
+          >
+            <Trash2 className="size-[16px]" />
+          </button>
+        )}
       </div>
     </div>
   );
@@ -229,12 +242,14 @@ function Leg({ distance, duration }: { distance?: string; duration?: string }) {
 
 /** Day tabs plus the selected day's stops, all reorderable by drag and drop. */
 export default function ItineraryEditor({
-  days, embarkDate, selectedDay, distance, duration, onSelectDay, onAddDay, onDeleteDay,
-  onChangeDays, onUpdatePlace, onDeletePlace,
+  readOnly = false, days, embarkDate, selectedDay, distance, duration, onSelectDay, onAddDay,
+  onDeleteDay, onChangeDays, onUpdatePlace, onDeletePlace,
 }: ItineraryEditorProps) {
   const { t } = useI18n();
   const dayLabel = useDayLabel(embarkDate);
   const [activeId, setActiveId] = useState<string>();
+  // Always the same sensors (dnd-kit warns if their number changes). In read-only mode
+  // no drag handle is rendered, so nothing can start a drag.
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 6 } }),
     useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
@@ -306,21 +321,26 @@ export default function ItineraryEditor({
               onSelect={() => onSelectDay(index)}
               onDelete={() => onDeleteDay(index)}
               deleteLabel={t('planner.deleteDay')}
+              readOnly={readOnly}
             />
           ))}
         </SortableContext>
-        <button
-          type="button"
-          onClick={onAddDay}
-          aria-label={t('planner.addDay')}
-          title={t('planner.addDay')}
-          className="inline-flex h-[64px] w-[52px] shrink-0 items-center justify-center rounded-[16px] border border-dashed border-border bg-transparent text-muted-foreground cursor-pointer hover:border-primary hover:text-brand"
-        >
-          <Plus className="size-[20px]" />
-        </button>
+        {!readOnly && (
+          <button
+            type="button"
+            onClick={onAddDay}
+            aria-label={t('planner.addDay')}
+            title={t('planner.addDay')}
+            className="inline-flex h-[64px] w-[52px] shrink-0 items-center justify-center rounded-[16px] border border-dashed border-border bg-transparent text-muted-foreground cursor-pointer hover:border-primary hover:text-brand"
+          >
+            <Plus className="size-[20px]" />
+          </button>
+        )}
       </div>
 
-      <p className="m-0 px-[22px] pb-[6px] text-left text-[12px] text-muted-foreground">{t('planner.dragHint')}</p>
+      {!readOnly && (
+        <p className="m-0 px-[22px] pb-[6px] text-left text-[12px] text-muted-foreground">{t('planner.dragHint')}</p>
+      )}
 
       <div className="flex flex-col px-[16px] pb-[16px]">
         {places.length === 0 && (
@@ -340,6 +360,7 @@ export default function ItineraryEditor({
               <PlaceCard
                 place={place}
                 index={index}
+                readOnly={readOnly}
                 onUpdate={(patch) => onUpdatePlace(selectedDay, index, patch)}
                 onDelete={() => onDeletePlace(selectedDay, index)}
               />

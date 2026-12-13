@@ -12,6 +12,13 @@ if (process.env.VERCEL_ENV === 'production' && !process.env.NEXT_PUBLIC_GOOGLE_A
 }
 
 const nextConfig: NextConfig = {
+  async redirects() {
+    // The travel diary moved under the guides; keep the old addresses working.
+    return [
+      { source: '/blog', destination: '/guides', permanent: true },
+      { source: '/blog/:path*', destination: '/guides/:path*', permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

@@ -71,4 +71,4 @@ tags: [伊斯坦堡, 聖索菲亞, 藍色清真寺, 加拉達石塔, 博斯普�
 - **烤肉**：Ortaklar Kebap Restaurant
 - **下午茶**：Hafiz Mustafa 1864
 
-接下來往卡帕多奇亞：[卡帕多奇亞三天攻略](/blog/turkey-cappadocia)。完整 10 天路線：[土耳其 10 天自助行程](/blog/turkey-10-day-itinerary)。
+接下來往卡帕多奇亞：[卡帕多奇亞三天攻略](/guides/turkey-cappadocia)。完整 10 天路線：[土耳其 10 天自助行程](/guides/turkey-10-day-itinerary)。

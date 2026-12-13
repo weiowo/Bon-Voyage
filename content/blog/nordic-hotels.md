@@ -50,7 +50,7 @@ tags: [北歐住宿, 機場飯店, 玻璃屋, 峽灣, 聖誕老人村]
 
 ## 瑞典
 
-10/9 在 **Tallink Silja Symphony 郵輪**上過夜：16:45 從赫爾辛基出發，隔天 10:00 到斯德哥爾摩，船上有自助晚餐、可以看波羅的海日落。細節看：[北歐搭夜車與郵輪攻略](/blog/nordic-night-train-and-ferry)。
+10/9 在 **Tallink Silja Symphony 郵輪**上過夜：16:45 從赫爾辛基出發，隔天 10:00 到斯德哥爾摩，船上有自助晚餐、可以看波羅的海日落。細節看：[北歐搭夜車與郵輪攻略](/guides/nordic-night-train-and-ferry)。
 
 @hotel Clarion Hotel Arlanda Airport Terminal | 就在 Arlanda 機場航廈旁，走過去就能報到。不含早餐，可以前一晚先買好，或在航廈內解決。 | Clarion Hotel Arlanda Airport Terminal
 
@@ -63,4 +63,4 @@ tags: [北歐住宿, 機場飯店, 玻璃屋, 峽灣, 聖誕老人村]
 1. **機場飯店**連續住好幾晚（哥本哈根、卑爾根、斯德哥爾摩），隔天搭早班機最安心。
 2. **自駕途中**挑有停車位的小旅館與公寓，峽灣邊的房間夜景很棒。
 3. **夜車與郵輪**各省一晚住宿，也省下交通時間。
-4. 住宿搭配的每天行程在這篇：[北歐五國 13 天自助行程](/blog/nordic-13-day-itinerary)。
+4. 住宿搭配的每天行程在這篇：[北歐五國 13 天自助行程](/guides/nordic-13-day-itinerary)。

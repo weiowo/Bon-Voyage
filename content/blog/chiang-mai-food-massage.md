@@ -55,4 +55,4 @@ tags: [清邁美食, 必比登, 泰北咖哩麵, 山竹冰沙, 清邁按摩]
 
 ## 路線怎麼排
 
-三天的完整順序在這篇：[清邁 4 天 3 夜自由行](/blog/chiang-mai-4-day-itinerary)。市集與逛街看這篇：[清邁市集](/blog/chiang-mai-markets)。
+三天的完整順序在這篇：[清邁 4 天 3 夜自由行](/guides/chiang-mai-4-day-itinerary)。市集與逛街看這篇：[清邁市集](/guides/chiang-mai-markets)。

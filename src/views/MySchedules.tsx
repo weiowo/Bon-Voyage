@@ -1,10 +1,10 @@
 import React, { useContext, useEffect, useState } from 'react';
 import {
-  arrayUnion, collection, doc, getDocs, query, updateDoc, where,
+  arrayRemove, arrayUnion, collection, doc, getDocs, query, updateDoc, where,
 } from 'firebase/firestore';
 import {
   ArrowUpRight, CalendarDays, Loader2, MapPin, NotebookPen, Plane, Plus, Search, Trash2,
-  UserPlus,
+  UserPlus, X,
 } from 'lucide-react';
 import { toast } from '@/components/ui/sonner';
 import { Link, useNavigate } from '@/lib/router';
@@ -100,6 +100,23 @@ function ScheduleDetail({ schedule }: { schedule: Schedule }) {
   const members = useMembers(schedule.schedule_id);
   const [inviteOpen, setInviteOpen] = useState(false);
   const [writing, setWriting] = useState(false);
+  const isOwner = schedule.schedule_creator_user_id === user.uid;
+
+  /** Only the trip's creator can remove travel buddies; the account itself is kept. */
+  async function removeMember(member: UserProfile) {
+    await updateDoc(doc(db, 'schedules', schedule.schedule_id), { members: arrayRemove(member.user_id) });
+    await updateDoc(doc(db, 'users', member.user_id), { owned_schedule_ids: arrayRemove(schedule.schedule_id) })
+      .catch(() => {});
+    toast.success(t('schedules.memberRemoved', { name: member.name || member.email }));
+  }
+
+  function askRemoveMember(member: UserProfile) {
+    const name = member.name || member.email;
+    toast.warning(t('schedules.removeMemberConfirm', { name }), {
+      duration: 8000,
+      action: { label: t('schedules.removeMemberAction'), onClick: () => { removeMember(member); } },
+    });
+  }
 
   async function writeArticle() {
     if (!user.uid) return;
@@ -141,12 +158,23 @@ function ScheduleDetail({ schedule }: { schedule: Schedule }) {
           </p>
           <div className="flex flex-wrap items-center gap-[8px]">
             {members.map((member) => (
-              <span key={member.user_id || member.email} title={member.name || member.email} className="inline-flex">
+              <span key={member.user_id || member.email} title={member.name || member.email} className="relative inline-flex">
                 <Avatar
                   src={member.photo_url}
                   name={member.name || member.email}
                   className="h-[40px] w-[40px] ring-2 ring-card shadow-card"
                 />
+                {isOwner && member.user_id !== user.uid && (
+                  <button
+                    type="button"
+                    aria-label={t('schedules.removeMember', { name: member.name || member.email })}
+                    title={t('schedules.removeMember', { name: member.name || member.email })}
+                    onClick={() => askRemoveMember(member)}
+                    className="absolute -right-[4px] -top-[4px] inline-flex h-[18px] w-[18px] items-center justify-center rounded-full border-0 bg-pink text-white cursor-pointer shadow-card"
+                  >
+                    <X className="size-[11px]" />
+                  </button>
+                )}
               </span>
             ))}
             <button

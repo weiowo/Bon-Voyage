@@ -20,7 +20,7 @@
 - [Features](#features)
   - [Explore an interactive globe](#explore-an-interactive-globe)
   - [Curated trip guides](#curated-trip-guides)
-  - [Travel diary](#travel-diary)
+  - [Written guides](#written-guides)
   - [Plan a trip](#plan-a-trip)
   - [Travel together](#travel-together)
   - [My travel passport](#my-travel-passport)
@@ -53,9 +53,9 @@ Hand-written, day-by-day routes with a photo for every stop, how long to stay, p
 
 ![A guide day with stops and tonight's stay](./readme_assets/v2/guide-day.webp)
 
-### Travel diary
+### Written guides
 
-Long-form guides written by the author, as static pages that search engines can read: itineraries, car rental, lodging, shopping lists and single attractions for Iceland, Turkey, Chiang Mai and the Nordics. Each post is a markdown file in `content/blog` with hotel and ticket cards that link out to Booking.com, Agoda, Klook and KKday, a table of contents, Open Graph tags, Article structured data and a sitemap.
+Long-form guides written by the author, shown on the guides page, as static pages that search engines can read: itineraries, car rental, lodging, shopping lists and single attractions for Iceland, Turkey, Chiang Mai and the Nordics. Each post is a markdown file in `content/blog` with hotel and ticket cards that link out to Booking.com, Agoda, Klook and KKday, a table of contents, Open Graph tags, Article structured data and a sitemap.
 
 ### Plan a trip
 

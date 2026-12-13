@@ -44,4 +44,4 @@ tags: [傑古沙龍, 冰河湖, 鑽石冰沙灘, 瓦特納冰川, 冰島南岸]
 
 ## 同一天的住宿
 
-我們住在 Hotel Skaftafell，離冰河湖開車約 45 分鐘，也是隔天去冰川健行的集合點附近。住宿細節看這篇：[冰島 10 晚住宿整理](/blog/iceland-hotels)。完整環島路線：[冰島自駕 10 天環島行程](/blog/iceland-ring-road-itinerary)。
+我們住在 Hotel Skaftafell，離冰河湖開車約 45 分鐘，也是隔天去冰川健行的集合點附近。住宿細節看這篇：[冰島 10 晚住宿整理](/guides/iceland-hotels)。完整環島路線：[冰島自駕 10 天環島行程](/guides/iceland-ring-road-itinerary)。

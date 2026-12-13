@@ -26,7 +26,7 @@ tags: [冰島預算, 冰島花費, 旅費, 機票, 自駕]
 
 ## 住宿 23,615（平均每晚 2,147）
 
-住宿的每一晚明細在這裡：[冰島 10 晚住宿整理](/blog/iceland-hotels)。
+住宿的每一晚明細在這裡：[冰島 10 晚住宿整理](/guides/iceland-hotels)。
 
 ## 交通 60,598
 
@@ -42,7 +42,7 @@ tags: [冰島預算, 冰島花費, 旅費, 機票, 自駕]
 | 阿姆斯特丹機場到市區來回火車票 | 415 |
 | 阿姆斯特丹一日交通券 | 310 |
 
-租車的細節：[冰島租車自駕心得](/blog/iceland-car-rental)。
+租車的細節：[冰島租車自駕心得](/guides/iceland-car-rental)。
 
 ## 行程門票與 tour 19,139
 
@@ -56,7 +56,7 @@ tags: [冰島預算, 冰島花費, 旅費, 機票, 自駕]
 | 梵谷博物館門票 | 751 |
 | 維京聚落參觀（蝙蝠山、天空之鏡） | 230 |
 
-**tour 與溫泉是最大的花費**。黃金圈、冰川健行、藍湖與遊湖的介紹在這幾篇：[黃金圈](/blog/iceland-golden-circle)、[藍湖](/blog/iceland-blue-lagoon)、[冰河湖與鑽石冰沙灘](/blog/iceland-jokulsarlon-diamond-beach)。
+**tour 與溫泉是最大的花費**。黃金圈、冰川健行、藍湖與遊湖的介紹在這幾篇：[黃金圈](/guides/iceland-golden-circle)、[藍湖](/guides/iceland-blue-lagoon)、[冰河湖與鑽石冰沙灘](/guides/iceland-jokulsarlon-diamond-beach)。
 
 ## 餐食與其他 7,773
 
@@ -82,4 +82,4 @@ tags: [冰島預算, 冰島花費, 旅費, 機票, 自駕]
 3. **住公寓與木屋，自己煮飯**。
 4. **tour 與溫泉挑重點**：預算有限的話，可以只選一兩個。
 
-完整行程在這裡：[冰島自駕 10 天環島行程](/blog/iceland-ring-road-itinerary)。
+完整行程在這裡：[冰島自駕 10 天環島行程](/guides/iceland-ring-road-itinerary)。

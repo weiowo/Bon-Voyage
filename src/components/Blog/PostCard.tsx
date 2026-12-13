@@ -1,13 +1,13 @@
 import Link from 'next/link';
 import { Clock } from 'lucide-react';
-import { DESTINATIONS, POST_TYPES, type PostMeta } from '@/lib/blog';
+import { DESTINATIONS, POST_TYPES, type PostMeta } from '@/lib/blog-meta';
 
 /** Photo card linking to a travel diary post. */
 export default function PostCard({ post }: { post: PostMeta }) {
   const destination = DESTINATIONS[post.destination];
   return (
     <Link
-      href={`/blog/${post.slug}`}
+      href={`/guides/${post.slug}`}
       className="group flex flex-col overflow-hidden rounded-[22px] bg-card text-left text-foreground shadow-card outline outline-border transition-all duration-300 [text-decoration:none] hover:-translate-y-[3px] hover:shadow-glow"
     >
       <div className="relative aspect-[16/10] overflow-hidden bg-muted">

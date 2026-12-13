@@ -68,4 +68,4 @@ tags: [冰島行前準備, 打包清單, 冰島冬天, 防水保暖]
 
 @note 行李要記得用電子秤量重量，回程會帶很多伴手禮；冰島的魚子醬牙膏、巧克力、羊毛製品都很好買，可以在最後幾天再一起買。
 
-買什麼可以看這篇：[冰島必買伴手禮](/blog/iceland-souvenirs)。完整的行程與時間表：[冰島自駕 10 天環島行程](/blog/iceland-ring-road-itinerary)。
+買什麼可以看這篇：[冰島必買伴手禮](/guides/iceland-souvenirs)。完整的行程與時間表：[冰島自駕 10 天環島行程](/guides/iceland-ring-road-itinerary)。

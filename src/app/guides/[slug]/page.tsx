@@ -27,10 +27,10 @@ export async function generateMetadata(
   const { slug } = await params;
   const post = getPost(slug);
   if (!post) return {};
-  const url = `${SITE_URL}/blog/${slug}`;
+  const url = `${SITE_URL}/guides/${slug}`;
   const image = post.coverUrl.startsWith('/') ? `${SITE_URL}${post.coverUrl}` : post.coverUrl;
   return {
-    title: `${post.title}｜${AUTHOR.blogName}`,
+    title: `${post.title}｜Bon Voyage 攻略`,
     description: post.description,
     keywords: [DESTINATIONS[post.destination]?.name, POST_TYPES[post.type], ...post.tags]
       .filter((k): k is string => Boolean(k)),
@@ -71,7 +71,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
     inLanguage: 'zh-TW',
     author: { '@type': 'Person', name: AUTHOR.name, url: AUTHOR.instagramUrl },
     publisher: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
-    mainEntityOfPage: `${SITE_URL}/blog/${post.slug}`,
+    mainEntityOfPage: `${SITE_URL}/guides/${post.slug}`,
   };
 
   return (
@@ -81,9 +81,9 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
       <main className="min-h-[100vh] bg-background pb-[20px] pt-[60px]">
         <article className="mx-auto w-[min(1100px,calc(100%-32px))] pt-[32px] text-left">
           <nav aria-label="breadcrumb" className="flex flex-wrap items-center gap-[4px] text-[13px] text-muted-foreground">
-            <Link href="/blog" className="text-muted-foreground [text-decoration:none] hover:text-foreground">旅遊日記</Link>
+            <Link href="/guides" className="text-muted-foreground [text-decoration:none] hover:text-foreground">攻略</Link>
             <ChevronRight className="size-[14px]" />
-            <Link href={`/blog/destination/${post.destination}`} className="text-muted-foreground [text-decoration:none] hover:text-foreground">
+            <Link href={`/guides/destination/${post.destination}`} className="text-muted-foreground [text-decoration:none] hover:text-foreground">
               {destination?.name ?? post.destination}
             </Link>
           </nav>

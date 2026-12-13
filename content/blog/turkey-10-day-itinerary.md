@@ -35,7 +35,7 @@ tags: [土耳其自助, 10天行程, 伊斯坦堡, 卡帕多奇亞, 棉堡, 博�
 
 ## DAY 3：Fener & Balat，飛卡帕多奇亞
 
-早餐在 Peyk Away Coffee，下午逛 **Fener & Balat 街區**，下午茶去 Cafe Naftalin K（貓貓咖啡），傍晚搭機前往卡帕多奇亞。伊斯坦堡的景點整理在這篇：[伊斯坦堡 2-3 天景點整理](/blog/turkey-istanbul)。
+早餐在 Peyk Away Coffee，下午逛 **Fener & Balat 街區**，下午茶去 Cafe Naftalin K（貓貓咖啡），傍晚搭機前往卡帕多奇亞。伊斯坦堡的景點整理在這篇：[伊斯坦堡 2-3 天景點整理](/guides/turkey-istanbul)。
 
 @hotel Caftan Cave Suites | 卡帕多奇亞的洞穴飯店，有漂亮的天台，我們住 2 晚。 | Caftan Cave Suites Cappadocia
 
@@ -45,13 +45,13 @@ tags: [土耳其自助, 10天行程, 伊斯坦堡, 卡帕多奇亞, 棉堡, 博�
 
 ## DAY 5：地下城、鴿子谷，飛代尼茲利
 
-凌晨再到飯店露台看熱氣球，早餐在飯店。下午去**德林庫尤地下城、鴿子谷**，下午茶在 OLD CAPPADOCIA CAFE，下午搭機前往代尼茲利。卡帕多奇亞的三天詳細看這篇：[卡帕多奇亞三天攻略](/blog/turkey-cappadocia)。
+凌晨再到飯店露台看熱氣球，早餐在飯店。下午去**德林庫尤地下城、鴿子谷**，下午茶在 OLD CAPPADOCIA CAFE，下午搭機前往代尼茲利。卡帕多奇亞的三天詳細看這篇：[卡帕多奇亞三天攻略](/guides/turkey-cappadocia)。
 
 @hotel Laodikya Hotel | 在棉堡所在的代尼茲利，離巴士總站不到 3 分鐘。 | Laodikya Oteli Denizli
 
 ## DAY 6：棉堡＋希拉波利斯、代尼茲利、土耳其浴
 
-早餐後去**棉堡＋希拉波利斯古城**。午餐 RAMAZAN USTA'NIN YERİ，下午在城市公園散步、逛街，再去 Lara Form Spa 洗**土耳其浴**，晚餐 Baget Burger - Çınar Şubesi，甜點 Milklaç。細節看這篇：[棉堡與代尼茲利攻略](/blog/turkey-pamukkale-denizli)。
+早餐後去**棉堡＋希拉波利斯古城**。午餐 RAMAZAN USTA'NIN YERİ，下午在城市公園散步、逛街，再去 Lara Form Spa 洗**土耳其浴**，晚餐 Baget Burger - Çınar Şubesi，甜點 Milklaç。細節看這篇：[棉堡與代尼茲利攻略](/guides/turkey-pamukkale-denizli)。
 
 ## DAY 7：Flixbus 到博德魯姆
 
@@ -61,7 +61,7 @@ tags: [土耳其自助, 10天行程, 伊斯坦堡, 卡帕多奇亞, 棉堡, 博�
 
 ## DAY 8：博德魯姆城堡與古劇場
 
-早餐在飯店，去**博德魯姆城堡、水下考古博物館、古劇場**，下午茶 Gaya Social Bodrum，晚餐 Churchill Bodrum。詳細看這篇：[博德魯姆兩天攻略](/blog/turkey-bodrum)。
+早餐在飯店，去**博德魯姆城堡、水下考古博物館、古劇場**，下午茶 Gaya Social Bodrum，晚餐 Churchill Bodrum。詳細看這篇：[博德魯姆兩天攻略](/guides/turkey-bodrum)。
 
 ## DAY 9-10：回程與杜拜轉機
 

@@ -55,7 +55,7 @@ function ApplyDialog({ guide, open, onOpenChange }: {
       })),
     });
     toast.success(t('guides.created'));
-    navigate({ pathname: '/schedule', search: `?id=${id}` });
+    navigate({ pathname: '/schedule', search: `?id=${id}&edit=1` });
   }
 
   return (

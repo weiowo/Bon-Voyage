@@ -4,52 +4,17 @@ import path from 'node:path';
 import matter from 'gray-matter';
 import { Marked } from 'marked';
 import wikiImage from '@/data/wiki';
+import type { PostMeta, PostType } from './blog-meta';
 import {
   linkFor, PLATFORM_LABEL, relFor, type LinkTarget,
 } from './affiliate';
 
-// Travel diary posts live in content/blog/*.md (one file per post; the file
+// Travel diary posts live in content/guides/*.md (one file per post; the file
 // name is the URL slug). They are read at build time, so every post becomes a
 // static page that search engines can read.
 
-export const POST_TYPES = {
-  itinerary: '行程攻略',
-  car: '租車自駕',
-  stay: '住宿推薦',
-  shopping: '必買清單',
-  spot: '景點介紹',
-  food: '美食',
-  tips: '行前準備',
-  diary: '旅行心得',
-} as const;
-export type PostType = keyof typeof POST_TYPES;
-
-export const DESTINATIONS: Record<string, { name: string; flag: string; intro: string }> = {
-  iceland: { name: '冰島', flag: '🇮🇸', intro: '環島自駕、冰河、瀑布與極光。' },
-  turkey: { name: '土耳其', flag: '🇹🇷', intro: '伊斯坦堡、卡帕多奇亞熱氣球、棉堡與愛琴海。' },
-  'chiang-mai': { name: '清邁', flag: '🇹🇭', intro: '古城、市集、按摩與泰北美食。' },
-  nordic: { name: '北歐', flag: '🇩🇰', intro: '丹麥、挪威、芬蘭、瑞典，自駕峽灣與北極夜車。' },
-};
-
-export interface PostMeta {
-  slug: string;
-  title: string;
-  description: string;
-  destination: string;
-  type: PostType;
-  /** yyyy-MM-dd */
-  date: string;
-  updated: string;
-  /** Wikipedia article title for the cover photo, or a /path to your own photo. */
-  cover: string;
-  coverUrl: string;
-  /** Link to the photo's Wikimedia page when the cover is not your own photo. */
-  coverCredit?: string;
-  tags: string[];
-  /** id of a trip guide that can be applied to the reader's own trips */
-  guide?: string;
-  minutes: number;
-}
+export { POST_TYPES, DESTINATIONS } from './blog-meta';
+export type { PostType, PostMeta } from './blog-meta';
 
 export interface Post extends PostMeta {
   html: string;
@@ -108,7 +73,7 @@ const linkButton = (target: LinkTarget, query: string) => `<a class="post-btn po
 // Block directives, one per line:
 //   @hotel 名稱 | 說明 | 搜尋用文字(選填)      -> hotel card with Booking / Agoda / Maps links
 //   @ticket 名稱 | 說明 | 搜尋用文字(選填)     -> ticket card with Klook / KKday links
-//   @photo wiki:Title 或 /blog/x.webp | 說明   -> figure
+//   @photo wiki:Title 或 /guides/x.webp | 說明   -> figure
 //   @note 文字                                 -> highlighted tip
 const directive = {
   name: 'directive',
