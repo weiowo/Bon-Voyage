@@ -29,7 +29,7 @@ tags: [雷克雅維克, 哈格林姆教堂, 哈帕音樂廳, 冰島美食, 熱�
 
 ## 3. Laugavegur 購物街
 
-@photo wiki:Laugavegur | 購物街 Laugavegur
+@photo wiki:Laugavegur (Reykjavík) | 購物街 Laugavegur
 
 冰島最熱鬧的購物街，可以買到各式各樣的伴手禮，也有不少好吃的餐廳和有趣的小店，沿路還能看到俏皮的塗鴉。想感受當地人的生活步調，走這條街就對了！買什麼可以看：[冰島必買伴手禮](/guides/iceland-souvenirs)。
 

@@ -53,7 +53,7 @@ tags: [冰島伴手禮, 必買, 火山鹽, 帕芬鳥, 冰島毛衣]
 
 ## 在哪裡買？
 
-@photo wiki:Laugavegur | 雷克雅維克的購物街
+@photo wiki:Laugavegur (Reykjavík) | 雷克雅維克的購物街
 
 - **超市**（我們常去 Netto、Kronan、小豬超市）：魚子醬牙膏、巧克力、甘草糖、可樂
 - **雷克雅維克 Laugavegur 街**：紀念品店、毛衣、帕芬鳥周邊
