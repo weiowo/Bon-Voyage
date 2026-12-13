@@ -5,12 +5,20 @@ import { AUTHOR } from '@/lib/site';
 export default function AuthorBox({ className = '' }: { className?: string }) {
   return (
     <div className={`flex items-start gap-[14px] rounded-[20px] bg-card p-[16px] text-left shadow-card outline outline-border ${className}`}>
-      <span
-        aria-hidden="true"
-        className="inline-flex size-[52px] shrink-0 items-center justify-center rounded-full bg-holo font-display text-[22px] font-bold text-white"
-      >
-        W
-      </span>
+      {AUTHOR.photo ? (
+        <img
+          src={AUTHOR.photo}
+          alt={AUTHOR.name}
+          className="size-[52px] shrink-0 rounded-full object-cover shadow-card"
+        />
+      ) : (
+        <span
+          aria-hidden="true"
+          className="inline-flex size-[52px] shrink-0 items-center justify-center rounded-full bg-holo font-display text-[22px] font-bold text-white"
+        >
+          W
+        </span>
+      )}
       <div className="min-w-0 flex-1">
         <p className="m-0 text-[14px] leading-[1.8] text-foreground">{AUTHOR.intro}</p>
         <p className="m-0 mt-[8px] text-[13px] text-muted-foreground">

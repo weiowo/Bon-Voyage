@@ -9,6 +9,7 @@ import PostCard from '../components/Blog/PostCard';
 import BlogHeader from '../components/Blog/BlogHeader';
 import Footer from '../components/Footer';
 import GuideCard from '../components/Guides/GuideCard';
+import AuthorIntro from '../components/Guides/AuthorIntro';
 
 const TAGS = [...new Set(GUIDES.flatMap((guide) => guide.tags))];
 
@@ -42,6 +43,7 @@ export default function Guides({ posts = [] }: { posts?: PostMeta[] }) {
             {t('guides.description')}
           </p>
         </section>
+        <AuthorIntro />
         {posts.length > 0 && (
           <section className="mx-auto mt-[40px] w-[min(1180px,calc(100%-32px))]">
             <div className="mt-[12px] flex flex-wrap gap-[8px]">
