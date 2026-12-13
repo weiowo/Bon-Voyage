@@ -395,6 +395,7 @@ const zhTW = {
   'planner.fromGuide': '這趟已整理成攻略：{title}',
   'profile.showOnGuides': '在攻略上顯示我',
   'profile.showOnGuidesHint': '如果你參加的行程被整理成攻略，攻略頁會顯示你的頭像和名字。沒打開時只算進人數。',
+  'nav.blog': '旅遊日記',
 };
 
 export type MessageKey = keyof typeof zhTW;
@@ -794,6 +795,7 @@ const en: Messages = {
   'planner.fromGuide': 'Written up as a guide: {title}',
   'profile.showOnGuides': 'Show me on guides',
   'profile.showOnGuidesHint': 'When a trip you were on becomes a guide, show your photo and name on it. Otherwise you only count towards the number of travellers.',
+  'nav.blog': 'Travel diary',
 };
 
 const ja: Messages = {
@@ -1190,6 +1192,7 @@ const ja: Messages = {
   'planner.fromGuide': 'ガイドになりました：{title}',
   'profile.showOnGuides': 'ガイドに自分を表示',
   'profile.showOnGuidesHint': '参加した旅がガイドになったとき、写真と名前を表示します。オフの場合は人数にだけ含まれます。',
+  'nav.blog': '旅の日記',
 };
 
 export const LOCALES = ['zh-TW', 'en', 'ja'] as const;

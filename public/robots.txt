@@ -1,3 +1,13 @@
 # https://www.robotstxt.org/robotstxt.html
 User-agent: *
-Disallow:
+Disallow: /api/
+Disallow: /profile
+Disallow: /my-schedules
+Disallow: /my-articles
+Disallow: /my-favorites
+Disallow: /passport
+Disallow: /schedule
+Disallow: /choose-date
+Disallow: /edit
+
+Sitemap: https://bon-voyage-virid.vercel.app/sitemap.xml

@@ -15,6 +15,16 @@ for (const file of readdirSync(DATA_DIR).filter((f) => f.endsWith('.ts'))) {
   }
 }
 
+// Travel diary posts: `cover: Title` in the front matter and `@photo wiki:Title | caption` lines.
+const BLOG_DIR = new URL('../content/blog/', import.meta.url);
+try {
+  for (const file of readdirSync(BLOG_DIR).filter((f) => f.endsWith('.md'))) {
+    const text = readFileSync(new URL(file, BLOG_DIR), 'utf8');
+    for (const [, title] of text.matchAll(/^cover: (?!\/)(.+)$/gm)) titles.add(title.trim());
+    for (const [, title] of text.matchAll(/^@photo wiki:([^|\n]+)/gm)) titles.add(title.trim());
+  }
+} catch { /* no posts yet */ }
+
 let existing = {};
 try { existing = JSON.parse(readFileSync(OUT, 'utf8')); } catch { /* first run */ }
 const todo = [...titles].filter((t) => !existing[t]);

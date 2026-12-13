@@ -3,6 +3,7 @@ import Script from 'next/script';
 import { DM_Sans, Space_Grotesk } from 'next/font/google';
 import type { ReactNode } from 'react';
 import Providers from './providers';
+import { SITE_URL } from '../lib/site';
 import './globals.css';
 // Shared modal/loader classes used by several views; CRA loaded all CSS globally.
 import '../views/animation.css';
@@ -14,6 +15,7 @@ const body = DM_Sans({ subsets: ['latin'], variable: '--font-body', display: 'sw
 const heading = Space_Grotesk({ subsets: ['latin'], variable: '--font-heading', display: 'swap' });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: 'Bon Voyage--旅遊查詢、行程規劃',
   description: 'A world exploring and trip planning website.',
   applicationName: 'Bon Voyage',
