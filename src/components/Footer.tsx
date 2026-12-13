@@ -1,4 +1,8 @@
+'use client';
+
 import { Plane } from 'lucide-react';
+import InstagramIcon from '@/components/Blog/InstagramIcon';
+import { AUTHOR } from '@/lib/site';
 import tw from '@/lib/tw';
 import { useI18n } from '@/lib/i18n';
 
@@ -17,6 +21,15 @@ function Footer() {
         <Plane className="size-[15px] -rotate-45 text-brand" />
         Bon Voyage
       </span>
+      <a
+        href={AUTHOR.instagramUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-flex items-center gap-[6px] text-muted-foreground [text-decoration:none] hover:text-foreground"
+      >
+        <InstagramIcon className="size-[15px]" />
+        {`@${AUTHOR.instagram}`}
+      </a>
       <span>{t('footer.copyright')}</span>
     </FooterComponent>
   );

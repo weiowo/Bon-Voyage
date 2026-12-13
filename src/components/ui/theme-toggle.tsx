@@ -6,7 +6,7 @@ import { Moon, Sun } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useI18n } from '@/lib/i18n';
 
-/** Switches between light and dark; the first visit follows the system setting. */
+/** Switches between light and dark; the site starts out dark. */
 export default function ThemeToggle({ className }: { className?: string }) {
   const { resolvedTheme, setTheme } = useTheme();
   const { t } = useI18n();

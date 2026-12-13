@@ -4,7 +4,7 @@ import { getDownloadURL, ref, uploadBytes } from 'firebase/storage';
 import { doc, updateDoc } from 'firebase/firestore';
 import { useTheme } from 'next-themes';
 import {
-  Camera, Check, Heart, Loader2, LogOut, Monitor, Moon, NotebookPen, Pencil, Plane, Sun,
+  Camera, Check, Heart, Loader2, LogOut, Moon, NotebookPen, Pencil, Plane, Sun,
 } from 'lucide-react';
 import { toast } from '@/components/ui/sonner';
 import { useNavigate } from '@/lib/router';
@@ -178,12 +178,11 @@ function Profile() {
           <div>
             <p className="m-0 mb-[10px] text-[13px] font-semibold text-muted-foreground">{t('profile.theme')}</p>
             <Segmented
-              value={(mounted ? theme : 'system') ?? 'system'}
+              value={(mounted && theme === 'light') ? 'light' : 'dark'}
               onChange={setTheme}
               options={[
                 { value: 'light', label: t('profile.theme.light'), icon: Sun },
                 { value: 'dark', label: t('profile.theme.dark'), icon: Moon },
-                { value: 'system', label: t('profile.theme.system'), icon: Monitor },
               ]}
             />
           </div>

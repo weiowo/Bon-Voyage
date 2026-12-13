@@ -219,3 +219,126 @@ code {
   0%, 55%, 100% { width: 0; height: 0; }
   25% { width: 38px; height: 38px; }
 }
+
+/* Travel diary posts: the markdown body is rendered to HTML, so style its tags. */
+.post-body {
+  color: var(--foreground);
+  font-size: 17px;
+  line-height: 1.95;
+  overflow-wrap: anywhere;
+}
+.post-body > :first-child { margin-top: 0; }
+.post-body h2 {
+  margin: 2.4em 0 0.6em;
+  padding-top: 0.2em;
+  font-family: var(--font-display);
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  scroll-margin-top: 84px;
+  border-left: 5px solid var(--primary);
+  padding-left: 14px;
+}
+.post-body h3 {
+  margin: 1.8em 0 0.4em;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.4;
+  scroll-margin-top: 84px;
+}
+.post-body p { margin: 1em 0; }
+.post-body a { color: var(--brand); font-weight: 600; text-underline-offset: 3px; }
+.post-body ul, .post-body ol { margin: 1em 0; padding-left: 1.4em; }
+.post-body li { margin: 0.35em 0; }
+.post-body li::marker { color: var(--primary); }
+.post-body blockquote {
+  margin: 1.4em 0;
+  padding: 0.6em 1.1em;
+  border-left: 4px solid var(--accent);
+  border-radius: 0 12px 12px 0;
+  background: var(--muted);
+  color: var(--muted-foreground);
+}
+.post-body blockquote p { margin: 0.4em 0; }
+.post-body hr { margin: 2.4em 0; border: 0; border-top: 1px solid var(--border); }
+.post-body strong { font-weight: 700; }
+.post-body code {
+  padding: 0.1em 0.4em;
+  border-radius: 6px;
+  background: var(--muted);
+  font-size: 0.9em;
+}
+.post-body table {
+  display: block;
+  max-width: 100%;
+  margin: 1.4em 0;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.post-body th, .post-body td {
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+  white-space: nowrap;
+}
+.post-body td:last-child:not(:first-child) { white-space: normal; min-width: 160px; }
+.post-body th { background: var(--muted); font-weight: 700; }
+.post-body .post-figure { margin: 1.6em 0; }
+.post-body .post-figure img { display: block; width: 100%; border-radius: 18px; box-shadow: 0 8px 24px -10px hsl(var(--shadow-color) / 0.4); }
+.post-body .post-figure figcaption {
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.6;
+  text-align: center;
+  color: var(--muted-foreground);
+}
+.post-body .post-credit { color: var(--muted-foreground); font-weight: 400; }
+.post-body .post-note {
+  margin: 1.4em 0;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  font-size: 15px;
+  line-height: 1.8;
+}
+.post-body .post-note::before { content: '小提醒　'; font-weight: 700; color: var(--accent); }
+.post-body .post-card {
+  margin: 1.4em 0;
+  padding: 16px 18px;
+  border: 1px dashed color-mix(in srgb, var(--primary) 45%, transparent);
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--primary) 6%, transparent);
+}
+.post-body .post-card p { margin: 0; }
+.post-body .post-card-label { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; color: var(--brand); }
+.post-body .post-card-title { margin-top: 2px !important; font-family: var(--font-display); font-size: 19px; font-weight: 700; line-height: 1.4; }
+.post-body .post-card-note { margin-top: 6px !important; font-size: 15px; line-height: 1.8; color: var(--muted-foreground); }
+.post-body .post-card-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.post-body .post-btn {
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--foreground);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.post-body .post-btn:hover { border-color: var(--primary); box-shadow: 0 4px 14px -6px var(--primary); }
+.post-body .post-btn-booking, .post-body .post-btn-agoda, .post-body .post-btn-klook, .post-body .post-btn-kkday {
+  border-color: transparent;
+  background-image: linear-gradient(115deg, var(--holo-a), var(--holo-b) 50%, var(--holo-c));
+  color: #fff;
+}
+@media (max-width: 800px) {
+  .post-body { font-size: 16px; }
+  .post-body h2 { font-size: 23px; }
+}

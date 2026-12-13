@@ -1,9 +1,11 @@
+'use client';
+
 import React, { useContext, useEffect, useState } from 'react';
 import { toast } from '@/components/ui/sonner';
 import { signOut } from 'firebase/auth';
 import {
   BookOpen, CalendarRange, Compass, Download, Glasses, Heart, Languages, LogIn, LogOut, Menu,
-  NotebookPen,
+  Newspaper, NotebookPen,
   Plane, Stamp, UserRound, X,
 } from 'lucide-react';
 import { useNavigate, Link, useLocation } from '@/lib/router';
@@ -23,6 +25,9 @@ import useInstallPrompt from '../../lib/pwa';
 import { auth } from '../../utils/firebase-init';
 
 const NAV_ITEMS: { label: MessageKey; to: string; path: string; icon: typeof Compass }[] = [
+  {
+    label: 'nav.blog', to: '/blog', path: '/blog', icon: Newspaper,
+  },
   {
     label: 'nav.guides', to: '/guides', path: '/guides', icon: Compass,
   },
@@ -113,7 +118,8 @@ function SiteHeader() {
 
         <nav className="ml-auto flex items-center gap-[2px] max-tablet:hidden">
           {NAV_ITEMS.map(({ label, to, path }) => {
-            const active = pathname === path;
+            // The diary has sub-pages (/blog/<post>), the rest are single pages.
+            const active = pathname === path || (path === '/blog' && pathname.startsWith('/blog'));
             return (
               <Link
                 key={path}

@@ -11,7 +11,7 @@
 
 **Try it: [bon-voyage-virid.vercel.app](https://bon-voyage-virid.vercel.app/)**
 
-- Demo account: `traveler@gmail.com` / `travelergogo123` (or "Use the demo account" in the sign-in dialog). AI features are enabled for this account.
+- Demo account: `traveler@gmail.com` / `travelergogo123` (or "Use the demo account" in the sign-in dialog). AI features work for any signed-in account.
 - Works in 繁體中文, English and 日本語, in light and dark mode, and can be installed as an app.
 
 ## Contents
@@ -20,6 +20,7 @@
 - [Features](#features)
   - [Explore an interactive globe](#explore-an-interactive-globe)
   - [Curated trip guides](#curated-trip-guides)
+  - [Travel diary](#travel-diary)
   - [Plan a trip](#plan-a-trip)
   - [Travel together](#travel-together)
   - [My travel passport](#my-travel-passport)
@@ -51,6 +52,10 @@ Hand-written, day-by-day routes with a photo for every stop, how long to stay, p
 ![Guide list](./readme_assets/v2/guides.webp)
 
 ![A guide day with stops and tonight's stay](./readme_assets/v2/guide-day.webp)
+
+### Travel diary
+
+Long-form guides written by the author, as static pages that search engines can read: itineraries, car rental, lodging, shopping lists and single attractions for Iceland, Turkey, Chiang Mai and the Nordics. Each post is a markdown file in `content/blog` with hotel and ticket cards that link out to Booking.com, Agoda, Klook and KKday, a table of contents, Open Graph tags, Article structured data and a sitemap.
 
 ### Plan a trip
 
@@ -137,7 +142,7 @@ pnpm install
 pnpm dev
 ```
 
-Fill in `.env.local` with the Firebase web app config and Google Maps key. The variable names and optional AI settings are documented in [`.env.example`](./.env.example). Add your Firebase user ID to `AI_ALLOWED_UIDS` to enable the AI routes for your account; find it in Firebase Authentication after signing in once. Keep `ANTHROPIC_API_KEY` and the allowlist server-only; do not add the `NEXT_PUBLIC_` prefix to them. AI requests also require a valid Firebase sign-in.
+Fill in `.env.local` with the Firebase web app config and Google Maps key. The variable names and optional AI settings are documented in [`.env.example`](./.env.example). Set `ANTHROPIC_API_KEY` to enable the AI routes; any signed-in user can use them, up to `AI_DAILY_LIMIT` calls a day (default 10). Keep the key server-only: do not add the `NEXT_PUBLIC_` prefix. Set a monthly spend limit in the Anthropic Console as the hard cap.
 
 Open [http://localhost:3000](http://localhost:3000). Without the Anthropic settings, the rest of the app can still be explored, but the AI features will be unavailable.
 

@@ -10,21 +10,12 @@ function adminAuth() {
   return getAuth(app);
 }
 
-/** Firebase UIDs allowed to call the AI routes, from `AI_ALLOWED_UIDS` (comma-separated). */
-function allowedUids(): Set<string> {
-  return new Set(
-    (process.env.AI_ALLOWED_UIDS ?? '')
-      .split(',')
-      .map((uid) => uid.trim())
-      .filter(Boolean),
-  );
-}
-
-const DAILY_LIMIT = Number(process.env.AI_DAILY_LIMIT ?? 30);
+// Every signed-in user may use the AI routes, up to this many calls a day.
+const DAILY_LIMIT = Number(process.env.AI_DAILY_LIMIT ?? 10);
 
 // Best-effort per-instance counter. Serverless instances don't share memory, so
 // this is a guard against runaway loops, not a hard quota; the hard cap is the
-// monthly spend limit set in the Anthropic Console.
+// monthly spend limit set in the Anthropic Console (Spend limits).
 const usage = new Map<string, { day: string; count: number }>();
 
 function takeQuota(uid: string): boolean {
@@ -48,7 +39,7 @@ function deny(status: number, error: string): AiAuthResult {
 }
 
 /**
- * Checks the `Authorization: Bearer <Firebase ID token>` header and the UID allowlist.
+ * Checks the `Authorization: Bearer <Firebase ID token>` header and the daily quota.
  * Pass `consume: false` for checks that should not count against the daily quota.
  */
 export async function authorizeAiRequest(
@@ -66,7 +57,6 @@ export async function authorizeAiRequest(
     return deny(401, '登入狀態已失效，請重新登入');
   }
 
-  if (!allowedUids().has(uid)) return deny(403, 'AI 功能目前只開放測試帳號使用');
   if (consume && !takeQuota(uid)) return deny(429, '今天的 AI 使用次數已達上限，明天再試試');
   return { ok: true, uid };
 }

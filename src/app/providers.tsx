@@ -59,7 +59,15 @@ export default function Providers({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+    // Dark by default, whatever the device prefers. A new storage key resets the
+    // earlier "follow the system" choice; people can still switch to light.
+    <ThemeProvider
+      attribute="class"
+      defaultTheme="dark"
+      enableSystem={false}
+      storageKey="bv-theme"
+      disableTransitionOnChange
+    >
       <I18nProvider>
         <UserContext.Provider value={user}>
           <SignInProvider authReady={authReady} refreshUser={refreshUser}>
