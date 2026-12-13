@@ -10,7 +10,7 @@ const zhTW = {
   'search.placeholder': '搜尋國家、城市、景點或主題…',
   'search.empty': '找不到符合的攻略',
   'search.close': '關閉搜尋',
-  'nav.guides': '攻略',
+  'nav.guides': '行程攻略',
   'nav.attractions': '熱門景點',
   'nav.articles': '熱門遊記',
   'nav.food': '美食特搜',
