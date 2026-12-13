@@ -287,8 +287,13 @@ code {
 }
 .post-body td:last-child:not(:first-child) { white-space: normal; min-width: 160px; }
 .post-body th { background: var(--muted); font-weight: 700; }
-.post-body .post-figure { margin: 1.6em 0; }
-.post-body .post-figure img { display: block; width: 100%; border-radius: 18px; box-shadow: 0 8px 24px -10px hsl(var(--shadow-color) / 0.4); }
+/* Inline photos sit in a side column: text wraps beside them on desktop, stacks on phones. */
+.post-body .post-figure { margin: 1.2em 0; }
+.post-body .post-figure img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 16px; box-shadow: 0 8px 24px -10px hsl(var(--shadow-color) / 0.4); }
+@media (min-width: 1001px) {
+  .post-body .post-figure { float: right; width: 300px; margin: 0.3em 0 1em 28px; }
+}
+.post-body::after { content: ''; display: block; clear: both; }
 .post-body .post-figure figcaption {
   margin-top: 8px;
   font-size: 13px;
