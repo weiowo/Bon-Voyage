@@ -135,7 +135,7 @@ function ChooseDate() {
       members: [user.uid],
       deleted: false,
     });
-    navigate({ pathname: '/schedule', search: `?id=${createNewScheduleData.id}` });
+    navigate({ pathname: '/schedule', search: `?id=${createNewScheduleData.id}&edit=1` });
     const createNewChatRoomData = doc(collection(db, 'chat_rooms'));
     await setDoc(createNewChatRoomData, {
       chat_room_id: createNewChatRoomData.id,

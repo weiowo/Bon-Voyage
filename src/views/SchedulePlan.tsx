@@ -5,7 +5,7 @@ import React, {
   useEffect, useState, useRef, useCallback,
 } from 'react';
 import {
-  ArrowLeft, ArrowRight, BookOpen, Check, Plus,
+  ArrowLeft, ArrowRight, BookOpen, Check, Pencil, Plus,
 } from 'lucide-react';
 import { toast } from '@/components/ui/sonner';
 import {
@@ -127,6 +127,8 @@ function SchedulePlan() {
   const [isEditing, setIsEditing] = useState(false);
   const { search } = useLocation();
   const existScheduleId = new URLSearchParams(search).get('id');
+  // Opening a trip shows it read-only; "編輯" unlocks changes. New trips open editable (edit=1).
+  const [editing, setEditing] = useState(() => new URLSearchParams(search).get('edit') === '1');
   const aiAllowed = useAiAccess();
   const { t } = useI18n();
 
@@ -251,16 +253,39 @@ function SchedulePlan() {
                   </p>
                 )}
               </div>
-              <button
-                type="button"
-                onClick={() => setCompletedScheduleToDb()}
-                className={`inline-flex h-[38px] shrink-0 items-center gap-[6px] rounded-full px-[16px] text-[14px] font-semibold cursor-pointer transition-all ${isEditing
-                  ? 'border-0 bg-holo text-white shadow-glow'
-                  : 'border border-solid border-border bg-card text-foreground'}`}
-              >
-                <Check className="size-[15px]" />
-                {t('planner.save')}
-              </button>
+              {editing ? (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => setCompletedScheduleToDb()}
+                    className={`inline-flex h-[38px] shrink-0 items-center gap-[6px] rounded-full px-[16px] text-[14px] font-semibold cursor-pointer transition-all ${isEditing
+                      ? 'border-0 bg-holo text-white shadow-glow'
+                      : 'border border-solid border-border bg-card text-foreground'}`}
+                  >
+                    <Check className="size-[15px]" />
+                    {t('planner.save')}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      if (isEditing) await setCompletedScheduleToDb();
+                      setEditing(false);
+                    }}
+                    className="inline-flex h-[38px] shrink-0 items-center gap-[6px] rounded-full border border-solid border-border bg-card px-[16px] text-[14px] font-semibold text-foreground cursor-pointer"
+                  >
+                    {t('planner.done')}
+                  </button>
+                </>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setEditing(true)}
+                  className="inline-flex h-[38px] shrink-0 items-center gap-[6px] rounded-full border-0 bg-holo px-[16px] text-[14px] font-semibold text-white cursor-pointer shadow-glow"
+                >
+                  <Pencil className="size-[15px]" />
+                  {t('planner.edit')}
+                </button>
+              )}
             </div>
             {scheduleData?.guide_id && findGuide(scheduleData.guide_id) && (
               <Link
@@ -278,6 +303,7 @@ function SchedulePlan() {
           {scheduleData && (
             <div className="w-full">
               <ItineraryEditor
+                readOnly={!editing}
                 days={scheduleData.trip_days}
                 embarkDate={scheduleData.embark_date}
                 selectedDay={choosedDayIndex}
@@ -292,7 +318,7 @@ function SchedulePlan() {
               />
             </div>
           )}
-          {aiAllowed && scheduleData && (
+          {aiAllowed && editing && scheduleData && (
             <AiRecommend
               map={() => mapRef.current}
               scheduleData={scheduleData}
@@ -300,6 +326,7 @@ function SchedulePlan() {
               onAdd={(place) => addRecommendedPlace(place)}
             />
           )}
+          {editing && (
           <div className="sticky bottom-[0] mt-auto w-full bg-gradient-to-t from-[var(--background)] via-[var(--background)] to-transparent px-[16px] pb-[16px] pt-[24px] max-tablet:pb-[66px]">
             <button
               type="button"
@@ -310,6 +337,7 @@ function SchedulePlan() {
               {t('planner.addPlace')}
             </button>
           </div>
+          )}
         </LeftContainer>
         <ChooseShowMapOrSchedule>
           <SchdeuleMapButton type="button" onClick={() => { setScheduleDisplay(true); setMapDisplay(false); }}>{t('planner.showSchedule')}</SchdeuleMapButton>
