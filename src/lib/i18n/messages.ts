@@ -251,7 +251,7 @@ const zhTW = {
   'vr.prev': '上一個',
   'vr.next': '下一個',
   'guides.eyebrow': 'Trip Guides',
-  'guides.title': '推薦行程攻略',
+  'guides.title': 'Weiwei 的旅遊攻略',
   'guides.homeTitle': '精選行程攻略',
   'guides.homeDescription': '不想從零開始排？直接套用這些經典路線。',
   'guides.all': '全部',

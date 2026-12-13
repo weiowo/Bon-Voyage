@@ -10,8 +10,9 @@ import { cn } from '@/lib/utils';
 const shortTitle = (title: string) => title.split('｜')[0];
 
 const itemClass = 'flex h-[46px] items-center gap-[4px] whitespace-nowrap px-[10px] text-[15px] font-semibold text-white [text-decoration:none] hover:bg-white/10 laptop:px-[18px]';
-const navBg = 'bg-[#1f4b57]';
-const panelClass = `${navBg} text-white shadow-card`;
+// The bar uses the logo's gradient; dropdowns use a solid violet so the white text reads well.
+const navBg = 'bg-holo';
+const panelClass = 'bg-[#4a2fc4] text-white shadow-card';
 
 /**
  * Category bar for the guides section, styled like a travel-guide site menu:
@@ -51,7 +52,7 @@ export default function GuidesNav({ posts }: { posts: PostMeta[] }) {
             </button>
             <ul
               className={cn(
-                'absolute left-[8px] right-[8px] top-full z-50 m-0 list-none py-[6px] laptop:left-0 laptop:right-auto laptop:w-[240px]',
+                'absolute left-[8px] right-[8px] top-full z-50 m-0 list-none p-0 py-[6px] laptop:left-0 laptop:right-auto laptop:w-[240px]',
                 panelClass,
                 openRegion === region.slug ? 'block' : 'hidden',
                 'laptop:hidden laptop:group-hover/region:block',
@@ -68,7 +69,7 @@ export default function GuidesNav({ posts }: { posts: PostMeta[] }) {
                   </Link>
                   <ul
                     className={cn(
-                      'm-0 list-none py-[4px] pl-[18px] laptop:absolute laptop:left-full laptop:top-0 laptop:hidden laptop:min-w-[300px] laptop:pl-0',
+                      'm-0 list-none p-0 py-[4px] pl-[18px] laptop:absolute laptop:left-full laptop:top-0 laptop:hidden laptop:min-w-[300px] laptop:pl-0',
                       panelClass,
                       'laptop:group-hover/country:block',
                     )}
