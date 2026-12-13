@@ -17,7 +17,9 @@ export const PLATFORM_LABEL: Record<LinkTarget, string> = {
 
 const BUILDERS: Record<LinkTarget, (query: string) => string> = {
   booking: (q) => `https://www.booking.com/searchresults.html?ss=${enc(q)}`,
-  agoda: (q) => `https://www.agoda.com/search?textToSearch=${enc(q)}`,
+  // Agoda has no public text-search URL (its search needs city IDs and a plain query lands on
+  // the home page with an empty box), so go through a web search that surfaces its page.
+  agoda: (q) => `https://www.google.com/search?q=${enc(`${q} agoda`)}`,
   klook: (q) => `https://www.klook.com/zh-TW/search/result/?query=${enc(q)}`,
   kkday: (q) => (
     `https://www.kkday.com/zh-tw/product/productlist?keyword=${enc(q)}`
@@ -29,5 +31,7 @@ export const linkFor = (target: LinkTarget, query: string) => BUILDERS[target](q
 
 /** `rel` for a link: shopping platforms are "sponsored", so search engines know they are ads. */
 export const relFor = (target: LinkTarget) => (
-  target === 'maps' ? 'noopener noreferrer' : 'sponsored nofollow noopener noreferrer'
+  target === 'maps' || target === 'agoda'
+    ? 'noopener noreferrer'
+    : 'sponsored nofollow noopener noreferrer'
 );
