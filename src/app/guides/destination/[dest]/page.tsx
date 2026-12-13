@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ChevronRight } from 'lucide-react';
-import { AUTHOR, SITE_URL } from '@/lib/site';
+import { SITE_URL } from '@/lib/site';
 import { DESTINATIONS, POST_TYPES, postsOf } from '@/lib/blog';
 import BlogHeader from '@/components/Blog/BlogHeader';
 import Footer from '@/components/Footer';
@@ -24,9 +24,9 @@ export async function generateMetadata(
   const d = DESTINATIONS[dest];
   if (!d) return {};
   return {
-    title: `${d.name}旅遊攻略｜${AUTHOR.blogName}`,
+    title: `${d.name}旅遊攻略｜Bon Voyage 攻略`,
     description: `${d.name}的行程、交通、住宿、景點與必買清單。${d.intro}`,
-    alternates: { canonical: `${SITE_URL}/blog/destination/${dest}` },
+    alternates: { canonical: `${SITE_URL}/guides/destination/${dest}` },
   };
 }
 
@@ -42,7 +42,7 @@ export default async function DestinationPage({ params }: { params: Promise<{ de
       <main className="min-h-[100vh] bg-holo-wash pt-[60px]">
         <div className="mx-auto w-[min(1180px,calc(100%-32px))] pt-[36px] text-left">
           <nav aria-label="breadcrumb" className="flex items-center gap-[4px] text-[13px] text-muted-foreground">
-            <Link href="/blog" className="text-muted-foreground [text-decoration:none] hover:text-foreground">旅遊日記</Link>
+            <Link href="/guides" className="text-muted-foreground [text-decoration:none] hover:text-foreground">攻略</Link>
             <ChevronRight className="size-[14px]" />
             <span className="text-foreground">{d.name}</span>
           </nav>

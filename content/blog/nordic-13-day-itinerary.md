@@ -38,7 +38,7 @@ DAY 1 深夜從桃園出發，經布拉格轉機，DAY 2 早上抵達哥本哈�
 
 ## DAY 3：飛奧斯陸、取車
 
-早班機飛奧斯陸，在機場**取車**（九人座自駕，租車細節看：[北歐自駕租車心得](/blog/nordic-car-rental)）。把車停在飯店對面的停車場，寄放行李後輕裝逛市區：**午餐 Barcode Street Food → 孟克博物館 → 奧斯陸歌劇院 → Deichman Bjørvika 圖書館 → WayNor 紀念品店**，晚上沿路吃飯、逛超市。
+早班機飛奧斯陸，在機場**取車**（九人座自駕，租車細節看：[北歐自駕租車心得](/guides/nordic-car-rental)）。把車停在飯店對面的停車場，寄放行李後輕裝逛市區：**午餐 Barcode Street Food → 孟克博物館 → 奧斯陸歌劇院 → Deichman Bjørvika 圖書館 → WayNor 紀念品店**，晚上沿路吃飯、逛超市。
 
 @hotel Comfort Hotel Xpress Youngstorget | 奧斯陸市中心，不含早餐、房內沒有廚房，對面就是停車場。 | Comfort Hotel Xpress Youngstorget Oslo
 
@@ -98,7 +98,7 @@ DAY 1 深夜從桃園出發，經布拉格轉機，DAY 2 早上抵達哥本哈�
 
 - **退稅**：丹麥在哥本哈根機場、挪威在卑爾根機場、芬蘭與瑞典在斯德哥爾摩 Arlanda 機場辦（櫃台在第五航廈）。
 - **週日**：峽灣小鎮的超市與餐廳常提早關或不開，先確認。
-- 夜車與郵輪的細節：[北歐搭夜車與郵輪攻略](/blog/nordic-night-train-and-ferry)。
-- 所有住宿整理：[北歐 10 晚住宿整理](/blog/nordic-hotels)。
+- 夜車與郵輪的細節：[北歐搭夜車與郵輪攻略](/guides/nordic-night-train-and-ferry)。
+- 所有住宿整理：[北歐 10 晚住宿整理](/guides/nordic-hotels)。
 
 想直接把這條路線套用到自己的日期，可以點文章上方的「把這條路線套用到你的行程」。

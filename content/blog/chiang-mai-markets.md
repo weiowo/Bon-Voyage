@@ -41,8 +41,8 @@ tags: [清邁市集, 椰林市集, 真心市集, 瓦洛洛市場, 週六夜市]
 
 ## 市集旁邊的好吃的
 
-瓦洛洛市場附近搭車約 7 分鐘有 Joost Smoothies 的分店，可以再買一杯山竹冰沙。更多吃的：[清邁必吃與按摩](/blog/chiang-mai-food-massage)。
+瓦洛洛市場附近搭車約 7 分鐘有 Joost Smoothies 的分店，可以再買一杯山竹冰沙。更多吃的：[清邁必吃與按摩](/guides/chiang-mai-food-massage)。
 
 ## 第三天的順序
 
-柴迪隆寺 → 椰林或真心市集 → 14:00 按摩 → 瓦洛洛市場 → 週六夜市。完整行程：[清邁 4 天 3 夜自由行](/blog/chiang-mai-4-day-itinerary)。
+柴迪隆寺 → 椰林或真心市集 → 14:00 按摩 → 瓦洛洛市場 → 週六夜市。完整行程：[清邁 4 天 3 夜自由行](/guides/chiang-mai-4-day-itinerary)。

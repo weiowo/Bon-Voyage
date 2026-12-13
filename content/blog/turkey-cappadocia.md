@@ -65,4 +65,4 @@ tags: [卡帕多奇亞, 熱氣球, 洞穴飯店, 陶罐料理, 土耳其]
 
 - 熱氣球是**清晨**，前一晚早點睡。
 - 洞穴屋的天台一定要上去，早晚都漂亮。
-- 去下一站棉堡之前：[棉堡與代尼茲利攻略](/blog/turkey-pamukkale-denizli)。完整路線：[土耳其 10 天自助行程](/blog/turkey-10-day-itinerary)。
+- 去下一站棉堡之前：[棉堡與代尼茲利攻略](/guides/turkey-pamukkale-denizli)。完整路線：[土耳其 10 天自助行程](/guides/turkey-10-day-itinerary)。

@@ -66,4 +66,4 @@ tags: [棉堡, 希拉波利斯, 代尼茲利, 土耳其浴, 土耳其交通]
 | DAY 6 | 棉堡＋希拉波利斯古城、城市公園、土耳其浴、Milklaç |
 | DAY 7 | 早餐後搭 Flixbus（約 5 小時）去博德魯姆 |
 
-下一站：[博德魯姆兩天攻略](/blog/turkey-bodrum)。完整路線：[土耳其 10 天自助行程](/blog/turkey-10-day-itinerary)。
+下一站：[博德魯姆兩天攻略](/guides/turkey-bodrum)。完整路線：[土耳其 10 天自助行程](/guides/turkey-10-day-itinerary)。

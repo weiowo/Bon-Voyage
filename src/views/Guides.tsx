@@ -1,17 +1,25 @@
+'use client';
+
 import React, { useState } from 'react';
+import { DESTINATIONS, type PostMeta } from '@/lib/blog-meta';
 import { cn } from '@/lib/utils';
 import { useI18n } from '@/lib/i18n';
 import GUIDES from '@/data/guides';
-import SiteHeader from '../components/Headers/SiteHeader';
+import PostCard from '../components/Blog/PostCard';
+import BlogHeader from '../components/Blog/BlogHeader';
 import Footer from '../components/Footer';
 import GuideCard from '../components/Guides/GuideCard';
 
 const TAGS = [...new Set(GUIDES.flatMap((guide) => guide.tags))];
 
-/** List of curated trip guides, filterable by tag. */
-export default function Guides() {
+/** Guides list: the author's written guides by destination, then curated trip guides by tag. */
+export default function Guides({ posts = [] }: { posts?: PostMeta[] }) {
   const { t } = useI18n();
   const [tag, setTag] = useState<string>();
+  const [destination, setDestination] = useState<string>();
+  const destinations = Object.entries(DESTINATIONS)
+    .filter(([slug]) => posts.some((p) => p.destination === slug));
+  const shownPosts = destination ? posts.filter((p) => p.destination === destination) : posts;
   const filtered = tag ? GUIDES.filter((guide) => guide.tags.includes(tag)) : GUIDES;
   // Guides from a trip the author actually took come first.
   const shown = [...filtered].sort((a, b) => Number(Boolean(b.author)) - Number(Boolean(a.author)));
@@ -23,7 +31,7 @@ export default function Guides() {
 
   return (
     <>
-      <SiteHeader />
+      <BlogHeader />
       <main className="min-h-[100vh] bg-holo-wash pt-[60px]">
         <section className="mx-auto w-[min(1180px,calc(100%-32px))] pt-[56px] text-center max-tablet:pt-[36px]">
           <p className="m-0 text-[12px] font-semibold uppercase tracking-[0.22em] text-holo w-fit mx-auto">{t('guides.eyebrow')}</p>
@@ -33,7 +41,26 @@ export default function Guides() {
           <p className="m-0 mx-auto mt-[12px] max-w-[620px] text-[16px] leading-[1.7] text-muted-foreground">
             {t('guides.description')}
           </p>
-          <div className="mt-[26px] flex flex-wrap justify-center gap-[8px]">
+        </section>
+        {posts.length > 0 && (
+          <section className="mx-auto mt-[40px] w-[min(1180px,calc(100%-32px))]">
+            <h2 className="m-0 font-display text-[24px] font-bold text-foreground">{t('guides.writtenTitle')}</h2>
+            <div className="mt-[12px] flex flex-wrap gap-[8px]">
+              <button type="button" className={chip(!destination)} onClick={() => setDestination(undefined)}>{t('guides.all')}</button>
+              {destinations.map(([slug, d]) => (
+                <button key={slug} type="button" className={chip(destination === slug)} onClick={() => setDestination(slug)}>
+                  {`${d.flag} ${d.name}`}
+                </button>
+              ))}
+            </div>
+            <div className="mt-[18px] grid grid-cols-3 gap-[20px] max-laptop:grid-cols-2 max-mobile-lg:grid-cols-1">
+              {shownPosts.map((post) => <PostCard key={post.slug} post={post} />)}
+            </div>
+          </section>
+        )}
+        <section className="mx-auto mt-[40px] w-[min(1180px,calc(100%-32px))]">
+          <h2 className="m-0 font-display text-[24px] font-bold text-foreground">{t('guides.curatedTitle')}</h2>
+          <div className="mt-[12px] flex flex-wrap gap-[8px]">
             <button type="button" className={chip(!tag)} onClick={() => setTag(undefined)}>{t('guides.all')}</button>
             {TAGS.map((name) => (
               <button key={name} type="button" className={chip(tag === name)} onClick={() => setTag(name)}>
@@ -42,7 +69,7 @@ export default function Guides() {
             ))}
           </div>
         </section>
-        <section className="mx-auto mt-[36px] grid w-[min(1180px,calc(100%-32px))] grid-cols-3 gap-[20px] pb-[20px] max-laptop:grid-cols-2 max-mobile-lg:grid-cols-1">
+        <section className="mx-auto mt-[18px] grid w-[min(1180px,calc(100%-32px))] grid-cols-3 gap-[20px] pb-[20px] max-laptop:grid-cols-2 max-mobile-lg:grid-cols-1">
           {shown.map((guide) => <GuideCard key={guide.id} guide={guide} />)}
         </section>
         <Footer />

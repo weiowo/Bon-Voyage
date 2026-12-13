@@ -38,7 +38,7 @@ tags: [清邁, 清邁自由行, 4天3夜, 必比登, 按摩, 夜間動物園]
 - 飯後去 **Joost Smoothies** 買山竹冰沙，到 **One Nimman 文青區**走走
 - **宵夜**：Rogu Roti at Nimman Soi 3，香蕉煎餅
 
-吃的與按摩細節在這篇：[清邁必吃與按摩](/blog/chiang-mai-food-massage)。
+吃的與按摩細節在這篇：[清邁必吃與按摩](/guides/chiang-mai-food-massage)。
 
 ## DAY 2：郊區包車一日遊
 
@@ -55,7 +55,7 @@ tags: [清邁, 清邁自由行, 4天3夜, 必比登, 按摩, 夜間動物園]
 
 @ticket 清邁包車一日遊／夜間動物園／竹筏 | 包車、夜間動物園與湄旺竹筏都可以先在這裡看看價格與行程。 | 清邁 包車 夜間動物園 湄旺竹筏
 
-細節在這篇：[清邁郊區包車一日遊](/blog/chiang-mai-day-trip)。
+細節在這篇：[清邁郊區包車一日遊](/guides/chiang-mai-day-trip)。
 
 ## DAY 3：逛逛買買
 
@@ -65,7 +65,7 @@ tags: [清邁, 清邁自由行, 4天3夜, 必比登, 按摩, 夜間動物園]
 - **瓦洛洛市場 Warorot Market**，逛完回飯店休息（附近搭車 7 分鐘有山竹冰沙分店，可以再買一次）
 - **晚餐**：清邁週六夜市
 
-市集的介紹在這篇：[清邁市集](/blog/chiang-mai-markets)。
+市集的介紹在這篇：[清邁市集](/guides/chiang-mai-markets)。
 
 ## DAY 4：回台灣
 
@@ -77,4 +77,4 @@ tags: [清邁, 清邁自由行, 4天3夜, 必比登, 按摩, 夜間動物園]
 
 ## 這幾天的住宿
 
-阿克薩拉傳承酒店的整理在這篇：[清邁古城住宿：Aksara Heritage Hotel](/blog/chiang-mai-aksara-heritage-hotel)。
+阿克薩拉傳承酒店的整理在這篇：[清邁古城住宿：Aksara Heritage Hotel](/guides/chiang-mai-aksara-heritage-hotel)。
