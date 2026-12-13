@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { SITE_NAME, SITE_URL } from './site';
 
 /** 1200×630 share image used when a page has no photo of its own. */
-export const DEFAULT_OG_IMAGE = `${SITE_URL}/images/og-default.png`;
+export const DEFAULT_OG_IMAGE = `${SITE_URL}/images/og-default-v2.png`;
 
 interface PageSeo {
   title: string;
