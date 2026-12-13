@@ -44,7 +44,6 @@ export default function Guides({ posts = [] }: { posts?: PostMeta[] }) {
         </section>
         {posts.length > 0 && (
           <section className="mx-auto mt-[40px] w-[min(1180px,calc(100%-32px))]">
-            <h2 className="m-0 font-display text-[24px] font-bold text-foreground">{t('guides.writtenTitle')}</h2>
             <div className="mt-[12px] flex flex-wrap gap-[8px]">
               <button type="button" className={chip(!destination)} onClick={() => setDestination(undefined)}>{t('guides.all')}</button>
               {destinations.map(([slug, d]) => (

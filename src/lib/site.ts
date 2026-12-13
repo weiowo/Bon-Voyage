@@ -6,7 +6,7 @@ export const SITE_NAME = 'Bon Voyage';
 
 /** The author of the travel diary. */
 export const AUTHOR = {
-  name: 'Wei',
+  name: 'Weiwei',
   instagram: 'wei.travel.diary',
   instagramUrl: 'https://www.instagram.com/wei.travel.diary/',
   intro: '把自己走過的路線整理成攻略：每天怎麼排、住哪裡、怎麼買票、花了多少錢。',
