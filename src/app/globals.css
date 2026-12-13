@@ -287,14 +287,9 @@ code {
 }
 .post-body td:last-child:not(:first-child) { white-space: normal; min-width: 160px; }
 .post-body th { background: var(--muted); font-weight: 700; }
-/* Inline photos sit in a side column: text wraps beside them on desktop, stacks on phones. */
-.post-body .post-figure { margin: 1.2em 0; }
-.post-body .post-figure img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 16px; box-shadow: 0 8px 24px -10px hsl(var(--shadow-color) / 0.4); }
-@media (min-width: 1001px) {
-  .post-body .post-figure { float: right; clear: right; width: min(300px, 42%); margin: 0.3em 0 1em 28px; }
-  /* A new section starts below the previous photo, so each photo stays beside its own section. */
-  .post-body h2 { clear: right; }
-}
+/* Photos run the full width of the article column; no text wrapping. */
+.post-body .post-figure { margin: 1.6em 0; }
+.post-body .post-figure img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 16px; box-shadow: 0 8px 24px -10px hsl(var(--shadow-color) / 0.4); }
 .post-body .post-stop {
   margin: 0.6em 0;
   padding: 10px 14px;
