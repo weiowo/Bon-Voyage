@@ -34,6 +34,13 @@
     "licenseUrl": "http://www.gnu.org/licenses/old-licenses/fdl-1.2.html",
     "nonFree": false
   },
+  "Akureyri - Skapti Hallgrímsson.jpg": {
+    "host": "commons",
+    "author": "Kaldbakstindur",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "nonFree": false
+  },
   "Ali Gholi Agha hammam, Isfahan, Iran.jpg": {
     "host": "commons",
     "author": "Amirpashaei",
@@ -46,6 +53,13 @@
     "author": "lumoplank",
     "license": "CC0",
     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "nonFree": false
+  },
+  "Aurora borealis over Eielson Air Force Base, Alaska.jpg": {
+    "host": "commons",
+    "author": "United States Air Force photo by Senior Airman Joshua Strang",
+    "license": "Public domain",
+    "licenseUrl": "",
     "nonFree": false
   },
   "Bergen panorama at night - panoramio (1).jpg": {
@@ -440,6 +454,13 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "nonFree": false
   },
+  "Silja Symphony.jpg": {
+    "host": "commons",
+    "author": "Antti Havukainen",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "nonFree": false
+  },
   "Simit-2x.JPG": {
     "host": "commons",
     "author": "",
@@ -541,6 +562,13 @@
   "Tower Bridge at Dawn.jpg": {
     "host": "commons",
     "author": "Fuzzypiggy",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "nonFree": false
+  },
+  "Train at Rovaniemi railway station.jpg": {
+    "host": "commons",
+    "author": "JIP | Talk. Original uploader was JIP at en.wikipedia",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "nonFree": false
