@@ -13,6 +13,7 @@ import { cn } from '@/lib/utils';
 import { LOCALES, useI18n, type MessageKey } from '@/lib/i18n';
 import { MESSAGES } from '@/lib/i18n/messages';
 import ThemeToggle from '@/components/ui/theme-toggle';
+import SiteSearch from '@/components/Search/SiteSearch';
 import Avatar from '@/components/ui/avatar';
 import {
   DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuRadioGroup,
@@ -135,6 +136,7 @@ function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-[8px] max-tablet:ml-auto">
+          <SiteSearch />
           <LanguageMenu className="max-tablet:hidden" />
           <ThemeToggle />
           {user.uid ? (

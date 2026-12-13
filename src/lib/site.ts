@@ -6,8 +6,9 @@ export const SITE_NAME = 'Bon Voyage';
 
 /** The author of the travel diary. */
 export const AUTHOR = {
-  name: 'Wei',
+  name: 'Weiwei',
+  email: 'wutamy77@gmail.com',
+  intro: '我是 Weiwei，喜歡用自助的方式旅行，把這些經驗整理成攻略，給想出發又怕踩雷的人參考。',
   instagram: 'wei.travel.diary',
   instagramUrl: 'https://www.instagram.com/wei.travel.diary/',
-  intro: '把自己走過的路線整理成攻略：每天怎麼排、住哪裡、怎麼買票、花了多少錢。',
 };

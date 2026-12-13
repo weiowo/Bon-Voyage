@@ -333,11 +333,14 @@ code {
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 .post-body .post-btn:hover { border-color: var(--primary); box-shadow: 0 4px 14px -6px var(--primary); }
-.post-body .post-btn-booking, .post-body .post-btn-agoda, .post-body .post-btn-klook, .post-body .post-btn-kkday {
-  border-color: transparent;
-  background-image: linear-gradient(115deg, var(--holo-a), var(--holo-b) 50%, var(--holo-c));
-  color: #fff;
-}
+/* Platform buttons use each platform's brand colour (approximate; checked against third-party palettes). */
+.post-body .post-btn-klook { border-color: transparent; background: #ff5b00; color: #fff; }
+.post-body .post-btn-booking { border-color: transparent; background: #003580; color: #fff; }
+.post-body .post-btn-agoda { border-color: transparent; background: #ff2938; color: #fff; }
+.post-body .post-btn-kkday { border-color: transparent; background: #26bec9; color: #0b1b1d; }
+.post-body .post-btn-maps { border-color: transparent; background: #1a73e8; color: #fff; }
+.post-body .post-btn-klook:hover, .post-body .post-btn-booking:hover, .post-body .post-btn-agoda:hover,
+.post-body .post-btn-kkday:hover, .post-body .post-btn-maps:hover { box-shadow: 0 4px 14px -6px rgb(0 0 0 / 0.45); border-color: transparent; }
 @media (max-width: 800px) {
   .post-body { font-size: 16px; }
   .post-body h2 { font-size: 23px; }

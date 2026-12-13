@@ -110,12 +110,13 @@ function ScheduleDetail({ schedule }: { schedule: Schedule }) {
     toast.success(t('schedules.memberRemoved', { name: member.name || member.email }));
   }
 
-  function askRemoveMember(member: UserProfile) {
-    const name = member.name || member.email;
-    toast.warning(t('schedules.removeMemberConfirm', { name }), {
-      duration: 8000,
-      action: { label: t('schedules.removeMemberAction'), onClick: () => { removeMember(member); } },
-    });
+  const [pendingRemoval, setPendingRemoval] = useState<UserProfile>();
+
+  async function confirmRemoval() {
+    if (!pendingRemoval) return;
+    const member = pendingRemoval;
+    setPendingRemoval(undefined);
+    await removeMember(member);
   }
 
   async function writeArticle() {
@@ -158,7 +159,7 @@ function ScheduleDetail({ schedule }: { schedule: Schedule }) {
           </p>
           <div className="flex flex-wrap items-center gap-[8px]">
             {members.map((member) => (
-              <span key={member.user_id || member.email} title={member.name || member.email} className="relative inline-flex">
+              <span key={member.user_id || member.email} title={member.name || member.email} className="group relative inline-flex">
                 <Avatar
                   src={member.photo_url}
                   name={member.name || member.email}
@@ -169,8 +170,8 @@ function ScheduleDetail({ schedule }: { schedule: Schedule }) {
                     type="button"
                     aria-label={t('schedules.removeMember', { name: member.name || member.email })}
                     title={t('schedules.removeMember', { name: member.name || member.email })}
-                    onClick={() => askRemoveMember(member)}
-                    className="absolute -right-[4px] -top-[4px] inline-flex h-[18px] w-[18px] items-center justify-center rounded-full border-0 bg-pink text-white cursor-pointer shadow-card"
+                    onClick={() => setPendingRemoval(member)}
+                    className="absolute -right-[4px] -top-[4px] inline-flex h-[18px] w-[18px] items-center justify-center rounded-full border-0 bg-pink text-white cursor-pointer shadow-card pointer-fine:hidden pointer-fine:group-hover:inline-flex focus-visible:inline-flex"
                   >
                     <X className="size-[11px]" />
                   </button>
@@ -216,6 +217,23 @@ function ScheduleDetail({ schedule }: { schedule: Schedule }) {
         </div>
       </div>
       <InviteDialog schedule={schedule} open={inviteOpen} onOpenChange={setInviteOpen} />
+      <Dialog
+        open={Boolean(pendingRemoval)}
+        onOpenChange={(open) => {
+          if (!open) setPendingRemoval(undefined);
+        }}
+      >
+        <DialogContent className="w-[380px]">
+          <DialogTitle>
+            {t('schedules.removeMemberConfirm', { name: pendingRemoval?.name || pendingRemoval?.email || '' })}
+          </DialogTitle>
+          <DialogDescription>{t('schedules.removeMemberBody')}</DialogDescription>
+          <div className="mt-[18px] flex justify-end gap-[8px]">
+            <Button variant="outline" onClick={() => setPendingRemoval(undefined)}>{t('common.cancel')}</Button>
+            <Button variant="holo" onClick={() => confirmRemoval()}>{t('schedules.removeMemberAction')}</Button>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

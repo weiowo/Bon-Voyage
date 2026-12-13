@@ -5,6 +5,10 @@ const zhTW = {
   'lang.name': '繁體中文',
 
   'nav.vr': 'VR 專區',
+  'search.open': '搜尋攻略',
+  'search.title': '搜尋攻略',
+  'search.placeholder': '搜尋國家、城市、景點或主題…',
+  'search.empty': '找不到符合的攻略',
   'nav.guides': '攻略',
   'nav.attractions': '熱門景點',
   'nav.articles': '熱門遊記',
@@ -391,12 +395,12 @@ const zhTW = {
   'profile.showOnGuidesHint': '如果你參加的行程被整理成攻略，攻略頁會顯示你的頭像和名字。沒打開時只算進人數。',
   'nav.blog': '旅遊日記',
   'planner.edit': '編輯',
-  'guides.writtenTitle': 'Wei 的完整攻略',
   'guides.curatedTitle': '精選行程',
   'schedules.removeMember': '移除 {name}',
   'schedules.removeMemberConfirm': '要把 {name} 移出這趟行程嗎？',
   'schedules.removeMemberAction': '移除',
   'schedules.memberRemoved': '已移除 {name}',
+  'schedules.removeMemberBody': '對方的帳號和其他行程都會保留，之後可以再邀請回來。',
 };
 
 export type MessageKey = keyof typeof zhTW;
@@ -406,6 +410,10 @@ const en: Messages = {
   'lang.name': 'English',
 
   'nav.vr': 'VR',
+  'search.open': 'Search guides',
+  'search.title': 'Search guides',
+  'search.placeholder': 'Search countries, cities, places or topics…',
+  'search.empty': 'No matching guides',
   'nav.guides': 'Trip guides',
   'nav.attractions': 'Attractions',
   'nav.articles': 'Stories',
@@ -792,18 +800,22 @@ const en: Messages = {
   'profile.showOnGuidesHint': 'When a trip you were on becomes a guide, show your photo and name on it. Otherwise you only count towards the number of travellers.',
   'nav.blog': 'Travel diary',
   'planner.edit': 'Edit',
-  'guides.writtenTitle': 'Written guides',
   'guides.curatedTitle': 'Curated trips',
   'schedules.removeMember': 'Remove {name}',
   'schedules.removeMemberConfirm': 'Remove {name} from this trip?',
   'schedules.removeMemberAction': 'Remove',
   'schedules.memberRemoved': 'Removed {name}',
+  'schedules.removeMemberBody': 'Their account and other trips stay. You can invite them back any time.',
 };
 
 const ja: Messages = {
   'lang.name': '日本語',
 
   'nav.vr': 'VR',
+  'search.open': 'ガイドを検索',
+  'search.title': 'ガイドを検索',
+  'search.placeholder': '国・都市・スポット・テーマで検索…',
+  'search.empty': '一致するガイドがありません',
   'nav.guides': 'おすすめ旅程',
   'nav.attractions': '人気スポット',
   'nav.articles': '旅行記',
@@ -1190,12 +1202,12 @@ const ja: Messages = {
   'profile.showOnGuidesHint': '参加した旅がガイドになったとき、写真と名前を表示します。オフの場合は人数にだけ含まれます。',
   'nav.blog': '旅の日記',
   'planner.edit': '編集',
-  'guides.writtenTitle': '著者の完全ガイド',
   'guides.curatedTitle': '厳選旅程',
   'schedules.removeMember': '{name} を外す',
   'schedules.removeMemberConfirm': '{name} を旅程から外しますか？',
   'schedules.removeMemberAction': '外す',
   'schedules.memberRemoved': '{name} を外しました',
+  'schedules.removeMemberBody': 'アカウントや他の旅程は残ります。いつでも再招待できます。',
 };
 
 export const LOCALES = ['zh-TW', 'en', 'ja'] as const;
