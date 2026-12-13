@@ -30,9 +30,13 @@ tags: [北歐住宿, 機場飯店, 玻璃屋, 峽灣, 聖誕老人村]
 
 ## 丹麥
 
+@photo wiki:Nyhavn | 尼哈芃運河，哥本哈根住宿首選
+
 @hotel Comfort Hotel Copenhagen Airport | 就在哥本哈根機場旁，搭地鐵可直達市區。含早餐，凌晨 03:00 到 05:30 有外帶早餐盒，05:30 起提供熱食 buffet，很適合隔天一早的班機。 | Comfort Hotel Copenhagen Airport
 
 ## 挪威
+
+@photo wiki:Bergen | 卑爾根
 
 @hotel Comfort Hotel Xpress Youngstorget | 奧斯陸市中心 Youngstorget 旁，走路就能到 Karl Johans gate 商圈、中央車站和歌劇院一帶。不含早餐，可以前一晚在附近超市先買好。對面就是停車場，很方便。 | Comfort Hotel Xpress Youngstorget Oslo
 
@@ -43,6 +47,8 @@ tags: [北歐住宿, 機場飯店, 玻璃屋, 峽灣, 聖誕老人村]
 @hotel Comfort Hotel Bergen Airport | 就在卑爾根機場旁，含早餐（04:30 起有冷食、06:00 起有熱食），方便還車，也適合隔天的早班機。 | Comfort Hotel Bergen Airport
 
 ## 芬蘭
+
+@photo wiki:Helsinki | 赫爾辛基
 
 這一段有兩晚特別：第 6 晚是**夜車**（19:29 從赫爾辛基出發，隔天 07:20 抵達羅瓦涅米，在車上臥舖過夜）。第 7 晚則住在聖誕老人村：
 
@@ -55,6 +61,8 @@ tags: [北歐住宿, 機場飯店, 玻璃屋, 峽灣, 聖誕老人村]
 @hotel Clarion Hotel Arlanda Airport Terminal | 就在 Arlanda 機場航廈旁，走過去就能報到。不含早餐，可以前一晚先買好，或在航廈內解決。 | Clarion Hotel Arlanda Airport Terminal
 
 ## 英國
+
+@photo wiki:Tower Bridge | 倫敦塔橋
 
 @hotel Native Hyde Park | 海德公園旁的公寓式飯店，房內有廚房、空間寬敞，靠近 Paddington 車站，搭 Heathrow Express 就能直達機場。 | Native Hyde Park London
 

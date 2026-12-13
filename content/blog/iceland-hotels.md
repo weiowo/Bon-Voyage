@@ -31,6 +31,8 @@ tags: [冰島住宿, 冰島公寓, 木屋, 農場, 機場飯店]
 
 ## 雷克雅維克
 
+@photo wiki:Reykjavík | 雷克雅維克市區
+
 @hotel Day Dreams Rooms & Apartments | 從巴士總站走路約 10 分鐘（Laufasvegur 27），抵達日和黃金圈那天都住這裡，走路逛景點很方便。 | Day Dreams Rooms & Apartments Reykjavik
 
 ## 南岸
@@ -52,6 +54,8 @@ tags: [冰島住宿, 冰島公寓, 木屋, 農場, 機場飯店]
 @hotel Laxas Cottage | 木屋，附近走走拍照，也可以煮飯、等極光。 | Laxas Cottage Iceland
 
 ## 西部與回程
+
+@photo wiki:Snæfellsjökull | 斯奈菲爾半島的冰川
 
 @hotel Sæból / Ocean Lair | 斯奈山半島，附近就是教堂山，晚上也是等極光的好地點。 | Saeból Ocean Lair Iceland
 
