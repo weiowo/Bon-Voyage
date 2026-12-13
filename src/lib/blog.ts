@@ -4,7 +4,9 @@ import path from 'node:path';
 import matter from 'gray-matter';
 import { Marked } from 'marked';
 import wikiImage from '@/data/wiki';
-import type { PostMeta, PostType } from './blog-meta';
+import type {
+  PostMeta, PostType, TripDay, TripStop,
+} from './blog-meta';
 import {
   linkFor, PLATFORM_LABEL, relFor, type LinkTarget,
 } from './affiliate';
@@ -20,6 +22,7 @@ export interface Post extends PostMeta {
   html: string;
   toc: { id: string; text: string }[];
   hasCommercialLinks: boolean;
+  itinerary: TripDay[];
 }
 
 const DIR = path.join(process.cwd(), 'content', 'blog');
@@ -46,6 +49,27 @@ const isoDay = (value: unknown) => (value instanceof Date
   ? value.toISOString().slice(0, 10)
   : String(value ?? '').slice(0, 10));
 
+/**
+ * The trip days of an itinerary post: each `@day` line starts a day, and the
+ * `@stop` lines after it are that day's places. Used to create a schedule.
+ */
+export function itineraryOf(body: string): TripDay[] {
+  const days: TripDay[] = [];
+  body.split('\n').forEach((line) => {
+    if (/^@day[ \t]/.test(line)) days.push({ places: [] });
+    const stop = /^@stop[ \t]+(.+)$/.exec(line);
+    if (stop && days.length > 0) {
+      const [name = '', minutes = '', query = ''] = stop[1].split('|').map((part) => part.trim());
+      days[days.length - 1].places.push({
+        place_title: name,
+        place_address: query || name,
+        stay_time: Number(minutes) || 0,
+      } satisfies TripStop);
+    }
+  });
+  return days;
+}
+
 function toMeta(slug: string, data: Record<string, unknown>, body: string): PostMeta {
   const cover = String(data.cover ?? '');
   const date = isoDay(data.date);
@@ -61,7 +85,7 @@ function toMeta(slug: string, data: Record<string, unknown>, body: string): Post
     coverUrl: cover.startsWith('/') ? cover : wikiImage(cover),
     coverCredit: cover.startsWith('/') ? undefined : creditUrl(wikiImage(cover)),
     tags: Array.isArray(data.tags) ? data.tags.map(String) : [],
-    guide: data.guide ? String(data.guide) : undefined,
+    itineraryDays: itineraryOf(body).length,
     minutes: Math.max(1, Math.round(body.replace(/\s/g, '').length / 450)),
   };
 }
@@ -75,12 +99,14 @@ const linkButton = (target: LinkTarget, query: string) => `<a class="post-btn po
 //   @ticket 名稱 | 說明 | 搜尋用文字(選填)     -> ticket card with Klook / KKday links
 //   @photo wiki:Title 或 /guides/x.webp | 說明   -> figure
 //   @note 文字                                 -> highlighted tip
+//   @day 標題 | 城市                           -> starts one trip day (套用行程用，不顯示)
+//   @stop 地點 | 停留分鐘 | 地圖查詢 | 備註     -> one place in the current trip day
 const directive = {
   name: 'directive',
   level: 'block' as const,
-  start(src: string) { return src.match(/^@(?:hotel|ticket|photo|note)[ \t]/m)?.index; },
+  start(src: string) { return src.match(/^@(?:hotel|ticket|photo|note|day|stop)[ \t]/m)?.index; },
   tokenizer(src: string) {
-    const match = /^@(hotel|ticket|photo|note)[ \t]+([^\n]+)(?:\n|$)/.exec(src);
+    const match = /^@(hotel|ticket|photo|note|day|stop)[ \t]+([^\n]+)(?:\n|$)/.exec(src);
     if (!match) return undefined;
     return {
       type: 'directive',
@@ -114,6 +140,16 @@ const directive = {
         return `<figure class="post-figure"><img src="${escapeHtml(url)}" `
           + `alt="${escapeHtml(second || '')}" loading="lazy" />`
           + `${caption ? `<figcaption>${caption}</figcaption>` : ''}</figure>\n`;
+      }
+      case 'day':
+        return '';
+      case 'stop': {
+        const [name = '', minutes = '', query = '', note = ''] = token.args;
+        return '<div class="post-stop">'
+          + `<p class="post-stop-title">${escapeHtml(name)}`
+          + `${minutes ? `<span class="post-stop-time">約 ${escapeHtml(minutes)} 分鐘</span>` : ''}</p>`
+          + `${note ? `<p class="post-stop-note">${escapeHtml(note)}</p>` : ''}`
+          + `<div class="post-card-links">${linkButton('maps', query || name)}</div></div>\n`;
       }
       default:
         return `<aside class="post-note">${escapeHtml(first)}</aside>\n`;
@@ -164,6 +200,7 @@ export function getPost(slug: string): Post | undefined {
     html,
     toc,
     hasCommercialLinks: /post-card-(stay|ticket)/.test(html),
+    itinerary: itineraryOf(content),
   };
 }
 

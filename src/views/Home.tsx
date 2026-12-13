@@ -1,5 +1,6 @@
 import React from 'react';
 import { useLoadScript, type LoadScriptProps } from '@react-google-maps/api';
+import type { PostMeta } from '@/lib/blog-meta';
 import HeaderComponent from '../components/Headers/GreyHeader';
 import WorldHero from '../components/Hero/WorldHero';
 import FeatureSection from '../components/Home/FeatureSection';
@@ -18,9 +19,10 @@ const libraries: LoadScriptProps['libraries'] = ['places'];
 
 interface HomeProps {
   currentLatLng?: LatLng;
+  guidePosts?: PostMeta[];
 }
 
-function Home({ currentLatLng = DEFAULT_LAT_LNG }: HomeProps) {
+function Home({ currentLatLng = DEFAULT_LAT_LNG, guidePosts = [] }: HomeProps) {
   useLoadScript({
     googleMapsApiKey: process.env.NEXT_PUBLIC_GOOGLE_API_KEY,
     libraries,
@@ -39,7 +41,7 @@ function Home({ currentLatLng = DEFAULT_LAT_LNG }: HomeProps) {
         </div>
         <div className="relative">
           <FeatureSection />
-          <GuidesInHome />
+          <GuidesInHome posts={guidePosts} />
           <DestinationGrid />
           <CategoryAreaInHome currentLatLng={currentLatLng} />
           <ArticlesInHome />

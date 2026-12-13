@@ -54,7 +54,19 @@ export interface PostMeta {
   /** Link to the photo's Wikimedia page when the cover is not your own photo. */
   coverCredit?: string;
   tags: string[];
-  /** id of a trip guide that can be applied to the reader's own trips */
-  guide?: string;
+  /** Number of `@day` sections; 0 when the post is not an itinerary. */
+  itineraryDays: number;
   minutes: number;
+}
+
+/** One place from an `@stop` line, shaped for creating a schedule. */
+export interface TripStop {
+  place_title: string;
+  place_address: string;
+  stay_time: number;
+}
+
+/** One `@day` section of an itinerary post. */
+export interface TripDay {
+  places: TripStop[];
 }
