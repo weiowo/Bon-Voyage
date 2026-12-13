@@ -1,4 +1,6 @@
-import React, { useState } from 'react';
+import React, {
+  useLayoutEffect, useRef, useState,
+} from 'react';
 import {
   addDays, differenceInCalendarDays, format, isSameDay, nextSaturday, startOfDay,
 } from 'date-fns';
@@ -12,7 +14,6 @@ import { Plane, RotateCcw } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useI18n } from '@/lib/i18n';
 import { Calendar } from '@/components/ui/calendar';
-import useMediaQuery from '@/lib/useMediaQuery';
 
 const DATE_LOCALES = { 'zh-TW': zhTW, en: enUS, ja } as const;
 const DAY_PICKER_LOCALES = { 'zh-TW': dayPickerZh, en: dayPickerEn, ja: dayPickerJa } as const;
@@ -23,7 +24,10 @@ export interface TripDates {
   end?: Date;
 }
 
-const cell = 'h-[44px] w-[44px] max-mobile:h-[40px] max-mobile:w-[40px]';
+// Day cells are sized from the width the calendar really has (see --cell below).
+const cell = 'h-[var(--cell)] w-[var(--cell)]';
+const MAX_CELL = 44;
+const MONTH_GAP = 24;
 const chip = (active: boolean) => cn(
   'h-[32px] rounded-full border border-solid px-[12px] text-[13px] font-semibold cursor-pointer transition-all',
   active
@@ -39,7 +43,23 @@ export default function TripDatePicker({
   value, onChange,
 }: { value: TripDates; onChange: (value: TripDates) => void }) {
   const { t, locale } = useI18n();
-  const oneMonth = useMediaQuery('(max-width: 700px)');
+  // Two months side by side only when the panel is wide enough; cells shrink to fit.
+  const boxRef = useRef<HTMLDivElement>(null);
+  const [boxWidth, setBoxWidth] = useState(0);
+  useLayoutEffect(() => {
+    const el = boxRef.current;
+    if (!el) return undefined;
+    const observer = new ResizeObserver(([entry]) => setBoxWidth(entry.contentRect.width));
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+  const months = boxWidth >= 560 ? 2 : 1;
+  const padding = 8; // the calendar's own padding
+  const cellSize = boxWidth
+    ? Math.min(MAX_CELL, Math.floor(
+      (boxWidth - padding - (months - 1) * MONTH_GAP) / (months * 7),
+    ))
+    : MAX_CELL;
   const [hovered, setHovered] = useState<Date>();
   const today = startOfDay(new Date());
   const { start, end } = value;
@@ -150,10 +170,11 @@ export default function TripDatePicker({
         ))}
       </div>
 
-      <div className="flex justify-center" onMouseLeave={() => setHovered(undefined)}>
+      <div ref={boxRef} className="flex w-full justify-center" onMouseLeave={() => setHovered(undefined)}>
         <Calendar
+          style={{ '--cell': `${cellSize}px` } as React.CSSProperties}
           locale={DAY_PICKER_LOCALES[locale]}
-          numberOfMonths={oneMonth ? 1 : 2}
+          numberOfMonths={months}
           defaultMonth={start ?? today}
           disabled={{ before: today }}
           onDayClick={(day, modifiers) => { if (!modifiers.disabled) pick(day); }}
@@ -174,7 +195,7 @@ export default function TripDatePicker({
             tripMiddle: 'bg-primary/15 [&>button]:rounded-none',
           }}
           classNames={{
-            weekday: 'w-[44px] max-mobile:w-[40px] text-[12px] font-semibold text-muted-foreground',
+            weekday: 'w-[var(--cell)] text-[12px] font-semibold text-muted-foreground',
             day_button: `${cell} p-0 rounded-[14px] border-0 bg-transparent text-[15px] font-semibold cursor-pointer
               text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2
               focus-visible:ring-ring`,
