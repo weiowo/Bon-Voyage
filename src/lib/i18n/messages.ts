@@ -393,6 +393,10 @@ const zhTW = {
   'planner.edit': '編輯',
   'guides.writtenTitle': 'Wei 的完整攻略',
   'guides.curatedTitle': '精選行程',
+  'schedules.removeMember': '移除 {name}',
+  'schedules.removeMemberConfirm': '要把 {name} 移出這趟行程嗎？',
+  'schedules.removeMemberAction': '移除',
+  'schedules.memberRemoved': '已移除 {name}',
 };
 
 export type MessageKey = keyof typeof zhTW;
@@ -790,6 +794,10 @@ const en: Messages = {
   'planner.edit': 'Edit',
   'guides.writtenTitle': 'Written guides',
   'guides.curatedTitle': 'Curated trips',
+  'schedules.removeMember': 'Remove {name}',
+  'schedules.removeMemberConfirm': 'Remove {name} from this trip?',
+  'schedules.removeMemberAction': 'Remove',
+  'schedules.memberRemoved': 'Removed {name}',
 };
 
 const ja: Messages = {
@@ -1184,6 +1192,10 @@ const ja: Messages = {
   'planner.edit': '編集',
   'guides.writtenTitle': '著者の完全ガイド',
   'guides.curatedTitle': '厳選旅程',
+  'schedules.removeMember': '{name} を外す',
+  'schedules.removeMemberConfirm': '{name} を旅程から外しますか？',
+  'schedules.removeMemberAction': '外す',
+  'schedules.memberRemoved': '{name} を外しました',
 };
 
 export const LOCALES = ['zh-TW', 'en', 'ja'] as const;
