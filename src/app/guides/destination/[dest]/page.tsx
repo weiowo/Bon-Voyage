@@ -11,6 +11,7 @@ import Footer from '@/components/Footer';
 import PostCard from '@/components/Blog/PostCard';
 import AuthorBox from '@/components/Blog/AuthorBox';
 import GuidesNav from '@/components/Guides/GuidesNav';
+import BackToTop from '@/components/Guides/BackToTop';
 
 export const dynamicParams = false;
 
@@ -61,6 +62,7 @@ export default async function DestinationPage({ params }: { params: Promise<{ de
           </div>
           <AuthorBox className="mt-[36px]" />
         </div>
+        <BackToTop />
         <Footer />
       </main>
     </>

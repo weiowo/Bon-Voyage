@@ -7,6 +7,7 @@ import BlogHeader from '../components/Blog/BlogHeader';
 import Footer from '../components/Footer';
 import AuthorIntro from '../components/Guides/AuthorIntro';
 import GuidesNav from '../components/Guides/GuidesNav';
+import BackToTop from '../components/Guides/BackToTop';
 
 /** Guides list: written guides by destination, plus the author sidebar. */
 export default function Guides({ posts = [] }: { posts?: PostMeta[] }) {
@@ -35,6 +36,7 @@ export default function Guides({ posts = [] }: { posts?: PostMeta[] }) {
 
           <AuthorIntro />
         </div>
+        <BackToTop />
         <Footer />
       </main>
     </>

@@ -14,6 +14,7 @@ import Footer from '@/components/Footer';
 import PostCard from '@/components/Blog/PostCard';
 import AuthorBox from '@/components/Blog/AuthorBox';
 import GuidesNav from '@/components/Guides/GuidesNav';
+import BackToTop from '@/components/Guides/BackToTop';
 import ApplyGuideButton from '@/components/Guides/ApplyGuideButton';
 
 export const dynamicParams = false;
@@ -184,6 +185,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
             </section>
           )}
         </article>
+        <BackToTop />
         <Footer />
       </main>
     </>
