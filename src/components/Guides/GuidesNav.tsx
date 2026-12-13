@@ -15,23 +15,23 @@ export default function GuidesNav({ posts }: { posts: PostMeta[] }) {
     .filter((g) => g.items.length > 0);
 
   return (
-    <nav aria-label="攻略分類" className="bg-primary text-white">
-      <ul className="mx-auto flex w-[min(1180px,calc(100%-32px))] flex-wrap items-stretch justify-center">
+    <nav aria-label="攻略分類" className="relative bg-primary text-white">
+      <ul className="mx-auto flex w-[min(1180px,calc(100%-16px))] list-none flex-wrap items-stretch justify-center p-0 laptop:w-[min(1180px,calc(100%-32px))]">
         <li>
-          <Link href="/guides" className="flex h-[46px] items-center px-[18px] text-[15px] font-semibold [text-decoration:none] hover:bg-black/10">
+          <Link href="/guides" className="flex h-[46px] items-center px-[10px] text-[15px] font-semibold [text-decoration:none] hover:bg-black/10 laptop:px-[18px]">
             全部攻略
           </Link>
         </li>
         {groups.map(({ slug, d, items }) => (
-          <li key={slug} className="group relative">
+          <li key={slug} className="group laptop:relative">
             <Link
               href={`/guides/destination/${slug}`}
-              className="flex h-[46px] items-center gap-[4px] px-[18px] text-[15px] font-semibold [text-decoration:none] hover:bg-black/10"
+              className="flex h-[46px] items-center gap-[4px] px-[10px] text-[15px] font-semibold [text-decoration:none] hover:bg-black/10 laptop:px-[18px]"
             >
               {`${d.flag} ${d.name}`}
               <ChevronDown className="size-[14px] transition-transform group-hover:rotate-180" />
             </Link>
-            <div className="invisible absolute left-0 top-full z-50 min-w-[280px] bg-primary opacity-0 shadow-card transition group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+            <div className="invisible absolute left-[8px] right-[8px] top-full z-50 bg-primary laptop:left-0 laptop:right-auto laptop:min-w-[280px] opacity-0 shadow-card transition group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
               <ul className="m-0 list-none py-[6px]">
                 {items.map((post) => (
                   <li key={post.slug}>

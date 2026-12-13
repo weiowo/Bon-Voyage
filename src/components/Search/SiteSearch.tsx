@@ -91,7 +91,7 @@ export default function SiteSearch({ className }: { className?: string }) {
           onChange={(event) => setQuery(event.target.value)}
           placeholder={t('search.placeholder')}
           aria-label={t('search.title')}
-          className="h-[36px] w-[min(260px,calc(100vw-180px))] rounded-full border border-solid border-border bg-glass px-[14px] text-[14px] text-foreground outline-none backdrop-blur-md focus-visible:ring-2 focus-visible:ring-ring"
+          className="h-[36px] w-[min(260px,calc(100vw-220px))] rounded-full border border-solid border-border bg-glass px-[14px] text-[14px] text-foreground outline-none backdrop-blur-md focus-visible:ring-2 focus-visible:ring-ring"
         />
       )}
       <button
@@ -105,7 +105,7 @@ export default function SiteSearch({ className }: { className?: string }) {
       </button>
 
       {open && query.trim() && (
-        <ul className="absolute right-0 top-[calc(100%+8px)] z-[2100] m-0 max-h-[60vh] w-[min(360px,calc(100vw-32px))] list-none overflow-y-auto rounded-[16px] bg-card p-[6px] shadow-card outline outline-border">
+        <ul className="fixed inset-x-[16px] top-[68px] z-[2100] m-0 max-h-[60vh] list-none overflow-y-auto rounded-[16px] text-left bg-card p-[6px] shadow-card outline outline-border laptop:absolute laptop:inset-x-auto laptop:right-0 laptop:top-[calc(100%+8px)] laptop:w-[360px] overflow-y-auto rounded-[16px] bg-card p-[6px] shadow-card outline outline-border">
           {results.length === 0 && (
             <li className="px-[8px] py-[16px] text-center text-[14px] text-muted-foreground">{t('search.empty')}</li>
           )}
