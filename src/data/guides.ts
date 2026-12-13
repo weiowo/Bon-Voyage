@@ -67,6 +67,7 @@ const GUIDES: Guide[] = [
     tags: ['自駕', '峽灣', '夜車', '郵輪', '北極圈', '家族旅行'],
     author: 'Weiwei',
     travelledOn: '2026 年 10 月',
+    tripId: 'apmuCp1DWXUF1myUh9Nn',
     cover: 'Nærøyfjord',
     gallery: ['Nyhavn', 'Vøringsfossen', 'Bryggen', 'Santa Claus Village'],
     intro: '這是我們一家人 2026 年 10 月實際走過的路線。從哥本哈根半日散步開始，飛到奧斯陸租九人座，花三天自駕橫越高原、峽灣與瀑布到卑爾根；再飛赫爾辛基，搭夜車一路北上跨進北極圈，回程搭郵輪橫越波羅的海到斯德哥爾摩，最後在倫敦收尾。交通方式很多元，夜車和郵輪各省一晚住宿，行程緊湊但每天都有亮點。',
