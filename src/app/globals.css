@@ -322,7 +322,9 @@ code {
   text-align: center;
   color: var(--muted-foreground);
 }
-.post-body .post-credit { color: var(--muted-foreground); font-weight: 400; }
+.post-body .post-credit, .post-credit-line a { color: var(--muted-foreground); font-weight: 400; text-decoration: underline; text-underline-offset: 2px; }
+.post-body .post-caption { display: block; }
+.post-credit-line { display: block; font-size: 12px; line-height: 1.6; }
 .post-body .post-note {
   margin: 1.4em 0;
   padding: 14px 16px;

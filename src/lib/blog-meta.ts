@@ -51,8 +51,8 @@ export interface PostMeta {
   /** Wikipedia article title for the cover photo, or a /path to your own photo. */
   cover: string;
   coverUrl: string;
-  /** Link to the photo's Wikimedia page when the cover is not your own photo. */
-  coverCredit?: string;
+  /** Credit line (source, author, license) when the cover is a Wikimedia photo. */
+  coverCreditHtml?: string;
   tags: string[];
   /** Number of `@day` sections; 0 when the post is not an itinerary. */
   itineraryDays: number;

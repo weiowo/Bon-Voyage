@@ -114,16 +114,19 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
                 </p>
               </header>
 
-              <figure className="m-0 mt-[24px] overflow-hidden rounded-[20px]">
+              <figure className="m-0 mt-[24px]">
                 <img
                   src={post.coverUrl}
                   alt={post.title}
-                  className="aspect-[16/9] w-full object-cover"
+                  className="aspect-[16/9] w-full rounded-[20px] object-cover"
                 />
-                {post.coverCredit && (
-                  <figcaption className="mt-[6px] text-[12px] text-muted-foreground">
-                    <a href={post.coverCredit} target="_blank" rel="noopener noreferrer" className="text-muted-foreground">圖片來源</a>
-                  </figcaption>
+                {post.coverCreditHtml && (
+                  <figcaption
+                    className="post-credit-line mt-[8px] text-[12px] text-muted-foreground"
+                    // built from our own wiki-credits.json with escaped values
+                    // eslint-disable-next-line react/no-danger
+                    dangerouslySetInnerHTML={{ __html: post.coverCreditHtml }}
+                  />
                 )}
               </figure>
 
