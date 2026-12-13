@@ -29,10 +29,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#f7f7fa' },
-    { media: '(prefers-color-scheme: dark)', color: '#1b1e27' },
-  ],
+  // The site starts out dark on every device.
+  themeColor: '#1b1e27',
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
