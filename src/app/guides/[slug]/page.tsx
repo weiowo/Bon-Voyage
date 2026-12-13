@@ -105,17 +105,6 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
               </span>
             </p>
           </header>
-          <img
-            src={post.coverUrl}
-            alt={post.title}
-            className="mt-[24px] aspect-[16/8] w-full rounded-[24px] object-cover shadow-card"
-          />
-          {post.coverCredit && (
-            <p className="m-0 mt-[6px] text-right text-[12px] text-muted-foreground">
-              封面圖片來源：
-              <a href={post.coverCredit} target="_blank" rel="noopener noreferrer" className="text-muted-foreground">Wikimedia Commons</a>
-            </p>
-          )}
 
           <div className="mt-[32px] grid grid-cols-[minmax(0,1fr)_280px] gap-[48px] max-laptop:grid-cols-1">
             <div className="min-w-0 max-w-[760px]">
