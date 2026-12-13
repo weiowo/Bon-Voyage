@@ -6,6 +6,7 @@ import {
   CalendarDays, ChevronRight, Clock, ListOrdered,
 } from 'lucide-react';
 import { AUTHOR, SITE_NAME, SITE_URL } from '@/lib/site';
+import { breadcrumbJsonLd } from '@/lib/seo';
 import {
   DESTINATIONS, POST_TYPES, getAllPosts, getPost, postsOf,
 } from '@/lib/blog';
@@ -49,7 +50,9 @@ export async function generateMetadata(
       modifiedTime: post.updated,
       authors: [AUTHOR.name],
     },
-    twitter: { card: 'summary_large_image', title: post.title, description: post.description },
+    twitter: {
+      card: 'summary_large_image', title: post.title, description: post.description, images: [image],
+    },
   };
 }
 
@@ -75,12 +78,19 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
     mainEntityOfPage: `${SITE_URL}/guides/${post.slug}`,
   };
 
+  const breadcrumbs = breadcrumbJsonLd([
+    ['攻略', '/guides'],
+    [destination?.name ?? post.destination, `/guides/destination/${post.destination}`],
+    [post.title, `/guides/${post.slug}`],
+  ]);
+
   const toc = post.toc.length > 2 ? post.toc : [];
 
   return (
     <>
       <BlogHeader />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs) }} />
       <main className="min-h-[100vh] bg-background pb-[20px] pt-[60px]">
         <GuidesNav posts={getAllPosts()} />
         <article className="mx-auto w-[min(1100px,calc(100%-32px))] pt-[32px] text-left">
