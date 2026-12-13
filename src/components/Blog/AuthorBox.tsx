@@ -12,7 +12,7 @@ export default function AuthorBox({ className = '' }: { className?: string }) {
         W
       </span>
       <div className="min-w-0 flex-1">
-        <p className="m-0 font-display text-[17px] font-bold text-foreground">{`${AUTHOR.name} 的攻略`}</p>
+        <p className="m-0 font-display text-[17px] font-bold text-foreground">{`關於 ${AUTHOR.name}`}</p>
       </div>
       <a
         href={AUTHOR.instagramUrl}

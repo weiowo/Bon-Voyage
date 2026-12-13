@@ -117,7 +117,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
             </p>
           )}
 
-          <div className="mt-[32px] grid grid-cols-[minmax(0,1fr)_240px] gap-[48px] max-laptop:grid-cols-1">
+          <div className="mt-[32px] grid grid-cols-[minmax(0,1fr)_280px] gap-[48px] max-laptop:grid-cols-1">
             <div className="min-w-0 max-w-[760px]">
               {guide && (
                 <Link
@@ -152,25 +152,28 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
                   文中的訂房與票券連結會帶你到 Booking.com、Agoda、Klook、KKday 的搜尋結果，方便比價；價格與空房以各平台頁面為準。
                 </p>
               )}
-              <AuthorBox className="mt-[32px]" />
+              <AuthorBox className="mt-[32px] laptop:hidden" />
             </div>
-            {post.toc.length > 2 && (
-              <aside className="max-laptop:hidden">
-                <nav aria-label="本文目錄" className="sticky top-[84px] rounded-[18px] bg-card p-[16px] shadow-card outline outline-border">
-                  <p className="m-0 mb-[8px] flex items-center gap-[6px] text-[13px] font-bold text-foreground">
-                    <ListOrdered className="size-[15px] text-brand" />
-                    本文目錄
-                  </p>
-                  <ol className="m-0 list-none p-0">
-                    {post.toc.map((item) => (
-                      <li key={item.id}>
-                        <a href={`#${item.id}`} className="block py-[5px] text-[13px] leading-[1.5] text-muted-foreground [text-decoration:none] hover:text-brand">{item.text}</a>
-                      </li>
-                    ))}
-                  </ol>
-                </nav>
-              </aside>
-            )}
+            <aside className="max-laptop:hidden">
+              <div className="sticky top-[84px] flex flex-col gap-[16px]">
+                {post.toc.length > 2 && (
+                  <nav aria-label="本文目錄" className="rounded-[18px] bg-card p-[16px] shadow-card outline outline-border">
+                    <p className="m-0 mb-[8px] flex items-center gap-[6px] text-[13px] font-bold text-foreground">
+                      <ListOrdered className="size-[15px] text-brand" />
+                      本文目錄
+                    </p>
+                    <ol className="m-0 list-none p-0">
+                      {post.toc.map((item) => (
+                        <li key={item.id}>
+                          <a href={`#${item.id}`} className="block py-[5px] text-[13px] leading-[1.5] text-muted-foreground [text-decoration:none] hover:text-brand">{item.text}</a>
+                        </li>
+                      ))}
+                    </ol>
+                  </nav>
+                )}
+                <AuthorBox className="flex-wrap" />
+              </div>
+            </aside>
           </div>
 
           {related.length > 0 && (
