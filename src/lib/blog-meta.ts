@@ -34,6 +34,9 @@ string,
   'chiang-mai': {
     name: '清邁', flag: '🇹🇭', region: 'asia', intro: '古城、市集、按摩與泰北美食。',
   },
+  usa: {
+    name: '美國', flag: '🇺🇸', region: 'americas', intro: '大峽谷、羚羊谷、Key West 與洛杉磯近郊山湖。',
+  },
   nordic: {
     name: '北歐', flag: '🇩🇰', region: 'europe', intro: '丹麥、挪威、芬蘭、瑞典，自駕峽灣與北極夜車。',
   },
