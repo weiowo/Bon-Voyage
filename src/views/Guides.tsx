@@ -10,6 +10,7 @@ import BlogHeader from '../components/Blog/BlogHeader';
 import Footer from '../components/Footer';
 import GuideCard from '../components/Guides/GuideCard';
 import AuthorIntro from '../components/Guides/AuthorIntro';
+import GuidesNav from '../components/Guides/GuidesNav';
 
 const TAGS = [...new Set(GUIDES.flatMap((guide) => guide.tags))];
 
@@ -34,6 +35,7 @@ export default function Guides({ posts = [] }: { posts?: PostMeta[] }) {
     <>
       <BlogHeader />
       <main className="min-h-[100vh] bg-holo-wash pt-[60px]">
+        <GuidesNav posts={posts} />
         <section className="mx-auto w-[min(1180px,calc(100%-32px))] pt-[56px] text-center max-tablet:pt-[36px]">
           <p className="m-0 text-[12px] font-semibold uppercase tracking-[0.22em] text-holo w-fit mx-auto">{t('guides.eyebrow')}</p>
           <h1 className="m-0 mt-[10px] font-display text-[clamp(32px,4.4vw,52px)] font-bold tracking-[-0.02em] text-foreground">

@@ -14,6 +14,7 @@ import BlogHeader from '@/components/Blog/BlogHeader';
 import Footer from '@/components/Footer';
 import PostCard from '@/components/Blog/PostCard';
 import AuthorBox from '@/components/Blog/AuthorBox';
+import GuidesNav from '@/components/Guides/GuidesNav';
 
 export const dynamicParams = false;
 
@@ -79,6 +80,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
       <BlogHeader />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <main className="min-h-[100vh] bg-background pb-[20px] pt-[60px]">
+        <GuidesNav posts={getAllPosts()} />
         <article className="mx-auto w-[min(1100px,calc(100%-32px))] pt-[32px] text-left">
           <nav aria-label="breadcrumb" className="flex flex-wrap items-center gap-[4px] text-[13px] text-muted-foreground">
             <Link href="/guides" className="text-muted-foreground [text-decoration:none] hover:text-foreground">攻略</Link>
