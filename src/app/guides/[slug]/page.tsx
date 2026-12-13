@@ -74,6 +74,8 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
     mainEntityOfPage: `${SITE_URL}/guides/${post.slug}`,
   };
 
+  const toc = post.toc.length > 2 ? post.toc : [];
+
   return (
     <>
       <BlogHeader />
@@ -88,35 +90,52 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
               {destination?.name ?? post.destination}
             </Link>
           </nav>
-          <header className="mt-[16px] max-w-[820px]">
-            <span className="inline-block rounded-full bg-holo px-[12px] py-[4px] text-[12px] font-bold text-white">{POST_TYPES[post.type]}</span>
-            <h1 className="m-0 mt-[12px] font-display text-[clamp(28px,4vw,44px)] font-bold leading-[1.25] tracking-[-0.02em] text-foreground">
-              {post.title}
-            </h1>
-            <p className="m-0 mt-[12px] text-[17px] leading-[1.8] text-muted-foreground">{post.description}</p>
-            <p className="m-0 mt-[14px] flex flex-wrap items-center gap-x-[16px] gap-y-[4px] text-[13px] text-muted-foreground">
-              <span className="font-semibold text-foreground">{AUTHOR.name}</span>
-              <span className="inline-flex items-center gap-[4px]">
-                <CalendarDays className="size-[13px]" />
-                {`更新 ${post.updated.replaceAll('-', '/')}`}
-              </span>
-              <span className="inline-flex items-center gap-[4px]">
-                <Clock className="size-[13px]" />
-                {`約 ${post.minutes} 分鐘`}
-              </span>
-            </p>
-          </header>
 
-          <div className="mt-[32px] grid grid-cols-[minmax(0,1fr)_280px] gap-[48px] max-laptop:grid-cols-1">
+          {/* Title and sidebar share one row, so the author card starts level with the title. */}
+          <div className="mt-[16px] grid grid-cols-[minmax(0,1fr)_280px] gap-[48px] max-laptop:grid-cols-1">
             <div className="min-w-0 max-w-[760px]">
+              <header>
+                <span className="inline-block rounded-full bg-holo px-[12px] py-[4px] text-[12px] font-bold text-white">{POST_TYPES[post.type]}</span>
+                <h1 className="m-0 mt-[12px] font-display text-[clamp(28px,4vw,44px)] font-bold leading-[1.25] tracking-[-0.02em] text-foreground">
+                  {post.title}
+                </h1>
+                <p className="m-0 mt-[12px] text-[17px] leading-[1.8] text-muted-foreground">{post.description}</p>
+                <p className="m-0 mt-[14px] flex flex-wrap items-center gap-x-[16px] gap-y-[4px] text-[13px] text-muted-foreground">
+                  <span className="font-semibold text-foreground">{AUTHOR.name}</span>
+                  <span className="inline-flex items-center gap-[4px]">
+                    <CalendarDays className="size-[13px]" />
+                    {`更新 ${post.updated.replaceAll('-', '/')}`}
+                  </span>
+                  <span className="inline-flex items-center gap-[4px]">
+                    <Clock className="size-[13px]" />
+                    {`約 ${post.minutes} 分鐘`}
+                  </span>
+                </p>
+              </header>
+
+              <figure className="m-0 mt-[24px] overflow-hidden rounded-[20px]">
+                <img
+                  src={post.coverUrl}
+                  alt={post.title}
+                  className="aspect-[16/9] w-full object-cover"
+                />
+                {post.coverCredit && (
+                  <figcaption className="mt-[6px] text-[12px] text-muted-foreground">
+                    <a href={post.coverCredit} target="_blank" rel="noopener noreferrer" className="text-muted-foreground">圖片來源</a>
+                  </figcaption>
+                )}
+              </figure>
+
               {post.itinerary.length > 0 && (
-                <ApplyGuideButton title={post.title} tripDays={post.itinerary} />
+                <div className="mt-[24px]">
+                  <ApplyGuideButton title={post.title} tripDays={post.itinerary} />
+                </div>
               )}
-              {post.toc.length > 2 && (
+              {toc.length > 0 && (
                 <details className="mb-[24px] rounded-[16px] bg-muted p-[14px] laptop:hidden max-laptop:block">
                   <summary className="cursor-pointer text-[14px] font-bold text-foreground">本文目錄</summary>
                   <ol className="m-0 mt-[8px] list-none p-0">
-                    {post.toc.map((item) => (
+                    {toc.map((item) => (
                       <li key={item.id}>
                         <a href={`#${item.id}`} className="block py-[4px] text-[14px] text-muted-foreground [text-decoration:none] hover:text-brand">{item.text}</a>
                       </li>
@@ -134,14 +153,15 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
             </div>
             <aside className="max-laptop:hidden">
               <div className="sticky top-[84px] flex flex-col gap-[16px]">
-                {post.toc.length > 2 && (
+                <AuthorBox className="flex-wrap" />
+                {toc.length > 0 && (
                   <nav aria-label="本文目錄" className="rounded-[18px] bg-card p-[16px] shadow-card outline outline-border">
                     <p className="m-0 mb-[8px] flex items-center gap-[6px] text-[13px] font-bold text-foreground">
                       <ListOrdered className="size-[15px] text-brand" />
                       本文目錄
                     </p>
                     <ol className="m-0 list-none p-0">
-                      {post.toc.map((item) => (
+                      {toc.map((item) => (
                         <li key={item.id}>
                           <a href={`#${item.id}`} className="block py-[5px] text-[13px] leading-[1.5] text-muted-foreground [text-decoration:none] hover:text-brand">{item.text}</a>
                         </li>
@@ -149,7 +169,6 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
                     </ol>
                   </nav>
                 )}
-                <AuthorBox className="flex-wrap" />
               </div>
             </aside>
           </div>
