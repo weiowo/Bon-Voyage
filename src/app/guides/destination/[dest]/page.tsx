@@ -3,11 +3,14 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ChevronRight } from 'lucide-react';
 import { SITE_URL } from '@/lib/site';
-import { DESTINATIONS, POST_TYPES, postsOf } from '@/lib/blog';
+import {
+  DESTINATIONS, POST_TYPES, getAllPosts, postsOf,
+} from '@/lib/blog';
 import BlogHeader from '@/components/Blog/BlogHeader';
 import Footer from '@/components/Footer';
 import PostCard from '@/components/Blog/PostCard';
 import AuthorBox from '@/components/Blog/AuthorBox';
+import GuidesNav from '@/components/Guides/GuidesNav';
 
 export const dynamicParams = false;
 
@@ -40,6 +43,7 @@ export default async function DestinationPage({ params }: { params: Promise<{ de
     <>
       <BlogHeader />
       <main className="min-h-[100vh] bg-holo-wash pt-[60px]">
+        <GuidesNav posts={getAllPosts()} />
         <div className="mx-auto w-[min(1180px,calc(100%-32px))] pt-[36px] text-left">
           <nav aria-label="breadcrumb" className="flex items-center gap-[4px] text-[13px] text-muted-foreground">
             <Link href="/guides" className="text-muted-foreground [text-decoration:none] hover:text-foreground">攻略</Link>

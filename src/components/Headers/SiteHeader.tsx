@@ -111,7 +111,7 @@ function SiteHeader() {
           <span className="inline-flex h-[32px] w-[32px] items-center justify-center rounded-[10px] bg-holo text-white shadow-glow">
             <Plane className="size-[17px] -rotate-45" />
           </span>
-          <span className="font-display text-[21px] font-bold tracking-[-0.01em]">Bon Voyage</span>
+          <span className="font-display text-[21px] font-bold tracking-[-0.01em] whitespace-nowrap max-mobile-lg:hidden">Bon Voyage</span>
         </Link>
 
         <nav className="ml-auto flex items-center gap-[2px] max-tablet:hidden">

@@ -14,6 +14,7 @@ import BlogHeader from '@/components/Blog/BlogHeader';
 import Footer from '@/components/Footer';
 import PostCard from '@/components/Blog/PostCard';
 import AuthorBox from '@/components/Blog/AuthorBox';
+import GuidesNav from '@/components/Guides/GuidesNav';
 
 export const dynamicParams = false;
 
@@ -79,6 +80,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
       <BlogHeader />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <main className="min-h-[100vh] bg-background pb-[20px] pt-[60px]">
+        <GuidesNav posts={getAllPosts()} />
         <article className="mx-auto w-[min(1100px,calc(100%-32px))] pt-[32px] text-left">
           <nav aria-label="breadcrumb" className="flex flex-wrap items-center gap-[4px] text-[13px] text-muted-foreground">
             <Link href="/guides" className="text-muted-foreground [text-decoration:none] hover:text-foreground">攻略</Link>
@@ -105,17 +107,6 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
               </span>
             </p>
           </header>
-          <img
-            src={post.coverUrl}
-            alt={post.title}
-            className="mt-[24px] aspect-[16/8] w-full rounded-[24px] object-cover shadow-card"
-          />
-          {post.coverCredit && (
-            <p className="m-0 mt-[6px] text-right text-[12px] text-muted-foreground">
-              封面圖片來源：
-              <a href={post.coverCredit} target="_blank" rel="noopener noreferrer" className="text-muted-foreground">Wikimedia Commons</a>
-            </p>
-          )}
 
           <div className="mt-[32px] grid grid-cols-[minmax(0,1fr)_280px] gap-[48px] max-laptop:grid-cols-1">
             <div className="min-w-0 max-w-[760px]">
