@@ -13,6 +13,8 @@ export const AUTHOR = {
   instagramUrl: 'https://www.instagram.com/wei.travel.diary/',
   /** Avatar beside the bio. Put the file in public/images/author/ and set its path here. */
   photo: '/images/author/avatar.jpg' as string | undefined,
+  /** Large profile photo for the guides sidebar (a wider, unzoomed shot). */
+  profilePhoto: '/images/author/blue-lagoon.jpg' as string | undefined,
   /** Travel photos for the guides page. Put files in public/images/author/ and list their paths. */
   photos: [] as string[],
 };

@@ -13,7 +13,7 @@ import AuthorIntro from '../components/Guides/AuthorIntro';
 
 const TAGS = [...new Set(GUIDES.flatMap((guide) => guide.tags))];
 
-/** Guides list: the author's written guides by destination, then curated trip guides by tag. */
+/** Guides list: written guides by destination, curated trip guides, and the author sidebar. */
 export default function Guides({ posts = [] }: { posts?: PostMeta[] }) {
   const { t } = useI18n();
   const [tag, setTag] = useState<string>();
@@ -43,36 +43,43 @@ export default function Guides({ posts = [] }: { posts?: PostMeta[] }) {
             {t('guides.description')}
           </p>
         </section>
-        <AuthorIntro />
-        {posts.length > 0 && (
-          <section className="mx-auto mt-[40px] w-[min(1180px,calc(100%-32px))]">
-            <div className="mt-[12px] flex flex-wrap gap-[8px]">
-              <button type="button" className={chip(!destination)} onClick={() => setDestination(undefined)}>{t('guides.all')}</button>
-              {destinations.map(([slug, d]) => (
-                <button key={slug} type="button" className={chip(destination === slug)} onClick={() => setDestination(slug)}>
-                  {`${d.flag} ${d.name}`}
-                </button>
-              ))}
-            </div>
-            <div className="mt-[18px] grid grid-cols-3 gap-[20px] max-laptop:grid-cols-2 max-mobile-lg:grid-cols-1">
-              {shownPosts.map((post) => <PostCard key={post.slug} post={post} />)}
-            </div>
-          </section>
-        )}
-        <section className="mx-auto mt-[40px] w-[min(1180px,calc(100%-32px))]">
-          <h2 className="m-0 font-display text-[24px] font-bold text-foreground">{t('guides.curatedTitle')}</h2>
-          <div className="mt-[12px] flex flex-wrap gap-[8px]">
-            <button type="button" className={chip(!tag)} onClick={() => setTag(undefined)}>{t('guides.all')}</button>
-            {TAGS.map((name) => (
-              <button key={name} type="button" className={chip(tag === name)} onClick={() => setTag(name)}>
-                {name}
-              </button>
-            ))}
+
+        <div className="mx-auto mt-[40px] grid w-[min(1180px,calc(100%-32px))] items-start gap-[32px] laptop:grid-cols-[minmax(0,1fr)_300px]">
+          <div className="min-w-0">
+            {posts.length > 0 && (
+              <section>
+                <div className="flex flex-wrap gap-[8px]">
+                  <button type="button" className={chip(!destination)} onClick={() => setDestination(undefined)}>{t('guides.all')}</button>
+                  {destinations.map(([slug, d]) => (
+                    <button key={slug} type="button" className={chip(destination === slug)} onClick={() => setDestination(slug)}>
+                      {`${d.flag} ${d.name}`}
+                    </button>
+                  ))}
+                </div>
+                <div className="mt-[18px] grid grid-cols-2 gap-[20px] max-mobile-lg:grid-cols-1">
+                  {shownPosts.map((post) => <PostCard key={post.slug} post={post} />)}
+                </div>
+              </section>
+            )}
+
+            <section className="mt-[48px]">
+              <h2 className="m-0 font-display text-[24px] font-bold text-foreground">{t('guides.curatedTitle')}</h2>
+              <div className="mt-[12px] flex flex-wrap gap-[8px]">
+                <button type="button" className={chip(!tag)} onClick={() => setTag(undefined)}>{t('guides.all')}</button>
+                {TAGS.map((name) => (
+                  <button key={name} type="button" className={chip(tag === name)} onClick={() => setTag(name)}>
+                    {name}
+                  </button>
+                ))}
+              </div>
+              <div className="mt-[18px] grid grid-cols-2 gap-[20px] pb-[20px] max-mobile-lg:grid-cols-1">
+                {shown.map((guide) => <GuideCard key={guide.id} guide={guide} />)}
+              </div>
+            </section>
           </div>
-        </section>
-        <section className="mx-auto mt-[18px] grid w-[min(1180px,calc(100%-32px))] grid-cols-3 gap-[20px] pb-[20px] max-laptop:grid-cols-2 max-mobile-lg:grid-cols-1">
-          {shown.map((guide) => <GuideCard key={guide.id} guide={guide} />)}
-        </section>
+
+          <AuthorIntro />
+        </div>
         <Footer />
       </main>
     </>
