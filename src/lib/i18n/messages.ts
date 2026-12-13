@@ -5,6 +5,10 @@ const zhTW = {
   'lang.name': '繁體中文',
 
   'nav.vr': 'VR 專區',
+  'search.open': '搜尋攻略',
+  'search.title': '搜尋攻略',
+  'search.placeholder': '搜尋國家、城市、景點或主題…',
+  'search.empty': '找不到符合的攻略',
   'nav.guides': '攻略',
   'nav.attractions': '熱門景點',
   'nav.articles': '熱門遊記',
@@ -406,6 +410,10 @@ const en: Messages = {
   'lang.name': 'English',
 
   'nav.vr': 'VR',
+  'search.open': 'Search guides',
+  'search.title': 'Search guides',
+  'search.placeholder': 'Search countries, cities, places or topics…',
+  'search.empty': 'No matching guides',
   'nav.guides': 'Trip guides',
   'nav.attractions': 'Attractions',
   'nav.articles': 'Stories',
@@ -804,6 +812,10 @@ const ja: Messages = {
   'lang.name': '日本語',
 
   'nav.vr': 'VR',
+  'search.open': 'ガイドを検索',
+  'search.title': 'ガイドを検索',
+  'search.placeholder': '国・都市・スポット・テーマで検索…',
+  'search.empty': '一致するガイドがありません',
   'nav.guides': 'おすすめ旅程',
   'nav.attractions': '人気スポット',
   'nav.articles': '旅行記',
