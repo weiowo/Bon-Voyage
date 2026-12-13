@@ -12,7 +12,10 @@ import { getAuth } from 'firebase/auth';
 // Your web app's Firebase configuration
 // For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
-  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
+  // Statically generated pages (the blog) load this module while the site is built, and CI
+  // has no Firebase settings: getAuth() throws on an empty key, so build with a placeholder.
+  // In a browser a missing key is reported below.
+  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY || 'missing-firebase-api-key',
   authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
   projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
   storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,
@@ -22,6 +25,10 @@ const firebaseConfig = {
 };
 
 // Initialize Firebase
+if (typeof window !== 'undefined' && !process.env.NEXT_PUBLIC_FIREBASE_API_KEY) {
+  // eslint-disable-next-line no-console
+  console.error('NEXT_PUBLIC_FIREBASE_API_KEY is not set; sign-in and data will not work.');
+}
 export const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 // Keep Firestore data on the device so trips already opened still load
