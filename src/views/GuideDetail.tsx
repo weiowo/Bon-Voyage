@@ -27,26 +27,16 @@ import { createSchedule, loadDocs } from '../lib/account-data';
 import db from '../utils/firebase-init';
 import type { Schedule, UserProfile } from '../types';
 
-type ApplyMode = 'plan' | 'record';
-
 function ApplyDialog({ guide, open, onOpenChange }: {
   guide: Guide; open: boolean; onOpenChange: (open: boolean) => void;
 }) {
   const { t } = useI18n();
   const user = useContext(UserContext);
   const navigate = useNavigate();
-  const [mode, setMode] = useState<ApplyMode>('plan');
   const [title, setTitle] = useState(guide.title);
   const [start, setStart] = useState<Date | undefined>(() => addDays(new Date(), 30));
   const [saving, setSaving] = useState(false);
   const today = new Date();
-  // A recorded trip must already be over.
-  const lastStart = addDays(today, -(guide.days - 1));
-
-  function switchMode(next: ApplyMode) {
-    setMode(next);
-    setStart(next === 'plan' ? addDays(today, 30) : undefined);
-  }
 
   async function create() {
     if (!start || !user.uid || !title.trim()) return;
@@ -63,37 +53,16 @@ function ApplyDialog({ guide, open, onOpenChange }: {
           stay_time: place.stay,
         })),
       })),
-      guideId: mode === 'record' ? guide.id : undefined,
     });
-    toast.success(t(mode === 'record' ? 'guides.recorded' : 'guides.created'));
+    toast.success(t('guides.created'));
     navigate({ pathname: '/schedule', search: `?id=${id}` });
   }
-
-  const tab = (value: ApplyMode, label: string) => (
-    <button
-      type="button"
-      onClick={() => switchMode(value)}
-      aria-pressed={mode === value}
-      className={cn(
-        'h-[36px] rounded-[10px] border-0 text-[14px] font-semibold cursor-pointer transition-all',
-        mode === value ? 'bg-card text-foreground shadow-card' : 'bg-transparent text-muted-foreground',
-      )}
-    >
-      {label}
-    </button>
-  );
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="w-[420px]">
-        <DialogTitle>{t(mode === 'record' ? 'guides.recordTitle' : 'guides.applyTitle', { title: guide.title })}</DialogTitle>
-        <DialogDescription>
-          {t(mode === 'record' ? 'guides.recordBody' : 'guides.applyBody', { days: guide.days })}
-        </DialogDescription>
-        <div className="mt-[14px] grid grid-cols-2 gap-[4px] rounded-[14px] bg-muted p-[4px]">
-          {tab('plan', t('guides.modePlan'))}
-          {tab('record', t('guides.modeRecord'))}
-        </div>
+        <DialogTitle>{t('guides.applyTitle', { title: guide.title })}</DialogTitle>
+        <DialogDescription>{t('guides.applyBody', { days: guide.days })}</DialogDescription>
         <label htmlFor="apply-title" className="mt-[14px] block text-[13px] font-semibold text-muted-foreground">
           {t('newTrip.name')}
         </label>
@@ -106,12 +75,11 @@ function ApplyDialog({ guide, open, onOpenChange }: {
         <p className="m-0 mt-[14px] text-[13px] font-semibold text-muted-foreground">{t('guides.startDate')}</p>
         <div className="mt-[8px] flex justify-center rounded-[16px] bg-background p-[8px]">
           <Calendar
-            key={mode}
             mode="single"
             selected={start}
             onSelect={setStart}
-            disabled={mode === 'plan' ? { before: today } : { after: lastStart }}
-            defaultMonth={start ?? (mode === 'plan' ? today : lastStart)}
+            disabled={{ before: today }}
+            defaultMonth={start ?? today}
           />
         </div>
         {start && (
@@ -121,7 +89,7 @@ function ApplyDialog({ guide, open, onOpenChange }: {
         )}
         <Button variant="holo" size="lg" className="mt-[16px] w-full" disabled={!start || !title.trim() || saving} onClick={() => create()}>
           {saving ? <Loader2 className="animate-spin" /> : <CalendarDays />}
-          {t(mode === 'record' ? 'guides.recordCreate' : 'guides.create')}
+          {t('guides.create')}
         </Button>
       </DialogContent>
     </Dialog>
