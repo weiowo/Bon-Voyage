@@ -11,7 +11,7 @@
 
 **Try it: [bon-voyage-virid.vercel.app](https://bon-voyage-virid.vercel.app/)**
 
-- Demo account: `traveler@gmail.com` / `travelergogo123` (or "Use the demo account" in the sign-in dialog). AI features are enabled for this account.
+- Demo account: `traveler@gmail.com` / `travelergogo123` (or "Use the demo account" in the sign-in dialog). AI features work for any signed-in account.
 - Works in 繁體中文, English and 日本語, in light and dark mode, and can be installed as an app.
 
 ## Contents
@@ -137,7 +137,7 @@ pnpm install
 pnpm dev
 ```
 
-Fill in `.env.local` with the Firebase web app config and Google Maps key. The variable names and optional AI settings are documented in [`.env.example`](./.env.example). Add your Firebase user ID to `AI_ALLOWED_UIDS` to enable the AI routes for your account; find it in Firebase Authentication after signing in once. Keep `ANTHROPIC_API_KEY` and the allowlist server-only; do not add the `NEXT_PUBLIC_` prefix to them. AI requests also require a valid Firebase sign-in.
+Fill in `.env.local` with the Firebase web app config and Google Maps key. The variable names and optional AI settings are documented in [`.env.example`](./.env.example). Set `ANTHROPIC_API_KEY` to enable the AI routes; any signed-in user can use them, up to `AI_DAILY_LIMIT` calls a day (default 10). Keep the key server-only: do not add the `NEXT_PUBLIC_` prefix. Set a monthly spend limit in the Anthropic Console as the hard cap.
 
 Open [http://localhost:3000](http://localhost:3000). Without the Anthropic settings, the rest of the app can still be explored, but the AI features will be unavailable.
 
