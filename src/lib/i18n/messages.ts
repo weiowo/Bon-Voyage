@@ -397,6 +397,7 @@ const zhTW = {
   'schedules.removeMemberConfirm': '要把 {name} 移出這趟行程嗎？',
   'schedules.removeMemberAction': '移除',
   'schedules.memberRemoved': '已移除 {name}',
+  'schedules.removeMemberBody': '對方的帳號和其他行程都會保留，之後可以再邀請回來。',
 };
 
 export type MessageKey = keyof typeof zhTW;
@@ -798,6 +799,7 @@ const en: Messages = {
   'schedules.removeMemberConfirm': 'Remove {name} from this trip?',
   'schedules.removeMemberAction': 'Remove',
   'schedules.memberRemoved': 'Removed {name}',
+  'schedules.removeMemberBody': 'Their account and other trips stay. You can invite them back any time.',
 };
 
 const ja: Messages = {
@@ -1196,6 +1198,7 @@ const ja: Messages = {
   'schedules.removeMemberConfirm': '{name} を旅程から外しますか？',
   'schedules.removeMemberAction': '外す',
   'schedules.memberRemoved': '{name} を外しました',
+  'schedules.removeMemberBody': 'アカウントや他の旅程は残ります。いつでも再招待できます。',
 };
 
 export const LOCALES = ['zh-TW', 'en', 'ja'] as const;
