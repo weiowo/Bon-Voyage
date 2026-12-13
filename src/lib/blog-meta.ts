@@ -12,11 +12,31 @@ export const POST_TYPES = {
 } as const;
 export type PostType = keyof typeof POST_TYPES;
 
-export const DESTINATIONS: Record<string, { name: string; flag: string; intro: string }> = {
-  iceland: { name: '冰島', flag: '🇮🇸', intro: '環島自駕、冰河、瀑布與極光。' },
-  turkey: { name: '土耳其', flag: '🇹🇷', intro: '伊斯坦堡、卡帕多奇亞熱氣球、棉堡與愛琴海。' },
-  'chiang-mai': { name: '清邁', flag: '🇹🇭', intro: '古城、市集、按摩與泰北美食。' },
-  nordic: { name: '北歐', flag: '🇩🇰', intro: '丹麥、挪威、芬蘭、瑞典，自駕峽灣與北極夜車。' },
+/** Top-level menu groups, in display order. A region only shows once it has guides. */
+export const REGIONS: Record<string, string> = {
+  taiwan: '台灣旅遊',
+  asia: '亞洲自由行',
+  europe: '歐洲自由行',
+  americas: '美國加拿大',
+  oceania: '澳洲紐西蘭',
+};
+
+export const DESTINATIONS: Record<
+string,
+{ name: string; flag: string; intro: string; region: string }
+> = {
+  iceland: {
+    name: '冰島', flag: '🇮🇸', region: 'europe', intro: '環島自駕、冰河、瀑布與極光。',
+  },
+  turkey: {
+    name: '土耳其', flag: '🇹🇷', region: 'europe', intro: '伊斯坦堡、卡帕多奇亞熱氣球、棉堡與愛琴海。',
+  },
+  'chiang-mai': {
+    name: '清邁', flag: '🇹🇭', region: 'asia', intro: '古城、市集、按摩與泰北美食。',
+  },
+  nordic: {
+    name: '北歐', flag: '🇩🇰', region: 'europe', intro: '丹麥、挪威、芬蘭、瑞典，自駕峽灣與北極夜車。',
+  },
 };
 
 export interface PostMeta {

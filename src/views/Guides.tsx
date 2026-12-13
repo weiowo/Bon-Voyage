@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { DESTINATIONS, type PostMeta } from '@/lib/blog-meta';
+import type { PostMeta } from '@/lib/blog-meta';
 import { cn } from '@/lib/utils';
 import { useI18n } from '@/lib/i18n';
 import GUIDES from '@/data/guides';
@@ -18,10 +18,6 @@ const TAGS = [...new Set(GUIDES.flatMap((guide) => guide.tags))];
 export default function Guides({ posts = [] }: { posts?: PostMeta[] }) {
   const { t } = useI18n();
   const [tag, setTag] = useState<string>();
-  const [destination, setDestination] = useState<string>();
-  const destinations = Object.entries(DESTINATIONS)
-    .filter(([slug]) => posts.some((p) => p.destination === slug));
-  const shownPosts = destination ? posts.filter((p) => p.destination === destination) : posts;
   const filtered = tag ? GUIDES.filter((guide) => guide.tags.includes(tag)) : GUIDES;
   // Guides from a trip the author actually took come first.
   const shown = [...filtered].sort((a, b) => Number(Boolean(b.author)) - Number(Boolean(a.author)));
@@ -41,26 +37,13 @@ export default function Guides({ posts = [] }: { posts?: PostMeta[] }) {
           <h1 className="m-0 mt-[10px] font-display text-[clamp(32px,4.4vw,52px)] font-bold tracking-[-0.02em] text-foreground">
             {t('guides.title')}
           </h1>
-          <p className="m-0 mx-auto mt-[12px] max-w-[620px] text-[16px] leading-[1.7] text-muted-foreground">
-            {t('guides.description')}
-          </p>
         </section>
 
         <div className="mx-auto mt-[40px] grid w-[min(1180px,calc(100%-32px))] items-start gap-[32px] laptop:grid-cols-[minmax(0,1fr)_300px]">
           <div className="min-w-0">
             {posts.length > 0 && (
-              <section>
-                <div className="flex flex-wrap gap-[8px]">
-                  <button type="button" className={chip(!destination)} onClick={() => setDestination(undefined)}>{t('guides.all')}</button>
-                  {destinations.map(([slug, d]) => (
-                    <button key={slug} type="button" className={chip(destination === slug)} onClick={() => setDestination(slug)}>
-                      {`${d.flag} ${d.name}`}
-                    </button>
-                  ))}
-                </div>
-                <div className="mt-[18px] grid grid-cols-2 gap-[20px] max-mobile-lg:grid-cols-1">
-                  {shownPosts.map((post) => <PostCard key={post.slug} post={post} />)}
-                </div>
+              <section className="grid grid-cols-2 gap-[20px] max-mobile-lg:grid-cols-1">
+                {posts.map((post) => <PostCard key={post.slug} post={post} />)}
               </section>
             )}
 
