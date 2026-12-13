@@ -171,7 +171,7 @@ function ScheduleDetail({ schedule }: { schedule: Schedule }) {
                     aria-label={t('schedules.removeMember', { name: member.name || member.email })}
                     title={t('schedules.removeMember', { name: member.name || member.email })}
                     onClick={() => setPendingRemoval(member)}
-                    className="absolute -right-[4px] -top-[4px] hidden h-[18px] w-[18px] items-center justify-center rounded-full border-0 bg-pink text-white cursor-pointer shadow-card group-hover:inline-flex focus-visible:inline-flex"
+                    className="absolute -right-[4px] -top-[4px] inline-flex h-[18px] w-[18px] items-center justify-center rounded-full border-0 bg-pink text-white cursor-pointer shadow-card pointer-fine:hidden pointer-fine:group-hover:inline-flex focus-visible:inline-flex"
                   >
                     <X className="size-[11px]" />
                   </button>
