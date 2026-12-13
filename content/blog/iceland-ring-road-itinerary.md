@@ -5,7 +5,7 @@ destination: iceland
 type: itinerary
 date: 2026-12-13
 updated: 2026-12-13
-cover: Jökulsárlón
+cover: Seljalandsfoss
 tags: [冰島自駕, 環島, 11月, 極光, 黃金圈, 南岸]
 ---
 

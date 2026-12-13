@@ -3,7 +3,7 @@ import Link from 'next/link';
 import InstagramIcon from '@/components/Blog/InstagramIcon';
 import { AUTHOR, SITE_URL } from '@/lib/site';
 import { DESTINATIONS, getAllPosts, postsOf } from '@/lib/blog';
-import SiteHeader from '@/components/Headers/SiteHeader';
+import BlogHeader from '@/components/Blog/BlogHeader';
 import Footer from '@/components/Footer';
 import PostCard from '@/components/Blog/PostCard';
 
@@ -19,7 +19,7 @@ export default function BlogIndex() {
   const destinations = Object.entries(DESTINATIONS).filter(([slug]) => postsOf(slug).length > 0);
   return (
     <>
-      <SiteHeader />
+      <BlogHeader />
       <main className="min-h-[100vh] bg-holo-wash pt-[60px]">
         <section className="mx-auto w-[min(1180px,calc(100%-32px))] pt-[56px] text-center max-tablet:pt-[36px]">
           <p className="m-0 mx-auto w-fit text-[12px] font-semibold uppercase tracking-[0.22em] text-holo">TRAVEL DIARY</p>

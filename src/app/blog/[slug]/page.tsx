@@ -10,7 +10,7 @@ import {
   DESTINATIONS, POST_TYPES, getAllPosts, getPost, postsOf,
 } from '@/lib/blog';
 import { findGuide } from '@/data/guides';
-import SiteHeader from '@/components/Headers/SiteHeader';
+import BlogHeader from '@/components/Blog/BlogHeader';
 import Footer from '@/components/Footer';
 import PostCard from '@/components/Blog/PostCard';
 import AuthorBox from '@/components/Blog/AuthorBox';
@@ -76,7 +76,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
 
   return (
     <>
-      <SiteHeader />
+      <BlogHeader />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <main className="min-h-[100vh] bg-background pb-[20px] pt-[60px]">
         <article className="mx-auto w-[min(1100px,calc(100%-32px))] pt-[32px] text-left">

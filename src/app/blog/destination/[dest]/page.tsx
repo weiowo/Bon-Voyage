@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { ChevronRight } from 'lucide-react';
 import { AUTHOR, SITE_URL } from '@/lib/site';
 import { DESTINATIONS, POST_TYPES, postsOf } from '@/lib/blog';
-import SiteHeader from '@/components/Headers/SiteHeader';
+import BlogHeader from '@/components/Blog/BlogHeader';
 import Footer from '@/components/Footer';
 import PostCard from '@/components/Blog/PostCard';
 import AuthorBox from '@/components/Blog/AuthorBox';
@@ -38,7 +38,7 @@ export default async function DestinationPage({ params }: { params: Promise<{ de
   const types = [...new Set(posts.map((p) => p.type))];
   return (
     <>
-      <SiteHeader />
+      <BlogHeader />
       <main className="min-h-[100vh] bg-holo-wash pt-[60px]">
         <div className="mx-auto w-[min(1180px,calc(100%-32px))] pt-[36px] text-left">
           <nav aria-label="breadcrumb" className="flex items-center gap-[4px] text-[13px] text-muted-foreground">
