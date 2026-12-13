@@ -16,7 +16,7 @@ import {
   Dialog, DialogContent, DialogDescription, DialogTitle,
 } from '@/components/ui/dialog';
 import {
-  findGuide, type Guide, type GuidePlace, type GuideStay,
+  findGuide, MOVED_GUIDES, type Guide, type GuidePlace, type GuideStay,
 } from '@/data/guides';
 import wikiImage, { guidePlaceImage } from '@/data/wiki';
 import { useSignIn } from '@/components/Auth/SignInProvider';
@@ -240,10 +240,17 @@ export default function GuideDetail() {
   const user = useContext(UserContext);
   const { openSignIn } = useSignIn();
   const { search } = useLocation();
-  const guide = findGuide(new URLSearchParams(search).get('id'));
+  const id = new URLSearchParams(search).get('id');
+  const guide = findGuide(id);
+  const movedTo = id ? MOVED_GUIDES[id] : undefined;
   const [applyOpen, setApplyOpen] = useState(false);
 
+  useEffect(() => {
+    if (movedTo) window.location.replace(movedTo);
+  }, [movedTo]);
+
   if (!guide) {
+    if (movedTo) return null;
     return (
       <>
         <SiteHeader />

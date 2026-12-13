@@ -3,18 +3,18 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import {
-  CalendarDays, ChevronRight, Clock, ListOrdered, Route,
+  CalendarDays, ChevronRight, Clock, ListOrdered,
 } from 'lucide-react';
 import { AUTHOR, SITE_NAME, SITE_URL } from '@/lib/site';
 import {
   DESTINATIONS, POST_TYPES, getAllPosts, getPost, postsOf,
 } from '@/lib/blog';
-import { findGuide } from '@/data/guides';
 import BlogHeader from '@/components/Blog/BlogHeader';
 import Footer from '@/components/Footer';
 import PostCard from '@/components/Blog/PostCard';
 import AuthorBox from '@/components/Blog/AuthorBox';
 import GuidesNav from '@/components/Guides/GuidesNav';
+import ApplyGuideButton from '@/components/Guides/ApplyGuideButton';
 
 export const dynamicParams = false;
 
@@ -57,7 +57,6 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
   const post = getPost(slug);
   if (!post) notFound();
   const destination = DESTINATIONS[post.destination];
-  const guide = post.guide ? findGuide(post.guide) : undefined;
   const related = postsOf(post.destination).filter((p) => p.slug !== post.slug).slice(0, 3);
   const image = post.coverUrl.startsWith('/') ? `${SITE_URL}${post.coverUrl}` : post.coverUrl;
 
@@ -110,20 +109,8 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
 
           <div className="mt-[32px] grid grid-cols-[minmax(0,1fr)_280px] gap-[48px] max-laptop:grid-cols-1">
             <div className="min-w-0 max-w-[760px]">
-              {guide && (
-                <Link
-                  href={`/guide?id=${guide.id}`}
-                  className="mb-[24px] flex items-center gap-[12px] rounded-[18px] border border-dashed border-primary/40 bg-primary/5 p-[14px] text-foreground [text-decoration:none] transition-colors hover:bg-primary/10"
-                >
-                  <span className="flex size-[42px] shrink-0 items-center justify-center rounded-[12px] bg-holo text-white">
-                    <Route className="size-[20px]" />
-                  </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block text-[15px] font-bold">把這條路線套用到你的行程</span>
-                    <span className="block text-[13px] text-muted-foreground">{`${guide.title}：選好出發日，一鍵建立 ${guide.days} 天行程`}</span>
-                  </span>
-                  <ChevronRight className="size-[18px] shrink-0 text-brand" />
-                </Link>
+              {post.itinerary.length > 0 && (
+                <ApplyGuideButton title={post.title} tripDays={post.itinerary} />
               )}
               {post.toc.length > 2 && (
                 <details className="mb-[24px] rounded-[16px] bg-muted p-[14px] laptop:hidden max-laptop:block">

@@ -1,12 +1,7 @@
-'use client';
-
-import dynamic from 'next/dynamic';
-import { useCurrentLatLng } from '@/app/providers';
-
-// Rendered client-side only: the view relies on browser APIs (Google Maps, Firebase, window).
-const Home = dynamic(() => import('@/views/Home'), { ssr: false });
+import { getAllPosts } from '@/lib/blog';
+import HomeEntry from '@/components/Home/HomeEntry';
 
 export default function Page() {
-  const currentLatLng = useCurrentLatLng();
-  return <Home currentLatLng={currentLatLng} />;
+  const guidePosts = getAllPosts().filter((post) => post.itineraryDays > 0);
+  return <HomeEntry guidePosts={guidePosts} />;
 }

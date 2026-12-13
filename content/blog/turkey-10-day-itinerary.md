@@ -25,15 +25,21 @@ tags: [土耳其自助, 10天行程, 伊斯坦堡, 卡帕多奇亞, 棉堡, 博�
 
 ## 第 1 天：飛到伊斯坦堡，老城區
 
+@photo wiki:Blue Mosque, Istanbul | 藍色清真寺
+
 搭機從台灣經杜拜飛伊斯坦堡。下午到市區吃午餐（Poiká Breakfast & Cafe），再逛**聖索菲亞大教堂、地下水宮殿、藍色清真寺、蘇萊曼尼耶清真寺**。晚餐可以在 Ortaklar Kebap Restaurant，吃完在附近的小店逛逛、買買東西。
 
 @hotel Sultanahmet Nu Hotel | 伊斯坦堡老城區的住宿，第一晚就住這裡，逛景點很方便。 | Sultanahmet Nu Hotel Istanbul
 
 ## 第 2 天：加拉達、獨立大街與海峽遊船
 
+@photo wiki:Galata Tower | 加拉達塔
+
 11:00 吃早午餐（Evin Unlu Mamulleri），下午去**加拉達石塔、獨立大街、博斯普魯斯海峽遊船**，下午茶可以到 Hafiz Mustafa 1864。晚餐推薦 Meşhur Balıkçı Eyyup Usta 的**鯖魚捲餅**，吃完再逛逛大巴札和附近的超市。
 
 ## 第 3 天：Fener & Balat，飛卡帕多奇亞
+
+@photo wiki:Göreme | 格勒梅
 
 早餐在 Peyk Away Coffee，下午逛 **Fener & Balat 街區**，下午茶可以去 Cafe Naftalin K（貓貓咖啡）。傍晚搭機前往卡帕多奇亞。伊斯坦堡的景點整理在這篇：[伊斯坦堡 2-3 天景點整理](/guides/turkey-istanbul)。
 
@@ -60,6 +66,8 @@ tags: [土耳其自助, 10天行程, 伊斯坦堡, 卡帕多奇亞, 棉堡, 博�
 @hotel Malta Hotel Bodrum | 博德魯姆的住宿，住 2 晚。 | Malta Hotel Bodrum
 
 ## 第 8 天：博德魯姆城堡與古劇場
+
+@photo wiki:Bodrum Castle | 博德魯姆城堡
 
 早餐在飯店吃，然後去**博德魯姆城堡、水下考古博物館、古劇場**。下午茶推薦 Gaya Social Bodrum，晚餐可以去 Churchill Bodrum。詳細看這篇：[博德魯姆兩天攻略](/guides/turkey-bodrum)。
 

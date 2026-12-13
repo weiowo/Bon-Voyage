@@ -293,6 +293,30 @@ code {
 @media (min-width: 1001px) {
   .post-body .post-figure { float: right; width: 300px; margin: 0.3em 0 1em 28px; }
 }
+.post-body .post-stop {
+  margin: 0.6em 0;
+  padding: 10px 14px;
+  border-left: 3px solid var(--primary);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--primary) 6%, transparent);
+}
+.post-body .post-stop-title {
+  margin: 0;
+  font-weight: 700;
+}
+.post-body .post-stop-time {
+  margin-left: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted-foreground);
+}
+.post-body .post-stop-note {
+  margin: 4px 0 0;
+  font-size: 14px;
+}
+.post-body .post-stop .post-card-links {
+  margin-top: 6px;
+}
 .post-body::after { content: ''; display: block; clear: both; }
 .post-body .post-figure figcaption {
   margin-top: 8px;
