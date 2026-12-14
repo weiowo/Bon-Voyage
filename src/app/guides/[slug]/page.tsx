@@ -162,6 +162,11 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
                 </details>
               )}
               <div className="post-body" dangerouslySetInnerHTML={{ __html: post.html }} />
+              {post.itinerary.length > 0 && (
+                <div className="mt-[32px]">
+                  <ApplyGuideButton title={post.title} tripDays={post.itinerary} />
+                </div>
+              )}
               {post.hasCommercialLinks && (
                 <p className="m-0 mt-[28px] rounded-[14px] bg-muted p-[14px] text-[13px] leading-[1.8] text-muted-foreground">
                   文中的訂房與票券連結會帶你到 Booking.com、Agoda、Klook、KKday 的搜尋結果，方便比價；價格與空房以各平台頁面為準。
@@ -172,23 +177,30 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
             {/* The author card scrolls away; only the contents stick (and scroll if long). */}
             <aside className="flex flex-col gap-[16px] max-laptop:hidden">
               <AuthorBox className="flex-wrap" />
-              {toc.length > 0 && (
-                <nav
-                  aria-label="本文目錄"
-                  className="sticky top-[84px] max-h-[calc(100vh-108px)] overflow-y-auto rounded-[18px] bg-card p-[16px] shadow-card outline outline-border"
-                >
-                  <p className="m-0 mb-[8px] flex items-center gap-[6px] text-[13px] font-bold text-foreground">
-                    <ListOrdered className="size-[15px] text-brand" />
-                    本文目錄
-                  </p>
-                  <ol className="m-0 list-none p-0">
-                    {toc.map((item) => (
-                      <li key={item.id}>
-                        <a href={`#${item.id}`} className="block py-[5px] text-[13px] leading-[1.5] text-muted-foreground [text-decoration:none] hover:text-brand">{item.text}</a>
-                      </li>
-                    ))}
-                  </ol>
-                </nav>
+              {(toc.length > 0 || post.itinerary.length > 0) && (
+                <div className="sticky top-[84px] flex flex-col gap-[12px]">
+                  {post.itinerary.length > 0 && (
+                    <ApplyGuideButton title={post.title} tripDays={post.itinerary} variant="compact" />
+                  )}
+                  {toc.length > 0 && (
+                  <nav
+                    aria-label="本文目錄"
+                    className="max-h-[calc(100vh-176px)] overflow-y-auto rounded-[18px] bg-card p-[16px] shadow-card outline outline-border"
+                  >
+                    <p className="m-0 mb-[8px] flex items-center gap-[6px] text-[13px] font-bold text-foreground">
+                      <ListOrdered className="size-[15px] text-brand" />
+                      本文目錄
+                    </p>
+                    <ol className="m-0 list-none p-0">
+                      {toc.map((item) => (
+                        <li key={item.id}>
+                          <a href={`#${item.id}`} className="block py-[5px] text-[13px] leading-[1.5] text-muted-foreground [text-decoration:none] hover:text-brand">{item.text}</a>
+                        </li>
+                      ))}
+                    </ol>
+                  </nav>
+                  )}
+                </div>
               )}
             </aside>
           </div>
@@ -202,6 +214,9 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
             </section>
           )}
         </article>
+        {post.itinerary.length > 0 && (
+          <ApplyGuideButton title={post.title} tripDays={post.itinerary} variant="floating" />
+        )}
         <BackToTop />
         <Footer />
       </main>

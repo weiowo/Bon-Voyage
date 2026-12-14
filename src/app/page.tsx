@@ -20,7 +20,12 @@ const websiteJsonLd = {
 };
 
 export default function Page() {
-  const guidePosts = getAllPosts().filter((post) => post.itineraryDays > 0);
+  // Itinerary articles first, then the newest other articles to fill the row.
+  const all = getAllPosts();
+  const guidePosts = [
+    ...all.filter((post) => post.itineraryDays > 0),
+    ...all.filter((post) => post.itineraryDays === 0),
+  ].slice(0, 3);
   return (
     <>
       <script

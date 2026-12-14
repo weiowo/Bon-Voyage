@@ -291,8 +291,8 @@ const Globe = forwardRef<GlobeHandle, GlobeProps>(({
     >
       <defs>
         <radialGradient id="globe-ocean" cx="38%" cy="32%" r="75%">
-          <stop offset="0" stopColor="color-mix(in srgb, var(--holo-a) 34%, var(--card))" />
-          <stop offset="0.65" stopColor="color-mix(in srgb, var(--holo-b) 28%, var(--card))" />
+          <stop offset="0" stopColor="color-mix(in srgb, var(--holo-a) 34%, var(--globe-ocean-base))" />
+          <stop offset="0.65" stopColor="color-mix(in srgb, var(--holo-b) 28%, var(--globe-ocean-base))" />
           <stop offset="1" stopColor="color-mix(in srgb, var(--holo-b) 50%, var(--background))" />
         </radialGradient>
         <radialGradient id="globe-shine" cx="32%" cy="26%" r="60%">

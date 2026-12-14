@@ -131,15 +131,23 @@ function CountryPanel({ country, onClose }: CountryPanelProps) {
 
       {country.capital && (
         <div className="mt-[16px] flex items-center justify-between gap-[10px] rounded-[14px] bg-muted px-[14px] py-[10px]">
-          <span className="flex items-center gap-[8px] text-[14px]">
-            <Landmark className="size-[16px] text-brand" />
-            <span className="text-muted-foreground">{t('country.capital')}</span>
-            <span className="font-semibold">{country.capitalLocal}</span>
-            {country.capitalLocal !== country.capital && (
-              <span className="text-[12px] text-muted-foreground">{country.capital}</span>
-            )}
-          </span>
-          <Button size="sm" variant="outline" disabled={locatingCapital} onClick={() => exploreCapital()}>
+          <div className="flex min-w-0 items-center gap-[8px] text-[14px]">
+            <Landmark className="size-[16px] shrink-0 text-brand" />
+            <span className="shrink-0 whitespace-nowrap text-muted-foreground">{t('country.capital')}</span>
+            <div className="min-w-0">
+              <p className="m-0 break-words font-semibold leading-[1.3]">{country.capitalLocal}</p>
+              {country.capitalLocal !== country.capital && (
+                <p className="m-0 break-words text-[12px] leading-[1.3] text-muted-foreground">{country.capital}</p>
+              )}
+            </div>
+          </div>
+          <Button
+            size="sm"
+            variant="outline"
+            className="shrink-0 whitespace-nowrap"
+            disabled={locatingCapital}
+            onClick={() => exploreCapital()}
+          >
             {locatingCapital ? <Loader2 className="animate-spin" /> : <MapPin />}
             {t('country.explore')}
           </Button>
