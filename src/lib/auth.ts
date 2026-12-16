@@ -2,7 +2,7 @@
 // `users/{uid}` profile document every account needs.
 import {
   GoogleAuthProvider, createUserWithEmailAndPassword, signInWithEmailAndPassword,
-  signInWithPopup, updateProfile, type User,
+  signInWithCredential, signInWithPopup, updateProfile, type User,
 } from 'firebase/auth';
 import { doc, getDoc, setDoc } from 'firebase/firestore';
 import type { MessageKey } from '@/lib/i18n';
@@ -35,10 +35,47 @@ async function ensureUserDoc(user: User, name: string, photoUrl: string) {
   });
 }
 
-export async function signInWithGoogle() {
+/** The slice of @capacitor-firebase/authentication this site calls when it runs inside the app. */
+interface NativeAuth {
+  signInWithGoogle: () => Promise<{ credential?: { idToken?: string; accessToken?: string } }>;
+}
+
+interface AppBridge {
+  isNativePlatform?: () => boolean;
+  Plugins?: { FirebaseAuthentication?: NativeAuth };
+}
+
+/** Defined only inside the Bon Voyage app; browsers always get the popup. */
+function nativeAuth(): NativeAuth | undefined {
+  const bridge = (window as unknown as { Capacitor?: AppBridge }).Capacitor;
+  return bridge?.isNativePlatform?.() ? bridge.Plugins?.FirebaseAuthentication : undefined;
+}
+
+/** Google refuses popups in embedded web views, so the app signs in natively. */
+async function nativeGoogleUser(plugin: NativeAuth) {
+  const { credential } = await plugin.signInWithGoogle().catch((error: Error) => {
+    // Closing the account picker is not an error worth showing.
+    if (/cancel/i.test(error.message)) {
+      throw Object.assign(error, { code: 'auth/popup-closed-by-user' });
+    }
+    throw error;
+  });
+  const googleCredential = GoogleAuthProvider
+    .credential(credential?.idToken, credential?.accessToken);
+  const { user } = await signInWithCredential(auth, googleCredential);
+  return user;
+}
+
+async function popupGoogleUser() {
   const provider = new GoogleAuthProvider();
   provider.setCustomParameters({ prompt: 'select_account' });
   const { user } = await signInWithPopup(auth, provider);
+  return user;
+}
+
+export async function signInWithGoogle() {
+  const plugin = nativeAuth();
+  const user = plugin ? await nativeGoogleUser(plugin) : await popupGoogleUser();
   await ensureUserDoc(user, user.displayName ?? user.email?.split('@')[0] ?? '', user.photoURL ?? randomPhoto());
   return user;
 }
