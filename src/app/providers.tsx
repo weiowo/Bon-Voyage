@@ -10,6 +10,7 @@ import UserContext, { type UserContextValue } from '@/components/UserContextComp
 import { SignInProvider } from '@/components/Auth/SignInProvider';
 import { Toaster } from '@/components/ui/sonner';
 import ServiceWorker from '@/components/Pwa/ServiceWorker';
+import TripReminders from '@/components/App/TripReminders';
 
 export type LatLng = { lat: number; lng: number };
 
@@ -74,6 +75,7 @@ export default function Providers({ children }: { children: ReactNode }) {
               {children}
             </CurrentLatLngContext.Provider>
           </SignInProvider>
+          <TripReminders />
         </UserContext.Provider>
         <Toaster />
         <ServiceWorker />
