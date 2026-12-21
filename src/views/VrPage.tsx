@@ -129,7 +129,7 @@ function VR() {
       </main>
 
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="flex h-[min(86vh,760px)] w-[min(1240px,calc(100vw-48px))] max-w-none max-h-none overflow-hidden p-0 max-laptop:h-[calc(100svh-32px)] max-laptop:w-[calc(100vw-24px)] max-laptop:flex-col-reverse max-laptop:overflow-y-auto">
+        <DialogContent className="flex [&>button:last-child]:z-[3] [&>button:last-child]:bg-black/50 [&>button:last-child]:text-white [&>button:last-child]:backdrop-blur-md [&>button:last-child]:hover:bg-black/70 [&>button:last-child]:hover:text-white h-[min(86vh,760px)] w-[min(1240px,calc(100vw-48px))] max-w-none max-h-none overflow-hidden p-0 max-laptop:h-[calc(100svh-32px)] max-laptop:w-[calc(100vw-24px)] max-laptop:flex-col-reverse max-laptop:overflow-y-auto">
           {/* Story */}
           <div className="flex w-[38%] shrink-0 flex-col overflow-y-auto p-[32px] max-laptop:w-full max-laptop:overflow-visible max-laptop:p-[20px]">
             <p className="m-0 text-[12px] font-semibold uppercase tracking-[0.18em] text-holo w-fit">
@@ -182,18 +182,20 @@ function VR() {
                 loaded ? 'opacity-100' : 'opacity-0',
               )}
             />
-            <div className="pointer-events-none absolute left-[16px] top-[16px] inline-flex items-center gap-[6px] rounded-full bg-black/45 px-[12px] py-[6px] text-[12px] font-semibold text-white backdrop-blur-md">
-              <Move3d className="size-[15px]" />
-              {t('vr.hint')}
+            <div className="pointer-events-none absolute bottom-[16px] left-[16px] flex flex-col items-start gap-[8px]">
+              <span className="inline-flex items-center gap-[6px] rounded-full bg-black/45 px-[12px] py-[6px] text-[12px] font-semibold text-white backdrop-blur-md">
+                <Move3d className="size-[15px]" />
+                {t('vr.hint')}
+              </span>
+              <button
+                type="button"
+                onClick={() => viewRef.current?.requestFullscreen?.()}
+                className="pointer-events-auto inline-flex h-[36px] items-center gap-[6px] rounded-full border border-solid border-white/30 bg-black/45 px-[14px] text-[13px] font-semibold text-white backdrop-blur-md cursor-pointer hover:bg-black/65 [&_svg]:size-[15px]"
+              >
+                <Maximize2 />
+                {t('vr.fullscreen')}
+              </button>
             </div>
-            <button
-              type="button"
-              onClick={() => viewRef.current?.requestFullscreen?.()}
-              className="absolute bottom-[16px] left-[16px] inline-flex h-[36px] items-center gap-[6px] rounded-full border border-solid border-white/30 bg-black/45 px-[14px] text-[13px] font-semibold text-white backdrop-blur-md cursor-pointer hover:bg-black/65 [&_svg]:size-[15px]"
-            >
-              <Maximize2 />
-              {t('vr.fullscreen')}
-            </button>
           </div>
         </DialogContent>
       </Dialog>
