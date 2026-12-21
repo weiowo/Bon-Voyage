@@ -15,7 +15,7 @@ export function GET() {
 </item>`).join('\n');
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"><channel>
-<title>Weiwei 的旅遊攻略</title>
+<title>Bon Voyage 旅遊攻略</title>
 <link>${SITE_URL}</link>
 <description>${esc(AUTHOR.intro)}</description>
 <language>zh-TW</language>

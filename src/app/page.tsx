@@ -5,7 +5,7 @@ import { pageMetadata } from '@/lib/seo';
 import HomeEntry from '@/components/Home/HomeEntry';
 
 export const metadata: Metadata = pageMetadata({
-  title: 'Weiwei 的旅遊攻略｜Bon Voyage 旅遊查詢、行程規劃',
+  title: '旅遊攻略｜Bon Voyage 旅遊查詢、行程規劃',
   description: '自助旅行攻略：行程怎麼排、住哪裡、怎麼買票、花多少錢。冰島、北歐、土耳其、清邁，一鍵套用到你的行程。',
   path: '/',
 });
@@ -14,7 +14,7 @@ const websiteJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
   name: SITE_NAME,
-  alternateName: 'Weiwei 的旅遊攻略',
+  alternateName: 'Bon Voyage 旅遊攻略',
   url: SITE_URL,
   inLanguage: 'zh-TW',
 };

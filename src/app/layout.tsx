@@ -17,7 +17,7 @@ const heading = Space_Grotesk({ subsets: ['latin'], variable: '--font-heading', 
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: 'Weiwei 的旅遊攻略｜Bon Voyage',
+  title: '旅遊攻略｜Bon Voyage',
   description: '自助旅行攻略：行程怎麼排、住哪裡、怎麼買票、花多少錢。冰島、北歐、土耳其、清邁，一鍵套用到你的行程。',
   applicationName: 'Bon Voyage',
   authors: [{ name: 'Weiwei', url: 'https://www.instagram.com/wei.travel.diary/' }],
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     type: 'website',
     siteName: 'Bon Voyage',
     locale: 'zh_TW',
-    title: 'Weiwei 的旅遊攻略｜Bon Voyage',
+    title: '旅遊攻略｜Bon Voyage',
     description: '自助旅行攻略：行程怎麼排、住哪裡、怎麼買票、花多少錢。一鍵套用到你的行程。',
     images: [{ url: DEFAULT_OG_IMAGE, width: 1200, height: 630 }],
   },

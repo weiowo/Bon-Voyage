@@ -30,7 +30,7 @@ const zhTW = {
   'theme.toLight': '切換到淺色模式',
   'theme.toDark': '切換到深色模式',
 
-  'footer.copyright': 'Copyright © 2022–Forever Weiwei',
+  'footer.copyright': '© 2022–{year} Bon Voyage 版權所有',
 
   'common.cancel': '取消',
   'common.confirm': '確認',
@@ -251,7 +251,7 @@ const zhTW = {
   'vr.prev': '上一個',
   'vr.next': '下一個',
   'guides.eyebrow': 'Trip Guides',
-  'guides.title': 'Weiwei 的旅遊攻略',
+  'guides.title': '旅遊攻略',
   'guides.homeTitle': '精選行程攻略',
   'guides.homeDescription': '不想從零開始排？直接套用這些經典路線。',
   'guides.all': '全部',
@@ -436,7 +436,7 @@ const en: Messages = {
   'theme.toLight': 'Switch to light mode',
   'theme.toDark': 'Switch to dark mode',
 
-  'footer.copyright': 'Copyright © 2022–Forever Weiwei',
+  'footer.copyright': '© 2022–{year} Bon Voyage. All rights reserved.',
 
   'common.cancel': 'Cancel',
   'common.confirm': 'Confirm',
@@ -839,7 +839,7 @@ const ja: Messages = {
   'theme.toLight': 'ライトモードに切り替え',
   'theme.toDark': 'ダークモードに切り替え',
 
-  'footer.copyright': 'Copyright © 2022–Forever Weiwei',
+  'footer.copyright': '© 2022–{year} Bon Voyage. All rights reserved.',
 
   'common.cancel': 'キャンセル',
   'common.confirm': '確認',

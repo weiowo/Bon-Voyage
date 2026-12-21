@@ -28,7 +28,7 @@ export async function generateMetadata(
   const d = DESTINATIONS[dest];
   if (!d) return {};
   return pageMetadata({
-    title: `${d.name}旅遊攻略｜Weiwei 的旅遊攻略`,
+    title: `${d.name}旅遊攻略｜Bon Voyage`,
     description: `${d.name}的行程、交通、住宿、景點與必買清單。${d.intro}`,
     path: `/guides/destination/${dest}`,
   });

@@ -30,7 +30,7 @@ function Footer() {
         <InstagramIcon className="size-[15px]" />
         {`@${AUTHOR.instagram}`}
       </a>
-      <span>{t('footer.copyright')}</span>
+      <span>{t('footer.copyright', { year: new Date().getFullYear() })}</span>
     </FooterComponent>
   );
 }
