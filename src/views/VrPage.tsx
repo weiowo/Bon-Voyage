@@ -91,14 +91,14 @@ function VR() {
     <>
       <SiteHeader />
       <main className="min-h-[100vh] bg-holo-wash pt-[76px] pb-[40px]">
-        <div className="mx-auto w-[min(1600px,calc(100%-24px))]">
-          <div className="mb-[12px] flex flex-wrap items-end justify-between gap-[12px] text-left">
-            <div>
-              <p className="m-0 text-[12px] font-semibold uppercase tracking-[0.22em] text-holo w-fit">{t('vr.eyebrow')}</p>
-              <h1 className="m-0 mt-[6px] font-display text-[32px] font-bold tracking-[-0.02em] text-foreground max-tablet:text-[24px]">
+        {/* A 3:2 stage: as tall as the screen allows, at most 1.5x as wide. */}
+        <div className="mx-auto w-[min(calc(100%-24px),calc(max(520px,100svh-150px)*1.5))] max-tablet:w-[calc(100%-24px)]">
+          <div className="mb-[10px] flex items-baseline justify-between gap-[12px] text-left">
+            <div className="flex min-w-0 flex-wrap items-baseline gap-x-[12px]">
+              <h1 className="m-0 font-display text-[24px] font-bold tracking-[-0.02em] text-foreground max-tablet:text-[20px]">
                 {t('vr.title')}
               </h1>
-              <p className="m-0 mt-[4px] text-[15px] text-muted-foreground">{t('vr.subtitle')}</p>
+              <p className="m-0 text-[14px] text-muted-foreground max-tablet:hidden">{t('vr.subtitle')}</p>
             </div>
             <span className="font-display text-[15px] font-semibold tabular-nums text-muted-foreground">
               {`${index + 1} / ${vrPlaces.length}`}
@@ -108,7 +108,7 @@ function VR() {
           {/* Stage: the live panorama */}
           <div
             ref={stageRef}
-            className="relative h-[calc(100svh-190px)] min-h-[480px] overflow-hidden rounded-[28px] bg-[#0b0d12] shadow-card max-tablet:h-[calc(100svh-170px)] max-tablet:min-h-[420px] max-tablet:rounded-[20px]"
+            className="relative h-[max(520px,calc(100svh-150px))] overflow-hidden rounded-[28px] bg-[#0b0d12] shadow-card max-tablet:h-[calc(100svh-170px)] max-tablet:min-h-[420px] max-tablet:rounded-[20px]"
           >
             <img
               src={place.cover_photo}
