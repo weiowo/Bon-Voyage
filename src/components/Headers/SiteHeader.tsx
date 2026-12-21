@@ -27,6 +27,9 @@ import { auth } from '../../utils/firebase-init';
 
 const NAV_ITEMS: { label: MessageKey; to: string; path: string; icon: typeof Compass }[] = [
   {
+    label: 'nav.planner', to: '/my-schedules', path: '/my-schedules', icon: CalendarRange,
+  },
+  {
     label: 'nav.guides', to: '/guides', path: '/guides', icon: Compass,
   },
   {
@@ -34,9 +37,6 @@ const NAV_ITEMS: { label: MessageKey; to: string; path: string; icon: typeof Com
   },
   {
     label: 'nav.vr', to: '/vr-page', path: '/vr-page', icon: Glasses,
-  },
-  {
-    label: 'nav.planner', to: '/my-schedules', path: '/my-schedules', icon: CalendarRange,
   },
 ];
 
