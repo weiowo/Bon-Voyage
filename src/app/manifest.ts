@@ -13,7 +13,7 @@ export default function manifest(): MetadataRoute.Manifest {
     display: 'standalone',
     orientation: 'any',
     background_color: '#1b1e27',
-    theme_color: '#8b6cff',
+    theme_color: '#1b1e27',
     categories: ['travel', 'lifestyle'],
     icons: [
       {
