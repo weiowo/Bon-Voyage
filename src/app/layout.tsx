@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: '旅遊攻略｜Bon Voyage',
   description: '自助旅行攻略：行程怎麼排、住哪裡、怎麼買票、花多少錢。冰島、北歐、土耳其、清邁，一鍵套用到你的行程。',
-  applicationName: 'Bon Voyage',
+  applicationName: 'BonVoyage',
   authors: [{ name: 'Weiwei', url: 'https://www.instagram.com/wei.travel.diary/' }],
   creator: 'Weiwei',
   alternates: { types: { 'application/rss+xml': '/feed.xml' } },
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     apple: '/icons/apple-touch-icon.png',
   },
   // The manifest comes from app/manifest.ts.
-  appleWebApp: { capable: true, title: 'Bon Voyage', statusBarStyle: 'default' },
+  appleWebApp: { capable: true, title: 'BonVoyage', statusBarStyle: 'default' },
 };
 
 export const viewport: Viewport = {

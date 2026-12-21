@@ -4,9 +4,9 @@ import type { MetadataRoute } from 'next';
 export default function manifest(): MetadataRoute.Manifest {
   return {
     id: '/',
-    name: 'Bon Voyage — 旅遊查詢、行程規劃',
-    short_name: 'Bon Voyage',
-    description: '探索世界、規劃行程、和旅伴一起蒐集旅行護照章。',
+    name: 'BonVoyage',
+    short_name: 'BonVoyage',
+    description: '自助旅行攻略和行程規劃：看攻略、一鍵套用成自己的行程，和旅伴一起排行程、蒐集旅行護照章，用 360° 先逛目的地。',
     lang: 'zh-Hant',
     start_url: '/',
     scope: '/',
@@ -24,6 +24,23 @@ export default function manifest(): MetadataRoute.Manifest {
       },
       {
         src: '/icons/maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable',
+      },
+    ],
+    screenshots: [
+      {
+        src: '/screenshots/home-wide.webp', sizes: '1280x800', type: 'image/webp', form_factor: 'wide', label: '用地球儀挑下一個目的地',
+      },
+      {
+        src: '/screenshots/guides-wide.webp', sizes: '1280x800', type: 'image/webp', form_factor: 'wide', label: '旅遊攻略：行程、住宿、交通',
+      },
+      {
+        src: '/screenshots/vr-wide.webp', sizes: '1280x800', type: 'image/webp', form_factor: 'wide', label: '用 360° 先走一趟',
+      },
+      {
+        src: '/screenshots/home-narrow.webp', sizes: '540x1169', type: 'image/webp', form_factor: 'narrow', label: '用地球儀挑下一個目的地',
+      },
+      {
+        src: '/screenshots/guides-narrow.webp', sizes: '540x1169', type: 'image/webp', form_factor: 'narrow', label: '旅遊攻略：行程、住宿、交通',
       },
     ],
     shortcuts: [
