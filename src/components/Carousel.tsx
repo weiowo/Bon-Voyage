@@ -208,8 +208,9 @@ function Carousel({ currentNearbyAttraction = [] }: CarouselProps) {
       function getSchedulesFromList() {
         docSnap.data()?.owned_schedule_ids?.forEach(async (item: string) => {
           const docs = doc(db, 'schedules', item);
-          const Snap = await getDoc(docs);
-          if (Snap.exists()) {
+          // Trips the user was removed from are no longer readable; skip them.
+          const Snap = await getDoc(docs).catch(() => null);
+          if (Snap?.exists()) {
             if (Snap.data().deleted === false) {
               setCityPageScheduleData((draft) => {
                 draft.push(Snap.data() as Schedule);
