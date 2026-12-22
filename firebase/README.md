@@ -6,7 +6,7 @@ points at them. Nothing deploys them automatically.
 ## Test
 
 ```sh
-pnpm test:rules   # needs Java 21+ and firebase-tools; CI runs it on every push
+pnpm test:rules   # needs firebase-tools and a JDK it supports (Java 25 for firebase-tools 16); CI runs it on every push
 ```
 
 ## Deploy (by hand, after the PR is merged)
