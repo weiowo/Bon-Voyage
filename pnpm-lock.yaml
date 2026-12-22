@@ -135,6 +135,9 @@ importers:
         specifier: ^4.6.7
         version: 4.6.7
     devDependencies:
+      '@firebase/rules-unit-testing':
+        specifier: 2.0.7
+        version: 2.0.7(firebase@9.8.3)
       '@types/d3-geo':
         specifier: ^3.1.1
         version: 3.1.1
@@ -466,6 +469,12 @@ packages:
     resolution: {integrity: sha512-SQ7tArNyI3sPlbmyAB3X2rS8lHcVlPWIQPRLCmgpKjPKM6Jsv7onCUK+M23DW95iEjK4vEVU5QkxUP3fUXWkxg==}
     peerDependencies:
       '@firebase/app': 0.x
+
+  '@firebase/rules-unit-testing@2.0.7':
+    resolution: {integrity: sha512-tioToru3AgRanuHLt650rmP9oeyhyc9yb3i3jtZDFz3MTpztHVFI4q6sYnIneTr9aSllsItCYYCJS5ylPOCsWg==}
+    engines: {node: '>=10.10.0'}
+    peerDependencies:
+      firebase: ^9.0.0
 
   '@firebase/storage-compat@0.1.15':
     resolution: {integrity: sha512-XjqAYIc8oJv6OAeeLdCUC3KF0wXAzRoBGktRhPMc9umSxVE7Dnr960kF6qtdAbLFGi/uhj478AdpKSQgZ75rQA==}
@@ -3590,6 +3599,13 @@ snapshots:
       '@firebase/logger': 0.3.3
       '@firebase/util': 1.6.1
       tslib: 2.9.1
+
+  '@firebase/rules-unit-testing@2.0.7(firebase@9.8.3)':
+    dependencies:
+      firebase: 9.8.3
+      node-fetch: 2.6.7
+    transitivePeerDependencies:
+      - encoding
 
   '@firebase/storage-compat@0.1.15(@firebase/app-compat@0.1.27)(@firebase/app-types@0.7.0)(@firebase/app@0.7.26)':
     dependencies:

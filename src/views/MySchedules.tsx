@@ -1,6 +1,6 @@
 import React, { useContext, useEffect, useState } from 'react';
 import {
-  arrayRemove, arrayUnion, collection, doc, getDocs, query, updateDoc, where,
+  arrayRemove, arrayUnion, collection, doc, getDocs, limit, query, updateDoc, where,
 } from 'firebase/firestore';
 import {
   ArrowUpRight, CalendarDays, Loader2, LogOut, MapPin, NotebookPen, Plane, Plus, Search, Trash2,
@@ -43,7 +43,7 @@ function InviteDialog({ schedule, open, onOpenChange }: {
   async function search() {
     if (!email.trim()) return;
     setSearching(true);
-    const snap = await getDocs(query(collection(db, 'users'), where('email', '==', email.trim())));
+    const snap = await getDocs(query(collection(db, 'users'), where('email', '==', email.trim()), limit(1)));
     const found = snap.docs[0];
     setResult(found ? { id: found.id, profile: found.data() as UserProfile } : null);
     setSearching(false);

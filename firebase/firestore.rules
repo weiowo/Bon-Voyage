@@ -1,0 +1,165 @@
+rules_version = '2';
+
+// Access model, derived from how the client reads and writes each collection:
+// - users/{uid}: profile. Signed-in users may read profiles (trip members,
+//   invite-by-email lookup); only the owner writes it, except that a member of
+//   a trip may add that trip's ID to the invitee's owned_schedule_ids.
+// - schedules/{id}: readable and editable by its members only.
+// - chat_rooms/{id}: readable and writable by members of its schedule.
+// - articles/{id}: published ones are public; drafts are the author's.
+// - place_info, attractions: shared place caches; public/signed-in read,
+//   signed-in write with basic shape checks.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isSelf(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    function changed() {
+      return request.resource.data.diff(resource.data).affectedKeys();
+    }
+
+    function schedule(id) {
+      return get(/databases/$(database)/documents/schedules/$(id)).data;
+    }
+
+    function isMemberOf(id) {
+      return signedIn()
+        && exists(/databases/$(database)/documents/schedules/$(id))
+        && request.auth.uid in schedule(id).members;
+    }
+
+    function isHttpUrl(value) {
+      return value is string && value.matches('^https?://.*');
+    }
+
+    function optionalUrl(data, key) {
+      return !(key in data) || data[key] == null || data[key] == '' || isHttpUrl(data[key]);
+    }
+
+    // ---------- users ----------
+    match /users/{uid} {
+      allow get: if signedIn();
+      // Invite-by-email searches with limit(1); bulk listing is refused.
+      allow list: if signedIn() && request.query.limit <= 1;
+
+      allow create: if isSelf(uid) && request.resource.data.user_id == uid;
+
+      allow update: if isSelf(uid)
+        && request.resource.data.get('user_id', uid) == resource.data.get('user_id', uid)
+        || invitedToTrip();
+
+      allow delete: if false;
+
+      // Another user adds exactly one trip ID (appended by arrayUnion) to this
+      // profile, and is a member of that trip.
+      function invitedToTrip() {
+        let before = resource.data.get('owned_schedule_ids', []);
+        let after = request.resource.data.owned_schedule_ids;
+        let added = after.toSet().difference(before.toSet());
+        return signedIn()
+          && changed().hasOnly(['owned_schedule_ids'])
+          && after is list
+          && after.size() == before.size() + 1
+          && added.size() == 1
+          && added.hasAll([after[after.size() - 1]])
+          && isMemberOf(after[after.size() - 1]);
+      }
+    }
+
+    // ---------- schedules ----------
+    match /schedules/{scheduleId} {
+      allow read: if signedIn() && request.auth.uid in resource.data.members;
+
+      allow create: if signedIn()
+        && request.resource.data.schedule_creator_user_id == request.auth.uid
+        && request.resource.data.schedule_id == scheduleId
+        && request.resource.data.members == [request.auth.uid];
+
+      allow update: if signedIn()
+        && request.auth.uid in resource.data.members
+        && request.resource.data.schedule_creator_user_id == resource.data.schedule_creator_user_id
+        && request.resource.data.get('schedule_id', scheduleId) == scheduleId
+        && membersChangeAllowed();
+
+      // The app only soft-deletes (deleted: true).
+      allow delete: if signedIn() && resource.data.schedule_creator_user_id == request.auth.uid;
+
+      // Any member may invite; only the creator removes others; anyone may
+      // leave; the creator always stays a member.
+      function membersChangeAllowed() {
+        let before = resource.data.members.toSet();
+        let after = request.resource.data.members.toSet();
+        let removed = before.difference(after);
+        let isCreator = resource.data.schedule_creator_user_id == request.auth.uid;
+        return request.resource.data.members is list
+          && after.hasAll([resource.data.schedule_creator_user_id])
+          && (removed.size() == 0
+            || isCreator
+            || removed == [request.auth.uid].toSet());
+      }
+    }
+
+    // ---------- chat_rooms ----------
+    match /chat_rooms/{roomId} {
+      // Queried with where('schedule_id', '==', id).
+      allow read: if isMemberOf(resource.data.schedule_id);
+
+      allow create: if signedIn()
+        && request.resource.data.creator_user_id == request.auth.uid
+        && request.resource.data.chat_room_id == roomId
+        && isMemberOf(request.resource.data.schedule_id);
+
+      // Members only append messages, and only as themselves.
+      allow update: if isMemberOf(resource.data.schedule_id)
+        && changed().hasOnly(['messages'])
+        && request.resource.data.messages is list
+        && request.resource.data.messages.size() == resource.data.messages.size() + 1
+        && request.resource.data.messages[request.resource.data.messages.size() - 1].user_id
+          == request.auth.uid;
+
+      allow delete: if false;
+    }
+
+    // ---------- articles ----------
+    match /articles/{articleId} {
+      allow read: if resource.data.status == 'published'
+        || signedIn() && resource.data.article_creator_user_id == request.auth.uid;
+
+      allow create: if signedIn()
+        && request.resource.data.article_creator_user_id == request.auth.uid
+        && request.resource.data.article_id == articleId;
+
+      allow update: if signedIn()
+        && resource.data.article_creator_user_id == request.auth.uid
+        && request.resource.data.article_creator_user_id == request.auth.uid
+        && request.resource.data.get('article_id', articleId) == articleId;
+
+      allow delete: if signedIn() && resource.data.article_creator_user_id == request.auth.uid;
+    }
+
+    // ---------- shared place caches ----------
+    match /place_info/{placeId} {
+      allow read: if true;
+      allow create, update: if signedIn()
+        && request.resource.size() < 200 * 1024
+        && optionalUrl(request.resource.data, 'website')
+        && optionalUrl(request.resource.data, 'url');
+      allow delete: if false;
+    }
+
+    match /attractions/{placeId} {
+      allow read: if signedIn();
+      allow create, update: if signedIn()
+        && request.resource.data.place_id == placeId
+        && optionalUrl(request.resource.data, 'place_url');
+      allow delete: if false;
+    }
+
+    // Anything else is closed.
+  }
+}

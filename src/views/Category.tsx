@@ -14,6 +14,7 @@ import { useI18n } from '@/lib/i18n';
 import { loadPlaceDetails, type PlaceDetails } from '@/lib/place-details';
 import { useSignIn } from '@/components/Auth/SignInProvider';
 import db from '../utils/firebase-init';
+import { loadDocs } from '../lib/account-data';
 import BlackHeaderComponent
   from '../components/Headers/BlackHeader';
 import UserContext from '../components/UserContextComponent';
@@ -143,10 +144,8 @@ function Category({ currentLatLng = DEFAULT_LAT_LNG }: CategoryProps) {
       if (!user.uid) { return; }
       const docSnap = await getDoc(doc(db, 'users', user.uid));
       const ids: string[] = docSnap.data()?.owned_schedule_ids ?? [];
-      const snaps = await Promise.all(ids.map((id) => getDoc(doc(db, 'schedules', id))));
-      const schedules = snaps
-        .filter((snap) => snap.exists() && snap.data().deleted === false)
-        .map((snap) => snap.data() as Schedule);
+      const schedules = (await loadDocs<Schedule>('schedules', ids))
+        .filter((schedule) => schedule.deleted === false);
       if (!cancelled) setCategoryPageScheduleData(schedules);
     }
     getUserArrayList();

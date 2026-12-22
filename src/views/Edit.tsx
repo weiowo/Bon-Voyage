@@ -12,9 +12,17 @@ import {
   getDownloadURL,
 } from 'firebase/storage';
 import tw from '@/lib/tw';
-import db, { storage } from '../utils/firebase-init';
+import db, { auth, storage } from '../utils/firebase-init';
+
 import HeaderComponent from '../components/Headers/GreyHeader';
 import type { Article } from '../types';
+
+/** Each user uploads under images/{uid}/, so nobody can overwrite another's photo. */
+function storyImageRef(file: File) {
+  const uid = auth.currentUser?.uid;
+  if (!uid) throw new Error('Sign in to upload photos');
+  return ref(storage, `images/${uid}/${Date.now()}-${file.name}`);
+}
 
 const PageWrapper = tw.div`
   w-full h-[100vh]
@@ -150,9 +158,9 @@ function EditPage() {
 
   async function uploadCoverImg(imageData: File | null | undefined) {
     if (!imageData) return;
-    const imgRef = ref(storage, `images/${imageData.name}`);
+    const imgRef = storyImageRef(imageData);
     await uploadBytes(imgRef, imageData);
-    const url = await getDownloadURL(ref(storage, `images/${imageData.name}`));
+    const url = await getDownloadURL(imgRef);
     updateArticle((draft) => {
       draft.cover_img = url;
     });
@@ -164,9 +172,9 @@ function EditPage() {
     placeImgaeData: File | null | undefined,
   ) {
     if (!placeImgaeData) return;
-    const imgRef = ref(storage, `images/${placeImgaeData.name}`);
+    const imgRef = storyImageRef(placeImgaeData);
     await uploadBytes(imgRef, placeImgaeData);
-    const url = await getDownloadURL(ref(storage, `images/${placeImgaeData.name}`));
+    const url = await getDownloadURL(imgRef);
     updateArticle((draft) => {
       draft.trip_days[dayIndex].places[placeIndex].place_imgs.push(url);
     });
