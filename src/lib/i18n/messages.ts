@@ -42,6 +42,7 @@ const zhTW = {
   'common.error': '發生了一點錯誤',
   'common.days': '{count} 天',
   'common.loading': '載入中…',
+  'places.reviews': '{count} 則評論',
 
   'hero.eyebrow': 'Life is a journey, not a destination',
   'hero.title1': '下一站，',
@@ -453,6 +454,7 @@ const en: Messages = {
   'common.error': 'Something went wrong',
   'common.days': '{count} days',
   'common.loading': 'Loading…',
+  'places.reviews': '{count} reviews',
 
   'hero.eyebrow': 'Life is a journey, not a destination',
   'hero.title1': 'Where to ',
@@ -861,6 +863,7 @@ const ja: Messages = {
   'common.error': 'エラーが発生しました',
   'common.days': '{count} 日間',
   'common.loading': '読み込み中…',
+  'places.reviews': '口コミ {count} 件',
 
   'hero.eyebrow': 'Life is a journey, not a destination',
   'hero.title1': '次の旅先は、',

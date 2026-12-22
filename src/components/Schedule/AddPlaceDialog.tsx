@@ -2,10 +2,12 @@ import React, { useEffect, useMemo, useState } from 'react';
 import usePlacesAutocomplete from 'use-places-autocomplete';
 import { addDays, format } from 'date-fns';
 import {
-  Check, Heart, Loader2, MapPin, Plus, Search, Sparkles, Star, X,
+  Check, Heart, Loader2, MapPin, Plus, Search, Sparkles, X,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useI18n } from '@/lib/i18n';
+import { rankPlaces } from '@/lib/place-ranking';
+import PlaceRating from '@/components/Places/PlaceRating';
 import { Button } from '@/components/ui/button';
 import {
   Dialog, DialogContent, DialogDescription, DialogTitle,
@@ -20,6 +22,7 @@ interface Candidate {
   placeId?: string;
   photo?: string;
   rating?: number;
+  reviews?: number;
 }
 
 interface AddPlaceDialogProps {
@@ -62,9 +65,9 @@ async function nearbyAttractions(anchor: SchedulePlace): Promise<Candidate[]> {
         resolve([]);
         return;
       }
-      resolve(places
-        .filter((p) => p.place_id && p.name && p.place_id !== anchor.place_id)
-        .slice(0, 8)
+      // Fetch-time ranking; stops already in the trip are hidden when rendering.
+      resolve(rankPlaces(places.filter((p) => p.name), { excludeIds: [anchor.place_id] })
+        .slice(0, 12)
         .map((p) => ({
           id: p.place_id!,
           placeId: p.place_id,
@@ -72,6 +75,7 @@ async function nearbyAttractions(anchor: SchedulePlace): Promise<Candidate[]> {
           address: p.vicinity ?? '',
           photo: p.photos?.[0]?.getUrl({ maxWidth: 400 }),
           rating: p.rating,
+          reviews: p.user_ratings_total,
         })));
     });
   });
@@ -100,12 +104,7 @@ function Row({
       <div className="min-w-0 flex-1 text-left">
         <p className="m-0 truncate text-[15px] font-semibold text-foreground">{candidate.title}</p>
         <p className="m-0 flex items-center gap-[6px] truncate text-[12px] text-muted-foreground">
-          {candidate.rating !== undefined && (
-            <span className="inline-flex shrink-0 items-center gap-[2px] font-semibold text-foreground">
-              <Star className="size-[12px] fill-[#f5a524] text-[#f5a524]" />
-              {candidate.rating.toFixed(1)}
-            </span>
-          )}
+          <PlaceRating rating={candidate.rating} reviews={candidate.reviews} className="shrink-0 text-[12px]" />
           <span className="truncate">{candidate.address}</span>
         </p>
       </div>
@@ -143,6 +142,11 @@ function AddPlaceBody({
   } = usePlacesAutocomplete({ debounce: 250 });
 
   const anchor = useMemo(() => anchorFor(days, day), [days, day]);
+  const plannedIds = useMemo(
+    () => new Set(days.flatMap((d) => d.places.map((p) => p.place_id)).filter(Boolean)),
+    [days],
+  );
+  const nearbyToShow = nearby?.filter((c) => !plannedIds.has(c.placeId)).slice(0, 8);
 
   useEffect(() => {
     let cancelled = false;
@@ -264,12 +268,12 @@ function AddPlaceBody({
             {section(
               anchor ? t('planner.nearby', { place: anchor.place_title }) : t('planner.nearbyEmpty'),
               <Sparkles className="size-[13px]" />,
-              nearby === undefined ? (
+              nearbyToShow === undefined ? (
                 <div className="flex justify-center py-[30px]"><Loader2 className="size-[22px] animate-spin text-brand" /></div>
               ) : (
                 <ul className="m-0 list-none p-0">
-                  {nearby.map((c) => row(c))}
-                  {nearby.length === 0 && (
+                  {nearbyToShow.map((c) => row(c))}
+                  {nearbyToShow.length === 0 && (
                     <p className="m-0 px-[10px] py-[12px] text-[13px] text-muted-foreground">{t('planner.nearbyHint')}</p>
                   )}
                 </ul>

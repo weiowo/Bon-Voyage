@@ -35,6 +35,8 @@ import PlaceBoxWrapper, {
   PlaceBox, PlacePhoto, PlaceBoxBelowPart, PlaceTitle, AddPlaceToScheduleButton, Tap,
 } from '../components/Cards/PlaceBox';
 import type { LatLng, Schedule, SchedulePlace } from '../types';
+import PlaceRating from '../components/Places/PlaceRating';
+import { rankPlaces } from '../lib/place-ranking';
 import PlaceDetailModal from '../components/Modal/PlaceDetailModal';
 
 const TAP_IMG = '/images/tap.webp';
@@ -308,7 +310,7 @@ function Category({ currentLatLng = DEFAULT_LAT_LNG }: CategoryProps) {
     requests.forEach((request) => {
       service.nearbySearch(request, (results, status) => {
         if (status === google.maps.places.PlacesServiceStatus.OK) {
-          setCategoryNearbyData((preData) => ([...preData, ...(results ?? [])]));
+          setCategoryNearbyData((preData) => rankPlaces([...preData, ...(results ?? [])]));
         }
       });
     });
@@ -478,6 +480,7 @@ function Category({ currentLatLng = DEFAULT_LAT_LNG }: CategoryProps) {
                 <PlaceTitle id={item?.place_id}>
                   {item?.name?.slice(0, 20)}
                 </PlaceTitle>
+                <PlaceRating rating={item.rating} reviews={item.user_ratings_total} className="text-[12px]" />
                 <AddPlaceToScheduleButton>查看更多</AddPlaceToScheduleButton>
               </PlaceBoxBelowPart>
             </PlaceBox>

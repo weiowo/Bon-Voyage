@@ -38,6 +38,8 @@ import PLACE_PHOTO from '../constants/place.photo';
 import REMINDER_ICONS from '../constants/reminder.icon';
 import type { NearbyPlaces, Schedule, SchedulePlace } from '../types';
 import PlaceDetailModal from '../components/Modal/PlaceDetailModal';
+import PlaceRating from '../components/Places/PlaceRating';
+import { rankPlaces } from '../lib/place-ranking';
 
 const Banner = tw.div`
   w-full h-[300px] bg-holo-wash max-tablet:h-[220px]
@@ -158,7 +160,7 @@ function City() {
     requests.forEach((request) => {
       service.nearbySearch(request, (results, status) => {
         if (status === google.maps.places.PlacesServiceStatus.OK) {
-          setNearbyData((preData) => ({ ...preData, [request.type ?? '']: results ?? [] }));
+          setNearbyData((preData) => ({ ...preData, [request.type ?? '']: rankPlaces(results ?? []) }));
         }
       });
     });
@@ -434,7 +436,9 @@ function City() {
                     </AttractionTitle>
                     <AttractionDescription
                       id={item.place_id}
-                    />
+                    >
+                      <PlaceRating rating={item.rating} reviews={item.user_ratings_total} />
+                    </AttractionDescription>
                     <AttractionSeeMoreButton
                       id={item.place_id}
                     >
@@ -472,7 +476,9 @@ function City() {
                     </RestaurantTitle>
                     <RestaurantDescription
                       id={item.place_id}
-                    />
+                    >
+                      <PlaceRating rating={item.rating} reviews={item.user_ratings_total} />
+                    </RestaurantDescription>
                     <RestaurantSeeMoreButton
                       id={item.place_id}
                     >
@@ -513,7 +519,9 @@ function City() {
                   </AttractionTitle>
                   <AttractionDescription
                     id={item.place_id}
-                  />
+                  >
+                    <PlaceRating rating={item.rating} reviews={item.user_ratings_total} />
+                  </AttractionDescription>
                   <AttractionSeeMoreButton
                     id={item.place_id}
                   >
