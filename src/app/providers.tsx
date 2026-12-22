@@ -10,6 +10,7 @@ import UserContext, { type UserContextValue } from '@/components/UserContextComp
 import { SignInProvider } from '@/components/Auth/SignInProvider';
 import { Toaster } from '@/components/ui/sonner';
 import ServiceWorker from '@/components/Pwa/ServiceWorker';
+import TripReminders from '@/components/App/TripReminders';
 
 export type LatLng = { lat: number; lng: number };
 
@@ -59,12 +60,11 @@ export default function Providers({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    // Dark by default, whatever the device prefers. A new storage key resets the
-    // earlier "follow the system" choice; people can still switch to light.
+    // Follows the device setting until someone picks a theme themselves.
     <ThemeProvider
       attribute="class"
-      defaultTheme="dark"
-      enableSystem={false}
+      defaultTheme="system"
+      enableSystem
       storageKey="bv-theme"
       disableTransitionOnChange
     >
@@ -75,6 +75,7 @@ export default function Providers({ children }: { children: ReactNode }) {
               {children}
             </CurrentLatLngContext.Provider>
           </SignInProvider>
+          <TripReminders />
         </UserContext.Provider>
         <Toaster />
         <ServiceWorker />

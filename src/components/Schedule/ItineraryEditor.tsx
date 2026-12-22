@@ -159,9 +159,9 @@ function PlaceCard({
           {...attributes}
           // eslint-disable-next-line react/jsx-props-no-spreading
           {...listeners}
-          className="flex w-[22px] shrink-0 cursor-grab touch-none items-center justify-center rounded-[8px] border-0 bg-transparent text-muted-foreground hover:bg-muted hover:text-foreground active:cursor-grabbing"
+          className="flex w-[26px] shrink-0 cursor-grab touch-none items-center justify-center rounded-[8px] border-0 bg-transparent text-muted-foreground hover:bg-muted hover:text-foreground active:cursor-grabbing"
         >
-          <GripVertical className="size-[18px]" />
+          <GripVertical className="size-[22px]" />
         </button>
       )}
       <span className="mt-[2px] inline-flex h-[30px] w-[30px] shrink-0 items-center justify-center rounded-full bg-holo text-[14px] font-bold text-white">
@@ -230,9 +230,9 @@ function PlaceCard({
 function Leg({ distance, duration }: { distance?: string; duration?: string }) {
   if (!distance && !duration) return <div className="mx-auto h-[14px] w-[2px] bg-border" />;
   return (
-    <div className="flex items-center gap-[10px] py-[2px] pl-[44px] text-[12px] font-semibold text-muted-foreground">
+    <div className="flex items-center gap-[10px] py-[2px] pl-[48px] text-[13px] font-semibold text-muted-foreground">
       <span className="h-[22px] w-[2px] rounded-full bg-border" />
-      <Car className="size-[14px]" />
+      <Car className="size-[17px]" />
       <span>{distance}</span>
       <span>·</span>
       <span>{duration}</span>

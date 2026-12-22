@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ChevronRight } from 'lucide-react';
-import { SITE_URL } from '@/lib/site';
+import { breadcrumbJsonLd, pageMetadata } from '@/lib/seo';
 import {
   DESTINATIONS, POST_TYPES, getAllPosts, postsOf,
 } from '@/lib/blog';
@@ -27,11 +27,11 @@ export async function generateMetadata(
   const { dest } = await params;
   const d = DESTINATIONS[dest];
   if (!d) return {};
-  return {
-    title: `${d.name}旅遊攻略｜Bon Voyage 攻略`,
+  return pageMetadata({
+    title: `${d.name}旅遊攻略｜Bon Voyage`,
     description: `${d.name}的行程、交通、住宿、景點與必買清單。${d.intro}`,
-    alternates: { canonical: `${SITE_URL}/guides/destination/${dest}` },
-  };
+    path: `/guides/destination/${dest}`,
+  });
 }
 
 export default async function DestinationPage({ params }: { params: Promise<{ dest: string }> }) {
@@ -43,6 +43,16 @@ export default async function DestinationPage({ params }: { params: Promise<{ de
   return (
     <>
       <BlogHeader />
+      <script
+        type="application/ld+json"
+        // eslint-disable-next-line react/no-danger
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(breadcrumbJsonLd([
+            ['攻略', '/guides'],
+            [d.name, `/guides/destination/${dest}`],
+          ])),
+        }}
+      />
       <main className="min-h-[100vh] bg-holo-wash pt-[60px]">
         <GuidesNav posts={getAllPosts()} />
         <div className="mx-auto w-[min(1180px,calc(100%-32px))] pt-[36px] text-left">

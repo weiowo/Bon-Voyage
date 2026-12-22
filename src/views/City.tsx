@@ -1,5 +1,5 @@
 import React, {
-  useCallback, useEffect, useRef, useState, useContext,
+  useCallback, useEffect, useMemo, useRef, useState, useContext,
 } from 'react';
 import { useLocation } from '@/lib/router';
 import { GoogleMap, useLoadScript, type LoadScriptProps } from '@react-google-maps/api';
@@ -13,6 +13,7 @@ import { useI18n } from '@/lib/i18n';
 import { loadPlaceDetails, type PlaceDetails } from '@/lib/place-details';
 import { useSignIn } from '@/components/Auth/SignInProvider';
 import db from '../utils/firebase-init';
+import { loadDocs } from '../lib/account-data';
 import BlackHeaderComponent from '../components/Headers/BlackHeader';
 import UserContext from '../components/UserContextComponent';
 import Footer from '../components/Footer';
@@ -38,6 +39,8 @@ import PLACE_PHOTO from '../constants/place.photo';
 import REMINDER_ICONS from '../constants/reminder.icon';
 import type { NearbyPlaces, Schedule, SchedulePlace } from '../types';
 import PlaceDetailModal from '../components/Modal/PlaceDetailModal';
+import PlaceRating from '../components/Places/PlaceRating';
+import { rankPlaces, splitFoodFromAttractions } from '../lib/place-ranking';
 
 const Banner = tw.div`
   w-full h-[300px] bg-holo-wash max-tablet:h-[220px]
@@ -92,7 +95,8 @@ function City() {
   const user = useContext(UserContext);
   const { openSignIn } = useSignIn();
   const { locale } = useI18n();
-  const [nearbyData, setNearbyData] = useState<NearbyPlaces>();
+  const [rawNearby, setNearbyData] = useState<NearbyPlaces>();
+  const nearbyData = useMemo(() => rawNearby && splitFoodFromAttractions(rawNearby), [rawNearby]);
   const [cityPageScheduleData, setCityPageScheduleData] = useImmer<Schedule[]>([]);
   const [clickedScheduleIndex, setClickedScheduleIndex] = useState<number>();
   const [clickedScheduleId, setClickedScheduleId] = useState<string>();
@@ -158,7 +162,7 @@ function City() {
     requests.forEach((request) => {
       service.nearbySearch(request, (results, status) => {
         if (status === google.maps.places.PlacesServiceStatus.OK) {
-          setNearbyData((preData) => ({ ...preData, [request.type ?? '']: results ?? [] }));
+          setNearbyData((preData) => ({ ...preData, [request.type ?? '']: rankPlaces(results ?? []) }));
         }
       });
     });
@@ -179,10 +183,8 @@ function City() {
       if (!user.uid) { return; }
       const docSnap = await getDoc(doc(db, 'users', user.uid));
       const ids: string[] = docSnap.data()?.owned_schedule_ids ?? [];
-      const snaps = await Promise.all(ids.map((id) => getDoc(doc(db, 'schedules', id))));
-      const schedules = snaps
-        .filter((snap) => snap.exists() && snap.data().deleted === false)
-        .map((snap) => snap.data() as Schedule);
+      const schedules = (await loadDocs<Schedule>('schedules', ids))
+        .filter((schedule) => schedule.deleted === false);
       if (!cancelled) setCityPageScheduleData(schedules);
     }
     getUserArrayList();
@@ -434,7 +436,9 @@ function City() {
                     </AttractionTitle>
                     <AttractionDescription
                       id={item.place_id}
-                    />
+                    >
+                      <PlaceRating rating={item.rating} reviews={item.user_ratings_total} />
+                    </AttractionDescription>
                     <AttractionSeeMoreButton
                       id={item.place_id}
                     >
@@ -472,7 +476,9 @@ function City() {
                     </RestaurantTitle>
                     <RestaurantDescription
                       id={item.place_id}
-                    />
+                    >
+                      <PlaceRating rating={item.rating} reviews={item.user_ratings_total} />
+                    </RestaurantDescription>
                     <RestaurantSeeMoreButton
                       id={item.place_id}
                     >
@@ -513,7 +519,9 @@ function City() {
                   </AttractionTitle>
                   <AttractionDescription
                     id={item.place_id}
-                  />
+                  >
+                    <PlaceRating rating={item.rating} reviews={item.user_ratings_total} />
+                  </AttractionDescription>
                   <AttractionSeeMoreButton
                     id={item.place_id}
                   >

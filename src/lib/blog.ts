@@ -4,6 +4,7 @@ import path from 'node:path';
 import matter from 'gray-matter';
 import { Marked } from 'marked';
 import wikiImage from '@/data/wiki';
+import credits from '@/data/wiki-credits.json';
 import type {
   PostMeta, PostType, TripDay, TripStop,
 } from './blog-meta';
@@ -45,6 +46,26 @@ export function creditUrl(imageUrl: string): string | undefined {
   return `https://${host}/wiki/File:${match[2]}`;
 }
 
+interface ImageCredit { author: string; license: string; licenseUrl: string }
+const creditData = credits as Record<string, ImageCredit>;
+
+/** "圖片來源：…" line (source, author, license) for a Wikimedia photo; undefined for your own photos. */
+export function creditHtml(imageUrl: string): string | undefined {
+  const page = creditUrl(imageUrl);
+  if (!page) return undefined;
+  const file = decodeURIComponent(page.split('/File:')[1] ?? '').replace(/_/g, ' ');
+  const info = creditData[file];
+  const source = page.includes('commons.') ? 'Wikimedia Commons' : 'Wikipedia';
+  const link = (href: string, text: string) => `<a class="post-credit" href="${escapeHtml(href)}" `
+    + `target="_blank" rel="noopener noreferrer">${escapeHtml(text)}</a>`;
+  const parts = [link(page, `圖片來源：${source}`)];
+  if (info?.author) parts.push(`作者：${escapeHtml(info.author.slice(0, 80))}`);
+  if (info?.license) {
+    parts.push(info.licenseUrl ? link(info.licenseUrl, info.license) : escapeHtml(info.license));
+  }
+  return parts.join('｜');
+}
+
 const isoDay = (value: unknown) => (value instanceof Date
   ? value.toISOString().slice(0, 10)
   : String(value ?? '').slice(0, 10));
@@ -83,7 +104,7 @@ function toMeta(slug: string, data: Record<string, unknown>, body: string): Post
     updated: isoDay(data.updated) || date,
     cover,
     coverUrl: cover.startsWith('/') ? cover : wikiImage(cover),
-    coverCredit: cover.startsWith('/') ? undefined : creditUrl(wikiImage(cover)),
+    coverCreditHtml: cover.startsWith('/') ? undefined : creditHtml(wikiImage(cover)),
     tags: Array.isArray(data.tags) ? data.tags.map(String) : [],
     itineraryDays: itineraryOf(body).length,
     minutes: Math.max(1, Math.round(body.replace(/\s/g, '').length / 450)),
@@ -132,13 +153,13 @@ const directive = {
           + `${linkButton('kkday', third || first)}</div></aside>\n`;
       case 'photo': {
         const url = resolveImage(first);
-        const credit = creditUrl(url);
+        const credit = creditHtml(url);
         const caption = [
-          second ? escapeHtml(second) : '',
-          credit ? `<a class="post-credit" href="${escapeHtml(credit)}" target="_blank" rel="noopener noreferrer">圖片來源</a>` : '',
-        ].filter(Boolean).join('　');
+          second ? `<span class="post-caption">${escapeHtml(second)}</span>` : '',
+          credit ? `<span class="post-credit-line">${credit}</span>` : '',
+        ].join('');
         return `<figure class="post-figure"><img src="${escapeHtml(url)}" `
-          + `alt="${escapeHtml(second || '')}" loading="lazy" />`
+          + `alt="${escapeHtml(second || '旅行照片')}" loading="lazy" decoding="async" />`
           + `${caption ? `<figcaption>${caption}</figcaption>` : ''}</figure>\n`;
       }
       case 'day':

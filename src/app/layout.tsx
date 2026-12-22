@@ -4,6 +4,7 @@ import { DM_Sans, Space_Grotesk } from 'next/font/google';
 import type { ReactNode } from 'react';
 import Providers from './providers';
 import { SITE_URL } from '../lib/site';
+import { DEFAULT_OG_IMAGE } from '../lib/seo';
 import './globals.css';
 // Shared modal/loader classes used by several views; CRA loaded all CSS globally.
 import '../views/animation.css';
@@ -16,9 +17,28 @@ const heading = Space_Grotesk({ subsets: ['latin'], variable: '--font-heading', 
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: 'Bon Voyage--旅遊查詢、行程規劃',
-  description: 'A world exploring and trip planning website.',
-  applicationName: 'Bon Voyage',
+  title: '旅遊攻略｜Bon Voyage',
+  description: '自助旅行攻略：行程怎麼排、住哪裡、怎麼買票、花多少錢。冰島、北歐、土耳其、清邁，一鍵套用到你的行程。',
+  applicationName: 'BonVoyage',
+  authors: [{ name: 'Weiwei', url: 'https://www.instagram.com/wei.travel.diary/' }],
+  creator: 'Weiwei',
+  alternates: { types: { 'application/rss+xml': '/feed.xml' } },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1,
+    },
+  },
+  openGraph: {
+    type: 'website',
+    siteName: 'Bon Voyage',
+    locale: 'zh_TW',
+    title: '旅遊攻略｜Bon Voyage',
+    description: '自助旅行攻略：行程怎麼排、住哪裡、怎麼買票、花多少錢。一鍵套用到你的行程。',
+    images: [{ url: DEFAULT_OG_IMAGE, width: 1200, height: 630 }],
+  },
+  twitter: { card: 'summary_large_image', images: [DEFAULT_OG_IMAGE] },
   icons: {
     icon: [
       { url: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
@@ -27,7 +47,7 @@ export const metadata: Metadata = {
     apple: '/icons/apple-touch-icon.png',
   },
   // The manifest comes from app/manifest.ts.
-  appleWebApp: { capable: true, title: 'Bon Voyage', statusBarStyle: 'default' },
+  appleWebApp: { capable: true, title: 'BonVoyage', statusBarStyle: 'default' },
 };
 
 export const viewport: Viewport = {

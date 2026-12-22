@@ -34,6 +34,9 @@ string,
   'chiang-mai': {
     name: '清邁', flag: '🇹🇭', region: 'asia', intro: '古城、市集、按摩與泰北美食。',
   },
+  usa: {
+    name: '美國', flag: '🇺🇸', region: 'americas', intro: '大峽谷、羚羊谷、Key West 與洛杉磯近郊山湖。',
+  },
   nordic: {
     name: '北歐', flag: '🇩🇰', region: 'europe', intro: '丹麥、挪威、芬蘭、瑞典，自駕峽灣與北極夜車。',
   },
@@ -51,8 +54,8 @@ export interface PostMeta {
   /** Wikipedia article title for the cover photo, or a /path to your own photo. */
   cover: string;
   coverUrl: string;
-  /** Link to the photo's Wikimedia page when the cover is not your own photo. */
-  coverCredit?: string;
+  /** Credit line (source, author, license) when the cover is a Wikimedia photo. */
+  coverCreditHtml?: string;
   tags: string[];
   /** Number of `@day` sections; 0 when the post is not an itinerary. */
   itineraryDays: number;

@@ -14,6 +14,7 @@ import { useI18n } from '@/lib/i18n';
 import { loadPlaceDetails, type PlaceDetails } from '@/lib/place-details';
 import { useSignIn } from '@/components/Auth/SignInProvider';
 import db from '../utils/firebase-init';
+import { loadDocs } from '../lib/account-data';
 import BlackHeaderComponent
   from '../components/Headers/BlackHeader';
 import UserContext from '../components/UserContextComponent';
@@ -35,6 +36,8 @@ import PlaceBoxWrapper, {
   PlaceBox, PlacePhoto, PlaceBoxBelowPart, PlaceTitle, AddPlaceToScheduleButton, Tap,
 } from '../components/Cards/PlaceBox';
 import type { LatLng, Schedule, SchedulePlace } from '../types';
+import PlaceRating from '../components/Places/PlaceRating';
+import { rankPlaces } from '../lib/place-ranking';
 import PlaceDetailModal from '../components/Modal/PlaceDetailModal';
 
 const TAP_IMG = '/images/tap.webp';
@@ -141,10 +144,8 @@ function Category({ currentLatLng = DEFAULT_LAT_LNG }: CategoryProps) {
       if (!user.uid) { return; }
       const docSnap = await getDoc(doc(db, 'users', user.uid));
       const ids: string[] = docSnap.data()?.owned_schedule_ids ?? [];
-      const snaps = await Promise.all(ids.map((id) => getDoc(doc(db, 'schedules', id))));
-      const schedules = snaps
-        .filter((snap) => snap.exists() && snap.data().deleted === false)
-        .map((snap) => snap.data() as Schedule);
+      const schedules = (await loadDocs<Schedule>('schedules', ids))
+        .filter((schedule) => schedule.deleted === false);
       if (!cancelled) setCategoryPageScheduleData(schedules);
     }
     getUserArrayList();
@@ -308,7 +309,7 @@ function Category({ currentLatLng = DEFAULT_LAT_LNG }: CategoryProps) {
     requests.forEach((request) => {
       service.nearbySearch(request, (results, status) => {
         if (status === google.maps.places.PlacesServiceStatus.OK) {
-          setCategoryNearbyData((preData) => ([...preData, ...(results ?? [])]));
+          setCategoryNearbyData((preData) => rankPlaces([...preData, ...(results ?? [])]));
         }
       });
     });
@@ -478,6 +479,7 @@ function Category({ currentLatLng = DEFAULT_LAT_LNG }: CategoryProps) {
                 <PlaceTitle id={item?.place_id}>
                   {item?.name?.slice(0, 20)}
                 </PlaceTitle>
+                <PlaceRating rating={item.rating} reviews={item.user_ratings_total} className="text-[12px]" />
                 <AddPlaceToScheduleButton>查看更多</AddPlaceToScheduleButton>
               </PlaceBoxBelowPart>
             </PlaceBox>

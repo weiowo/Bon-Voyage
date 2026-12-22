@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { toast } from '@/components/ui/sonner';
 import tw from '@/lib/tw';
 import { postAi } from '../../lib/ai-client';
+import { isFoodPlace, rankPlaces } from '../../lib/place-ranking';
 import { useI18n } from '../../lib/i18n';
 import type { Recommendation, RecommendCandidate } from '../../lib/ai-schemas';
 import type { Schedule, SchedulePlace } from '../../types';
@@ -86,7 +87,9 @@ function nearbyAttractions(
     new google.maps.places.PlacesService(map).nearbySearch(
       { location, radius: 2500, type: 'tourist_attraction' },
       (results, status) => {
-        resolve(status === google.maps.places.PlacesServiceStatus.OK ? results ?? [] : []);
+        // The model picks from these, so hand it the strongest candidates first.
+        const ok = status === google.maps.places.PlacesServiceStatus.OK;
+        resolve(ok ? rankPlaces((results ?? []).filter((p) => !isFoodPlace(p))) : []);
       },
     );
   });

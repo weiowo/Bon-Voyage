@@ -1,5 +1,4 @@
 import type { MetadataRoute } from 'next';
-import GUIDES from '@/data/guides';
 import { DESTINATIONS, getAllPosts, postsOf } from '@/lib/blog';
 import { SITE_URL } from '@/lib/site';
 
@@ -8,7 +7,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const posts = getAllPosts();
   const latest = posts[0]?.updated ?? '2026-12-13';
   return [
-    { url: SITE_URL, changeFrequency: 'weekly', priority: 1 },
+    {
+      url: SITE_URL, lastModified: latest, changeFrequency: 'weekly', priority: 1,
+    },
     {
       url: `${SITE_URL}/guides`, lastModified: latest, changeFrequency: 'weekly', priority: 0.9,
     },
@@ -25,11 +26,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: post.updated,
       changeFrequency: 'monthly' as const,
       priority: 0.8,
-    })),
-    ...GUIDES.map((guide) => ({
-      url: `${SITE_URL}/guide?id=${guide.id}`,
-      changeFrequency: 'monthly' as const,
-      priority: 0.5,
     })),
     { url: `${SITE_URL}/all-articles`, changeFrequency: 'daily', priority: 0.5 },
   ];

@@ -9,10 +9,16 @@ import type {
   Article, Schedule, TripDay, UserProfile,
 } from '../types';
 
-/** Fetches documents by ID in parallel, skipping ones that no longer exist. */
+/**
+ * Fetches documents by ID in parallel, skipping ones that no longer exist or
+ * that the security rules no longer let this user read (e.g. a trip they were
+ * removed from).
+ */
 export async function loadDocs<T>(collectionName: string, ids: string[] = []): Promise<T[]> {
-  const snaps = await Promise.all(ids.map((id) => getDoc(doc(db, collectionName, id))));
-  return snaps.filter((snap) => snap.exists()).map((snap) => snap.data() as T);
+  const snaps = await Promise.all(
+    ids.map((id) => getDoc(doc(db, collectionName, id)).catch(() => null)),
+  );
+  return snaps.filter((snap) => snap?.exists()).map((snap) => snap!.data() as T);
 }
 
 /**

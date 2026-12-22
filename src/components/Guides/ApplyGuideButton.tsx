@@ -85,17 +85,38 @@ function ApplyDialog({
 
 /** "Apply this route": creates a schedule from the article's @day / @stop lines. */
 export default function ApplyGuideButton({
-  title, tripDays,
-}: { title: string; tripDays: TripDay[] }) {
+  title, tripDays, variant = 'card',
+}: { title: string; tripDays: TripDay[]; variant?: 'card' | 'compact' | 'floating' }) {
   const user = useContext(UserContext);
   const { openSignIn } = useSignIn();
   const [open, setOpen] = useState(false);
+
+  const start = () => (user.uid ? setOpen(true) : openSignIn());
+
+  if (variant !== 'card') {
+    return (
+      <>
+        <Button
+          variant="holo"
+          size="lg"
+          onClick={start}
+          className={variant === 'floating'
+            ? 'fixed bottom-[20px] left-[16px] z-[40] h-[46px] rounded-full px-[18px] shadow-glow laptop:hidden'
+            : 'w-full'}
+        >
+          <Route />
+          套用到我的行程
+        </Button>
+        <ApplyDialog title={title} tripDays={tripDays} open={open} onOpenChange={setOpen} />
+      </>
+    );
+  }
 
   return (
     <>
       <button
         type="button"
-        onClick={() => (user.uid ? setOpen(true) : openSignIn())}
+        onClick={start}
         className="mb-[24px] flex w-full cursor-pointer items-center gap-[12px] rounded-[18px] border border-dashed border-primary/40 bg-primary/5 p-[14px] text-left text-foreground transition-colors hover:bg-primary/10"
       >
         <span className="flex size-[42px] shrink-0 items-center justify-center rounded-[12px] bg-holo text-white">

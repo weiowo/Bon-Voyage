@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.weiowo.bonvoyage",
+      "sha256_cert_fingerprints": [
+        "AC:EE:96:B6:C2:86:69:56:40:16:71:B3:68:5B:53:8F:65:E2:F0:BB:74:17:1B:7A:3F:18:84:8B:9D:13:31:EC",
+        "46:6C:6B:EF:A9:D9:3E:C7:8D:AB:B6:65:C5:CC:77:96:B1:53:23:BD:00:EA:CC:63:FD:17:8C:55:9F:27:2A:04"
+      ]
+    }
+  }
+]

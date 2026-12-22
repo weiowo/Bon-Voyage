@@ -40,6 +40,7 @@ function AddStampDialog({
   const [code, setCode] = useState<string | undefined>(initialCode);
   const [date, setDate] = useState(format(new Date(), 'yyyy-MM-dd'));
   const [saving, setSaving] = useState(false);
+  const listRef = useRef<HTMLDivElement>(null);
 
   // Reset whenever the dialog opens (possibly with a country from the globe).
   useEffect(() => {
@@ -52,10 +53,20 @@ function AddStampDialog({
     .map((c) => countryByCode(c, locale))
     .filter((c): c is CountryInfo => Boolean(c))
     .sort((a, b) => a.name.localeCompare(b.name, locale)), [locale]);
+  const selected = options.find((c) => c.code === code);
   const k = query.trim().toLowerCase();
   const shown = k
     ? options.filter((c) => `${c.name} ${c.nameEn} ${c.nativeName} ${c.code}`.toLowerCase().includes(k))
     : options;
+
+  // Bring the chosen country (e.g. picked on the globe) into view in the list.
+  useEffect(() => {
+    if (!open || !code) return undefined;
+    const timer = setTimeout(() => {
+      listRef.current?.querySelector('[data-selected="true"]')?.scrollIntoView({ block: 'center' });
+    }, 50);
+    return () => clearTimeout(timer);
+  }, [open, code, query]);
 
   async function save() {
     if (!code) return;
@@ -70,7 +81,14 @@ function AddStampDialog({
       <DialogContent className="w-[440px]">
         <DialogTitle>{t('passport.addTitle')}</DialogTitle>
         <DialogDescription>{t('passport.addBody')}</DialogDescription>
-        <div className="mt-[16px] flex h-[42px] items-center gap-[8px] rounded-[12px] border border-solid border-input bg-background px-[12px] focus-within:border-primary">
+        {selected && (
+          <p className="m-0 mt-[14px] flex items-center gap-[8px] rounded-[12px] bg-primary/12 px-[12px] py-[9px] text-[15px]">
+            <span className="text-[20px]">{selected.flag}</span>
+            <span className="text-muted-foreground">{t('passport.selected')}</span>
+            <span className="font-semibold text-foreground">{selected.name}</span>
+          </p>
+        )}
+        <div className="mt-[12px] flex h-[42px] items-center gap-[8px] rounded-[12px] border border-solid border-input bg-background px-[12px] focus-within:border-primary">
           <Search className="size-[16px] text-muted-foreground" />
           <input
             value={query}
@@ -80,11 +98,12 @@ function AddStampDialog({
             className="h-full min-w-0 flex-1 border-0 bg-transparent text-[15px] text-foreground outline-none"
           />
         </div>
-        <div className="mt-[10px] grid max-h-[240px] grid-cols-2 gap-[6px] overflow-y-auto pr-[4px]">
+        <div ref={listRef} className="mt-[10px] grid max-h-[240px] grid-cols-2 gap-[6px] overflow-y-auto pr-[4px]">
           {shown.map((c) => (
             <button
               key={c.code}
               type="button"
+              data-selected={code === c.code}
               onClick={() => setCode(c.code)}
               className={cn(
                 'flex items-center gap-[8px] rounded-[10px] border border-solid px-[10px] py-[8px] text-left text-[14px] cursor-pointer',

@@ -9,5 +9,8 @@ Disallow: /passport
 Disallow: /schedule
 Disallow: /choose-date
 Disallow: /edit
+Disallow: /signin
+Disallow: /map-new
+Disallow: /guide?
 
 Sitemap: https://bon-voyage-virid.vercel.app/sitemap.xml
