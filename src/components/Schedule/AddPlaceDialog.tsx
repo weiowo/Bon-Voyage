@@ -6,7 +6,7 @@ import {
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useI18n } from '@/lib/i18n';
-import { rankPlaces } from '@/lib/place-ranking';
+import { isFoodPlace, rankPlaces } from '@/lib/place-ranking';
 import PlaceRating from '@/components/Places/PlaceRating';
 import { Button } from '@/components/ui/button';
 import {
@@ -66,7 +66,8 @@ async function nearbyAttractions(anchor: SchedulePlace): Promise<Candidate[]> {
         return;
       }
       // Fetch-time ranking; stops already in the trip are hidden when rendering.
-      resolve(rankPlaces(places.filter((p) => p.name), { excludeIds: [anchor.place_id] })
+      const sights = places.filter((p) => p.name && !isFoodPlace(p));
+      resolve(rankPlaces(sights, { excludeIds: [anchor.place_id] })
         .slice(0, 12)
         .map((p) => ({
           id: p.place_id!,

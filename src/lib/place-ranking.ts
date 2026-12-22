@@ -43,3 +43,33 @@ export function rankPlaces<T extends Ranked>(
   const rest = open.filter((p) => (p.user_ratings_total ?? 0) < MIN_REVIEWS).sort(byScore);
   return [...trusted, ...rest.slice(0, Math.max(0, MIN_RESULTS - trusted.length))];
 }
+
+/** Types that make a place somewhere to eat or drink rather than to visit. */
+const FOOD_TYPES = new Set(['restaurant', 'cafe', 'bar', 'bakery', 'meal_takeaway', 'meal_delivery']);
+
+/**
+ * Google tags some restaurants as tourist attractions too. Markets and food
+ * halls only carry the generic `food` type, so they stay attractions.
+ */
+export function isFoodPlace(place: Pick<google.maps.places.PlaceResult, 'types'>): boolean {
+  return Boolean(place.types?.some((type) => FOOD_TYPES.has(type)));
+}
+
+/**
+ * Moves eateries out of `tourist_attraction` into `restaurant` (re-ranked with
+ * the rest) when the page shows restaurants; otherwise just drops them.
+ */
+export function splitFoodFromAttractions<
+  T extends Ranked & Pick<google.maps.places.PlaceResult, 'types'>,
+>(lists: Partial<Record<string, T[]>>): Partial<Record<string, T[]>> {
+  const attractions = lists.tourist_attraction;
+  if (!attractions) return lists;
+  const food = attractions.filter(isFoodPlace);
+  if (!food.length) return lists;
+  const result: Partial<Record<string, T[]>> = {
+    ...lists,
+    tourist_attraction: attractions.filter((p) => !isFoodPlace(p)),
+  };
+  if (lists.restaurant) result.restaurant = rankPlaces([...lists.restaurant, ...food]);
+  return result;
+}

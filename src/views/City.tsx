@@ -1,5 +1,5 @@
 import React, {
-  useCallback, useEffect, useRef, useState, useContext,
+  useCallback, useEffect, useMemo, useRef, useState, useContext,
 } from 'react';
 import { useLocation } from '@/lib/router';
 import { GoogleMap, useLoadScript, type LoadScriptProps } from '@react-google-maps/api';
@@ -39,7 +39,7 @@ import REMINDER_ICONS from '../constants/reminder.icon';
 import type { NearbyPlaces, Schedule, SchedulePlace } from '../types';
 import PlaceDetailModal from '../components/Modal/PlaceDetailModal';
 import PlaceRating from '../components/Places/PlaceRating';
-import { rankPlaces } from '../lib/place-ranking';
+import { rankPlaces, splitFoodFromAttractions } from '../lib/place-ranking';
 
 const Banner = tw.div`
   w-full h-[300px] bg-holo-wash max-tablet:h-[220px]
@@ -94,7 +94,8 @@ function City() {
   const user = useContext(UserContext);
   const { openSignIn } = useSignIn();
   const { locale } = useI18n();
-  const [nearbyData, setNearbyData] = useState<NearbyPlaces>();
+  const [rawNearby, setNearbyData] = useState<NearbyPlaces>();
+  const nearbyData = useMemo(() => rawNearby && splitFoodFromAttractions(rawNearby), [rawNearby]);
   const [cityPageScheduleData, setCityPageScheduleData] = useImmer<Schedule[]>([]);
   const [clickedScheduleIndex, setClickedScheduleIndex] = useState<number>();
   const [clickedScheduleId, setClickedScheduleId] = useState<string>();
