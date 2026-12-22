@@ -3,7 +3,7 @@ import {
   arrayRemove, arrayUnion, collection, doc, getDocs, query, updateDoc, where,
 } from 'firebase/firestore';
 import {
-  ArrowUpRight, CalendarDays, Loader2, MapPin, NotebookPen, Plane, Plus, Search, Trash2,
+  ArrowUpRight, CalendarDays, Loader2, LogOut, MapPin, NotebookPen, Plane, Plus, Search, Trash2,
   UserPlus, X,
 } from 'lucide-react';
 import { toast } from '@/components/ui/sonner';
@@ -238,8 +238,14 @@ function ScheduleDetail({ schedule }: { schedule: Schedule }) {
   );
 }
 
+/** Trips without a recorded creator stay deletable by whoever has them. */
+const ownsTrip = (schedule: Schedule, uid?: string) => (
+  !schedule.schedule_creator_user_id || schedule.schedule_creator_user_id === uid
+);
+
 function MySchedules() {
   const { t } = useI18n();
+  const user = useContext(UserContext);
   const [schedules, setSchedules] = useMySchedules();
   const [selectedId, setSelectedId] = useState<string>();
   const [deleteTarget, setDeleteTarget] = useState<Schedule>();
@@ -251,8 +257,18 @@ function MySchedules() {
     const id = deleteTarget.schedule_id;
     setDeleteTarget(undefined);
     setSchedules((list) => list?.filter((s) => s.schedule_id !== id));
-    await updateDoc(doc(db, 'schedules', id), { deleted: true });
+    if (ownsTrip(deleteTarget, user.uid)) {
+      await updateDoc(doc(db, 'schedules', id), { deleted: true });
+      return;
+    }
+    // A travel buddy only leaves: the trip stays for its creator and everyone else.
+    if (!user.uid) return;
+    await updateDoc(doc(db, 'users', user.uid), { owned_schedule_ids: arrayRemove(id) });
+    await updateDoc(doc(db, 'schedules', id), { members: arrayRemove(user.uid) }).catch(() => {});
+    toast.success(t('schedules.left', { title: deleteTarget.title }));
   }
+
+  const leaving = deleteTarget ? !ownsTrip(deleteTarget, user.uid) : false;
 
   const newTripButton = (
     <Link to="/choose-date" className={cn(buttonVariants({ variant: 'holo' }), '[text-decoration:none]')}>
@@ -313,12 +329,14 @@ function MySchedules() {
                   </div>
                   <button
                     type="button"
-                    aria-label={t('common.delete')}
-                    title={t('common.delete')}
+                    aria-label={ownsTrip(schedule, user.uid) ? t('common.delete') : t('schedules.leave')}
+                    title={ownsTrip(schedule, user.uid) ? t('common.delete') : t('schedules.leave')}
                     onClick={(e) => { e.stopPropagation(); setDeleteTarget(schedule); }}
                     className="inline-flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-full border-0 bg-transparent text-muted-foreground cursor-pointer opacity-60 transition-all hover:bg-pink hover:text-white group-hover:opacity-100"
                   >
-                    <Trash2 className="size-[16px]" />
+                    {ownsTrip(schedule, user.uid)
+                      ? <Trash2 className="size-[16px]" />
+                      : <LogOut className="size-[16px]" />}
                   </button>
                 </div>
               );
@@ -335,11 +353,15 @@ function MySchedules() {
         onOpenChange={(open) => { if (!open) setDeleteTarget(undefined); }}
       >
         <DialogContent>
-          <DialogTitle>{t('schedules.deleteTitle')}</DialogTitle>
-          <DialogDescription>{t('schedules.deleteBody', { title: deleteTarget?.title ?? '' })}</DialogDescription>
+          <DialogTitle>{leaving ? t('schedules.leaveTitle') : t('schedules.deleteTitle')}</DialogTitle>
+          <DialogDescription>
+            {t(leaving ? 'schedules.leaveBody' : 'schedules.deleteBody', { title: deleteTarget?.title ?? '' })}
+          </DialogDescription>
           <div className="mt-[22px] flex justify-end gap-[10px]">
             <Button variant="outline" onClick={() => setDeleteTarget(undefined)}>{t('common.cancel')}</Button>
-            <Button variant="destructive" onClick={() => confirmDelete()}>{t('common.delete')}</Button>
+            <Button variant="destructive" onClick={() => confirmDelete()}>
+              {leaving ? t('schedules.leave') : t('common.delete')}
+            </Button>
           </div>
         </DialogContent>
       </Dialog>
