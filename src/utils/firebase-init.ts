@@ -3,6 +3,7 @@ import { initializeApp } from 'firebase/app';
 import { enableMultiTabIndexedDbPersistence, getFirestore } from 'firebase/firestore';
 import { getStorage } from 'firebase/storage';
 import { getAuth } from 'firebase/auth';
+import guardFirestoreCache from './firestore-cache-guard';
 
 // import { getAnalytics } from 'firebase/analytics';
 
@@ -35,6 +36,7 @@ const db = getFirestore(app);
 // offline (the installed app is often used while travelling). Fails quietly
 // where IndexedDB is unavailable, e.g. some private windows.
 if (typeof window !== 'undefined') {
+  guardFirestoreCache();
   enableMultiTabIndexedDbPersistence(db).catch(() => {});
 }
 export const storage = getStorage(app);
