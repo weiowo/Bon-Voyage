@@ -473,6 +473,7 @@ function Category({ currentLatLng = DEFAULT_LAT_LNG }: CategoryProps) {
               <PlacePhoto
                 id={item.place_id}
                 alt="place_photo"
+                loading="lazy"
                 src={item.photos?.[0]?.getUrl?.() ?? PLACE_PHOTO[index % 5]}
               />
               <PlaceBoxBelowPart id={item?.place_id}>

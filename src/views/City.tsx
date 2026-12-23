@@ -425,6 +425,7 @@ function City() {
                       <AttractionPhoto
                         id={item.place_id}
                         alt="attraction-photo"
+                        loading="lazy"
                         src={item.photos?.[0]?.getUrl?.() ? item.photos?.[0]?.getUrl?.()
                           : PLACE_PHOTO[index % 5]}
                       />
@@ -465,6 +466,7 @@ function City() {
                   <RestaurantPhoto
                     id={item.place_id}
                     alt="attraction-photo"
+                    loading="lazy"
                     src={item.photos?.[0]?.getUrl?.() ? item.photos?.[0]?.getUrl?.()
                       : PLACE_PHOTO[index % 5]}
                   />
@@ -508,6 +510,7 @@ function City() {
                     <AttractionPhoto
                       id={item.place_id}
                       alt="attraction-photo"
+                      loading="lazy"
                       src={item.photos?.[0]?.getUrl?.() ? item.photos?.[0]?.getUrl?.()
                         : PLACE_PHOTO[index % 5]}
                     />
