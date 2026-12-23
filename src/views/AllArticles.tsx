@@ -1,4 +1,6 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, {
+  useEffect, useMemo, useRef, useState,
+} from 'react';
 import {
   collection, onSnapshot, query, where,
 } from 'firebase/firestore';
@@ -56,17 +58,22 @@ function AllArticlePage() {
   ), []);
 
   // Load each author's profile once, for avatars and names.
+  // Each author is requested once: signed-out visitors cannot read profiles,
+  // and retrying the ones that came back empty would loop forever.
+  const requestedAuthors = useRef(new Set<string>());
   useEffect(() => {
     const ids = [...new Set((articles ?? []).map((a) => a.article_creator_user_id))]
-      .filter((id) => id && !authors[id]);
+      .filter((id) => id && !requestedAuthors.current.has(id));
     if (ids.length === 0) return;
+    ids.forEach((id) => requestedAuthors.current.add(id));
     loadDocs<UserProfile>('users', ids).then((profiles) => {
+      if (profiles.length === 0) return;
       setAuthors((prev) => ({
         ...prev,
         ...Object.fromEntries(profiles.map((p) => [p.user_id, p])),
       }));
     });
-  }, [articles, authors]);
+  }, [articles]);
 
   const filtered = useMemo(() => {
     const k = keyword.trim().toLowerCase();
