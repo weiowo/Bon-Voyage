@@ -1,0 +1,27 @@
+# Weekly version updates. Minor and patch bumps arrive as one PR per ecosystem;
+# major bumps get their own PR so each can be reviewed separately.
+version: 2
+updates:
+  # Covers pnpm-lock.yaml.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      npm-minor-patch:
+        update-types:
+          - minor
+          - patch
+
+  # Keeps the pinned commit SHAs in .github/workflows and their version comments current.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      actions-minor-patch:
+        update-types:
+          - minor
+          - patch
