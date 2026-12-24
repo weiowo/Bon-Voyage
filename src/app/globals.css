@@ -290,6 +290,8 @@ code {
 .post-body td:last-child:not(:first-child) { white-space: normal; min-width: 160px; }
 .post-body th { background: var(--muted); font-weight: 700; }
 /* Photos run the full width of the article column; no text wrapping. */
+/* Plain Markdown images: keep the photo's own shape (many are portrait) inside the column. */
+.post-body p > img { display: block; max-width: 100%; max-height: 620px; width: auto; height: auto; margin: 1.6em auto; border-radius: 16px; box-shadow: 0 8px 24px -10px hsl(var(--shadow-color) / 0.4); }
 .post-body .post-figure { margin: 1.6em 0; }
 .post-body .post-figure img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 16px; box-shadow: 0 8px 24px -10px hsl(var(--shadow-color) / 0.4); }
 .post-body .post-stop {
