@@ -1,7 +1,7 @@
 ---
 title: 虎尾釀島 Favorland｜用台灣米釀威士忌的觀光工廠，風味感官展與地下酒窖
 description: 虎尾釀的釀島體驗：250 元門票可折抵門市 150 元，逛風味實驗所聞香、看釀造流程牆、下 B1 酒窖看整排橡木桶，再到 3F 地酒實驗室試飲配甜點。
-destination: taiwan
+destination: yunlin
 type: spot
 date: 2026-12-24
 updated: 2026-12-24

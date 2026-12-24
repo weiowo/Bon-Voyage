@@ -25,8 +25,8 @@ export const DESTINATIONS: Record<
 string,
 { name: string; flag: string; intro: string; region: string }
 > = {
-  taiwan: {
-    name: '台灣', flag: '🇹🇼', region: 'taiwan', intro: '台灣在地景點、觀光工廠與小旅行。',
+  yunlin: {
+    name: '雲林', flag: '🇹🇼', region: 'taiwan', intro: '虎尾釀島、觀光工廠與糖都小旅行。',
   },
   iceland: {
     name: '冰島', flag: '🇮🇸', region: 'europe', intro: '環島自駕、冰河、瀑布與極光。',

@@ -16,6 +16,7 @@ const nextConfig: NextConfig = {
     // The travel diary moved under the guides; keep the old addresses working.
     return [
       { source: '/blog', destination: '/guides', permanent: true },
+      { source: '/guides/destination/taiwan', destination: '/guides/destination/yunlin', permanent: false },
       { source: '/blog/:path*', destination: '/guides/:path*', permanent: true },
     ];
   },
