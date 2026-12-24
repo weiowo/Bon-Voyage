@@ -92,8 +92,8 @@ importers:
         specifier: 4.0.3
         version: 4.0.3
       immer:
-        specifier: ^9.0.15
-        version: 9.0.15
+        specifier: ^11.2.15
+        version: 11.2.15
       lucide-react:
         specifier: ^1.84.0
         version: 1.84.0(@types/react@19.3.3)(react@19.3.1)
@@ -141,7 +141,7 @@ importers:
         version: 3.1.0
       use-immer:
         specifier: ^0.11.0
-        version: 0.11.0(immer@9.0.15)(react@19.3.1)
+        version: 0.11.0(immer@11.2.15)(react@19.3.1)
       use-places-autocomplete:
         specifier: ^4.0.1
         version: 4.0.1(react@19.3.1)
@@ -2336,8 +2336,8 @@ packages:
     resolution: {integrity: sha512-CmxgYGiEPCLhfLnpPp1MoRmifwEIOgjcHXxOBjv7mY96c+eWScsOP9c112ZyLdWHi0FxHjI+4uVhKYp/gcdRmQ==}
     engines: {node: '>= 4'}
 
-  immer@9.0.15:
-    resolution: {integrity: sha512-2eB/sswms9AEUSkOm4SbV5Y7Vmt/bKRwByd52jfLkW4OLYeaTP3EEiJ9agqU0O/tq6Dk62Zfj+TJSqfm1rLVGQ==}
+  immer@11.2.15:
+    resolution: {integrity: sha512-KbRz5Jw/RH4d3OYZrRLqoSLS6E7/8HP2MN31oxO9ZnLaWgEEHIyR7cByB+JbfTCrir4m3CYsP079x5FVYMN7ug==}
 
   import-fresh@3.3.0:
     resolution: {integrity: sha512-veYYhQa+D1QBKznvhUHxb8faxlrwUnxseDAbAp457E0wLNio2bOSKnjYDhMj+YiAq61xrMGhQk9iXVk5FzgQMw==}
@@ -5605,7 +5605,7 @@ snapshots:
 
   ignore@5.2.0: {}
 
-  immer@9.0.15: {}
+  immer@11.2.15: {}
 
   import-fresh@3.3.0:
     dependencies:
@@ -6472,9 +6472,9 @@ snapshots:
     optionalDependencies:
       '@types/react': 19.3.3
 
-  use-immer@0.11.0(immer@9.0.15)(react@19.3.1):
+  use-immer@0.11.0(immer@11.2.15)(react@19.3.1):
     dependencies:
-      immer: 9.0.15
+      immer: 11.2.15
       react: 19.3.1
 
   use-places-autocomplete@4.0.1(react@19.3.1):
