@@ -148,6 +148,12 @@ Open [http://localhost:3000](http://localhost:3000). Without the Anthropic setti
 
 Useful scripts: `pnpm typecheck`, `pnpm eslint`, `pnpm build`, and `pnpm start` (serve a production build). The service worker only registers in production builds.
 
+### Production smoke test
+
+`pnpm test:smoke` opens the live site in Chrome and checks that the main pages show real content. It never writes data. GitHub Actions runs it every day (`.github/workflows/smoke.yml`), and a failed run emails the repo owner.
+
+The signed-in check of "My trips" is skipped unless the repository secrets `SMOKE_TEST_EMAIL` and `SMOKE_TEST_PASSWORD` are set to an email/password account.
+
 ## Project structure
 
 ```
