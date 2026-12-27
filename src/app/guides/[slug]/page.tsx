@@ -15,6 +15,7 @@ import Footer from '@/components/Footer';
 import PostCard from '@/components/Blog/PostCard';
 import AuthorBox from '@/components/Blog/AuthorBox';
 import GuidesNav from '@/components/Guides/GuidesNav';
+import CopyLinkButton from '@/components/Guides/CopyLinkButton';
 import BackToTop from '@/components/Guides/BackToTop';
 import ApplyGuideButton from '@/components/Guides/ApplyGuideButton';
 
@@ -124,6 +125,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
                     {`約 ${post.minutes} 分鐘`}
                   </span>
                 </p>
+                <div className="mt-[14px]"><CopyLinkButton slug={post.slug} /></div>
               </header>
 
               <figure className="m-0 mt-[24px]">
