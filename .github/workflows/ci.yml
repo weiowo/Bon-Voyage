@@ -29,6 +29,8 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm typecheck
       - run: pnpm eslint
+      - run: pnpm article:check
+      - run: pnpm test:articles
       - run: pnpm build
 
   # Firestore and Storage security rules, against the emulators.

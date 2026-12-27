@@ -54,6 +54,9 @@
     "typecheck": "tsc --noEmit",
     "eslint": "eslint . --ext .js,.jsx,.ts,.tsx",
     "prepare": "husky install",
+    "article:new": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/article/new.mjs",
+    "article:check": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/article/check.mjs",
+    "test:articles": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test scripts/article/article.test.mjs",
     "test:rules": "firebase emulators:exec --only firestore,storage --project demo-bonvoyage 'node --test firebase/tests/rules.test.mjs'"
   },
   "devDependencies": {
@@ -80,6 +83,7 @@
     "eslint-plugin-react": "^7.30.0",
     "eslint-plugin-react-hooks": "^4.6.0",
     "husky": "^8.0.0",
+    "sharp": "0.35.5",
     "typescript": "5.9"
   },
   "engines": {
