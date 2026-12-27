@@ -11,8 +11,10 @@ import type {
 import {
   linkFor, PLATFORM_LABEL, relFor, type LinkTarget,
 } from './affiliate';
+import { isPublished } from './post-visibility';
+import parseReel from './reel';
 
-// Travel diary posts live in content/guides/*.md (one file per post; the file
+// Travel diary posts live in content/blog/*.md (one file per post; the file
 // name is the URL slug). They are read at build time, so every post becomes a
 // static page that search engines can read.
 
@@ -23,6 +25,7 @@ export interface Post extends PostMeta {
   html: string;
   toc: { id: string; text: string }[];
   hasCommercialLinks: boolean;
+  hasReels: boolean;
   itinerary: TripDay[];
 }
 
@@ -120,14 +123,15 @@ const linkButton = (target: LinkTarget, query: string) => `<a class="post-btn po
 //   @ticket 名稱 | 說明 | 搜尋用文字(選填)     -> ticket card with Klook / KKday links
 //   @photo wiki:Title 或 /guides/x.webp | 說明   -> figure
 //   @note 文字                                 -> highlighted tip
+//   @reel Instagram 連結 | 說明                 -> reel card; the player loads when tapped
 //   @day 標題 | 城市                           -> starts one trip day (套用行程用，不顯示)
 //   @stop 地點 | 停留分鐘 | 地圖查詢 | 備註     -> one place in the current trip day
 const directive = {
   name: 'directive',
   level: 'block' as const,
-  start(src: string) { return src.match(/^@(?:hotel|ticket|photo|note|day|stop)[ \t]/m)?.index; },
+  start(src: string) { return src.match(/^@(?:hotel|ticket|photo|note|reel|day|stop)[ \t]/m)?.index; },
   tokenizer(src: string) {
-    const match = /^@(hotel|ticket|photo|note|day|stop)[ \t]+([^\n]+)(?:\n|$)/.exec(src);
+    const match = /^@(hotel|ticket|photo|note|reel|day|stop)[ \t]+([^\n]+)(?:\n|$)/.exec(src);
     if (!match) return undefined;
     return {
       type: 'directive',
@@ -161,6 +165,17 @@ const directive = {
         return `<figure class="post-figure"><img src="${escapeHtml(url)}" `
           + `alt="${escapeHtml(second || '旅行照片')}" loading="lazy" decoding="async" />`
           + `${caption ? `<figcaption>${caption}</figcaption>` : ''}</figure>\n`;
+      }
+      case 'reel': {
+        const reel = parseReel(first);
+        if (!reel) return '';
+        return '<figure class="post-reel">'
+          + `<button type="button" class="post-reel-button" data-reel="${reel.embedUrl}" `
+          + `data-title="${escapeHtml(second)}"><span class="post-reel-play" aria-hidden="true"></span>`
+          + '點一下載入 Reel</button>'
+          + `<figcaption>${second ? `<span class="post-caption">${escapeHtml(second)}</span>` : ''}`
+          + `<a class="post-credit" href="${reel.url}" target="_blank" rel="noopener noreferrer">`
+          + '在 Instagram 觀看</a></figcaption></figure>\n';
       }
       case 'day':
         return '';
@@ -199,15 +214,23 @@ function readFile(file: string) {
   return { slug, data, content };
 }
 
-/** All posts, newest first. */
+/**
+ * Drafts and future-dated posts stay off every page, list, the sitemap and the
+ * feed. Set SHOW_DRAFTS=1 to preview them; the live site ignores it.
+ */
+const isVisible = (data: Record<string, unknown>) => (
+  (process.env.SHOW_DRAFTS === '1' && process.env.VERCEL_ENV !== 'production')
+  || isPublished({ draft: data.draft, date: isoDay(data.date) })
+);
+
+/** All published posts, newest first. */
 export function getAllPosts(): PostMeta[] {
   if (!fs.existsSync(DIR)) return [];
   return fs.readdirSync(DIR)
     .filter((file) => file.endsWith('.md'))
-    .map((file) => {
-      const { slug, data, content } = readFile(file);
-      return toMeta(slug, data, content);
-    })
+    .map(readFile)
+    .filter(({ data }) => isVisible(data))
+    .map(({ slug, data, content }) => toMeta(slug, data, content))
     .sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
 }
 
@@ -215,12 +238,14 @@ export function getPost(slug: string): Post | undefined {
   const file = `${slug}.md`;
   if (!fs.existsSync(path.join(DIR, file))) return undefined;
   const { data, content } = readFile(file);
+  if (!isVisible(data)) return undefined;
   const { html, toc } = withHeadingIds(marked.parse(content, { async: false }));
   return {
     ...toMeta(slug, data, content),
     html,
     toc,
     hasCommercialLinks: /post-card-(stay|ticket)/.test(html),
+    hasReels: html.includes('data-reel='),
     itinerary: itineraryOf(content),
   };
 }

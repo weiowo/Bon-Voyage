@@ -13,6 +13,7 @@ import {
 import BlogHeader from '@/components/Blog/BlogHeader';
 import Footer from '@/components/Footer';
 import PostCard from '@/components/Blog/PostCard';
+import ReelLoader from '@/components/Blog/ReelLoader';
 import AuthorBox from '@/components/Blog/AuthorBox';
 import GuidesNav from '@/components/Guides/GuidesNav';
 import BackToTop from '@/components/Guides/BackToTop';
@@ -162,6 +163,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
                 </details>
               )}
               <div className="post-body" dangerouslySetInnerHTML={{ __html: post.html }} />
+              {post.hasReels && <ReelLoader />}
               {post.itinerary.length > 0 && (
                 <div className="mt-[32px]">
                   <ApplyGuideButton title={post.title} tripDays={post.itinerary} />

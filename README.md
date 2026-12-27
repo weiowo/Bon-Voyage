@@ -57,6 +57,8 @@ Hand-written, day-by-day routes with a photo for every stop, how long to stay, p
 
 Long-form guides written by the author, shown on the guides page, as static pages that search engines can read: itineraries, car rental, lodging, shopping lists and single attractions for Iceland, Turkey, Chiang Mai and the Nordics. Each post is a markdown file in `content/blog` with hotel and ticket cards that link out to Booking.com, Agoda, Klook and KKday, a table of contents, Open Graph tags, Article structured data and a sitemap.
 
+Add one from a photo folder and a text file with `pnpm article:new`; see [scripts/article](./scripts/article/README.md) for the command, drafts, scheduling and `@reel` lines.
+
 ### Plan a trip
 
 - **New trip**: pick dates on a calendar (departure, then return) with quick picks for weekends and 3/5/7 days, or let **AI plan the whole itinerary** from a destination, interests and pace.
@@ -146,7 +148,7 @@ Fill in `.env.local` with the Firebase web app config and Google Maps key. The v
 
 Open [http://localhost:3000](http://localhost:3000). Without the Anthropic settings, the rest of the app can still be explored, but the AI features will be unavailable.
 
-Useful scripts: `pnpm typecheck`, `pnpm eslint`, `pnpm build`, and `pnpm start` (serve a production build). The service worker only registers in production builds.
+Useful scripts: `pnpm typecheck`, `pnpm eslint`, `pnpm article:check` (needs Node 22.18 or later), `pnpm test:articles`, `pnpm build`, and `pnpm start` (serve a production build). The service worker only registers in production builds.
 
 ## Project structure
 
