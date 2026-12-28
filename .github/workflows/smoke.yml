@@ -1,0 +1,41 @@
+# Opens the live site once a day and checks that the main pages show real content.
+# A failed scheduled run emails the owner. Nothing is written to production.
+
+name: Production smoke test
+'on':
+  schedule:
+    # 09:23 in Taipei; off the hour, when GitHub's scheduler is less busy.
+    - cron: '23 1 * * *'
+  workflow_dispatch:
+  # Only when the smoke test itself changes. It still tests the live site, not the PR.
+  pull_request:
+    paths:
+      - .github/workflows/smoke.yml
+      - smoke/**
+
+permissions:
+  contents: read
+
+concurrency:
+  group: smoke-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4.3.0
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm test:smoke
+        env:
+          # Optional: without both, the signed-in test is skipped.
+          SMOKE_TEST_EMAIL: ${{ secrets.SMOKE_TEST_EMAIL }}
+          SMOKE_TEST_PASSWORD: ${{ secrets.SMOKE_TEST_PASSWORD }}
